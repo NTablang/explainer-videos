@@ -20,6 +20,12 @@ The genre leader is not subtle about this: **the #1 Short (255M views, "How Stit
 77 words, no captions, no "But", no music, no numbers.** A strong visual transformation that literally shows the answer can
 carry everything. Rhetoric and decoration are secondary to *showing the mechanism*.
 
+**How we work (user, 2026-12-11): assume the user is AFK or asleep.** The job is the best possible video with as little user
+intervention as possible. Agents make the call and log it ("Decisions made for you" in CHECKPOINT.md), never block on a
+question (the only planned stop is the genre-mode topic pick), iterate on their own with the judges until SHIP or a stop rule
+(3 fix rounds / plateau / ~600-credit cap), work around blockers and list them under "Needs you", and leave a cold-readable
+"while you were away" summary (best cut, side-by-side, scores, credits, decisions). Full rules: the viral-short skill's SKILL.md §0.
+
 ---
 
 ## 1. The genre DNA — top 30 by views (all Zack D. Films, 97–255M views)
