@@ -209,6 +209,25 @@ Evidence: `.context/fakeparis/V2_PLAN.md` and `judging/{visual,motion,audio}-r1.
     - The preview gate itself worked: it turned v1 → v2 into +2.5 points per lens.
 30. **Generated period people work.** Higgsfield image → `image_to_3d` with rigging and an animation clip gives a 24-joint rig in minutes. There are no finger bones, so stage hands away from close-ups.
 
+### 3c. Cost rules (user-approved 2026-12-11)
+Fake Paris cost **468 credits** (GPU 252, 3D 190, voice 21, images 4.5). The same video under these rules is about **295** (−37%), and a
+video that reuses the library is about **180–220**. On the Ultra plan ~2¢/credit; top-up packs ~5.5¢/credit.
+
+31. **Asset ladder: free BlenderKit → our library → generate new.** The library is `assets/library/` (GLBs in Git LFS, LIBRARY.md
+    manifest, preview stills; `blenderkit/BLENDERKIT.tsv` holds vetted free-asset IDs and a re-download script, not the .blend files).
+    Every generated model is added to it right away. Move down a rung only when a still of the rung above looks bad.
+32. **One character + variants.** One rigged base per look; crowds come from `assets/library/tools/variants.py` (tint, scale,
+    clip offset, accessories). All Meshy rigs share one 24-joint skeleton, so clips are interchangeable (verified on 3 rigs).
+    **Generate rigged in one job**; the static-then-rigged engineer wasted 38 cr.
+33. **Voice auditions on 1–2 short lines** (~0.45 cr each), then the full script only with the chosen voice.
+34. **Preview gate before any full render** (rule 29). It costs ~16 cr and saved a ~145 cr render.
+35. **Assemble on the last render box** (~5 cr vs ~18 for a separate box).
+36. **Partial re-renders via `docs/tools/scene_diff.py`.** It runs a per-frame scene-state hash diff (camera, object matrices, visibility,
+    deforming geometry, materials, lights, world, plus a global render/colour/compositor hash). PARTIAL ranges (±2-frame margin) or FULL.
+    Trade-offs: global changes (grade, lights, camera, materials) correctly come out FULL; render-time settings (render.py) and the Blender
+    version must be identical; check the seams. Fake Paris v2's fixes were mostly global, so this would have saved little there.
+37. **Buy credits through the plan, not packs**, when the balance runs low (~2¢ vs ~5.5¢).
+
 ---
 
 ## 4. Review: how to judge before the user sees anything
@@ -314,6 +333,8 @@ Evidence: `.context/fakeparis/V2_PLAN.md` and `judging/{visual,motion,audio}-r1.
 - [ ] 10 s gate segment passed; independent judges (visual / motion / audio) vs reference; root causes fixed.
 - [ ] Preview judge ≥ 8 on every lens BEFORE the full final render (otherwise fix and re-preview at preview cost).
 - [ ] User gets the assembled cut + side-by-side as soon as they exist.
+- [ ] Cost rules (§3c): asset ladder logged in ASSETS.md, people = 1 rigged base + variants, voice auditions on short lines,
+      preview before final, assemble on the last box, scene_diff before any re-render, credits logged per phase.
 
 ---
 
@@ -327,6 +348,8 @@ Evidence: `.context/fakeparis/V2_PLAN.md` and `judging/{visual,motion,audio}-r1.
 | `aggregate.py` | genre statistics across a study set |
 | `bk.py search|get` | BlenderKit search + anonymous free-asset download |
 | `preview_asset.py` | auto-framed still render of any downloaded asset (LOOK before using) |
+| `scene_diff.py dump|diff` | per-frame scene-state diff of two .blend versions → PARTIAL frame ranges or FULL (partial re-renders) |
+| `../../assets/library/tools/lib_preview.py`, `variants.py` | library model stats+preview; crowd variants from one rig |
 
 Dependencies: yt-dlp (venv), ffmpeg, Blender 5.1 python (numpy), `~/claude-animation-skills/kit/.venv` (numpy/scipy/soundfile,
 Parakeet), `/tmp/demucs-venv` (demucs; recreate with `python3.12 -m venv /tmp/demucs-venv && /tmp/demucs-venv/bin/pip install demucs`).

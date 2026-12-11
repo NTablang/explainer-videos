@@ -1,0 +1,20 @@
+{
+ "file": "model.glb",
+ "mb": 11.4,
+ "tris": 30080,
+ "dims_m": [
+  1.902,
+  2.0,
+  2.703
+ ],
+ "bones": 24,
+ "actions": [
+  "Armature|Male_Bend_Over_Pick_Up|baselayer"
+ ],
+ "materials": [
+  "Material_0"
+ ],
+ "textures": [
+  "2048x2048"
+ ]
+}

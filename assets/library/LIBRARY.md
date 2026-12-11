@@ -1,0 +1,43 @@
+# 3D asset library: reuse before you pay
+
+Every 3D model we have paid for lives here, so no video pays for the same thing twice. GLBs are stored with **Git LFS** (see `/.gitattributes`).
+
+## The asset ladder (strict order, for every item in a Short)
+
+1. **Free BlenderKit first.** Search with `bk.py search "<q>"`, preview it (`preview_asset.py`), and keep it if it is recognisable in a sound-off still.
+   Assets we already vetted are listed in `blenderkit/BLENDERKIT.tsv` (verdict ok/REJECT, tris, dims, notes). Fetch them with
+   `blenderkit/fetch.sh <key>` (or `--ok`). Contact sheets are in `blenderkit/sheets/`. The .blend files are **not** committed
+   (licence and size); the ID is enough to re-download.
+2. **This library second.** Use it if no free asset passes the still test. For people, also see "Variants" below: one rigged model gives a whole crowd.
+3. **Generate new last.** Higgsfield image→3D costs 38 cr per model. People: generate **rigged + animated in ONE job** (never static first, then rigged).
+   Then **add it here**: `generated/<name>/model.glb`, `source.jpg`, plus `stats.json` and `preview.jpg` from
+   `tools_bl.sh -b -P tools/lib_preview.py -- generated/<name>/model.glb generated/<name>`, plus a row below.
+
+Use free BlenderKit and this library as-is first. Only if the result is visibly bad in a still do you move down a rung, and note why in the project's ASSETS.md.
+
+## Generated models (paid, reusable)
+
+| name | what | path | tris / tex | imported size → real scale | rig / clips | source (job ids) | credits | first used |
+|---|---|---|---|---|---|---|---|---|
+| engineer_1918_rig | 1910s gentleman engineer: bowler hat, long dark overcoat, waistcoat, moustache | generated/engineer_1918_rig/model.glb | 40k / 2048² | rigged to 1.75 m (bbox reads larger because of the rig) | 24-joint humanoid, a-pose; `Armature\|Discuss_While_Moving\|baselayer` | img GPT Image 458daff3 → image_to_3d f825791b | 38 | fake Paris (2026-12) |
+| engineer_1918_static | same engineer, static mesh (superseded by the rig; kept for props/background) | generated/engineer_1918_static/model.glb | 60k / 2048² | 1.90 m tall → scale 0.92 for 1.75 m | none | img 458daff3 → meshy_v7 | 38 (sunk) | fake Paris |
+| worker_flatcap_rig | 1910s labourer: flat cap, waistcoat, rolled sleeves, boots | generated/worker_flatcap_rig/model.glb | 30k / 2048² | rigged to ~1.76 m | 24-joint; `Armature\|Male_Bend_Over_Pick_Up\|baselayer` | img 58ca77ba → image_to_3d ee483be9 | 38 | fake Paris |
+| worker_beret_rig | 1910s electrician: work coat + beret | generated/worker_beret_rig/model.glb | 30k / 2048² | rigged to ~1.78 m | 24-joint; `Armature\|Discuss_While_Moving\|baselayer` | img 23afc160 → image_to_3d 0638acf8 | 38 | fake Paris |
+| gotha_bomber | WWI German Gotha G.V twin-engine biplane bomber, grey lozenge camo, iron crosses | generated/gotha_bomber/model.glb | 100k / 2048² | span 1.90 → **scale ×12.5** for the real 23.7 m span | none (spin the props by hand) | ref img → meshy_v7_image_to_3d | 38 | fake Paris |
+| fuel_dispenser | modern US multi-product fuel dispenser (gas pump), white/steel, red stripe, yellow/blue/red grade buttons, 2 hoses + nozzles baked in (not separable) | fuel_dispenser/dispenser.glb (80K tris, 10.5 MB; imports 1.073 x 0.664 x 1.903 m -> scale ~1.15 for 2.2 m) | — | — | static, no rig | src img gpt_image_2_6 621b2cfb-51dd-487f-b91b-175e0b6e0924 -> meshy_v7_image_to_3d 6da49093-c271-464f-b014-2ddea8dee135 | 38 | gas-station Short, 2026-12-11 (preview fuel_dispenser/prev_disp.png) |
+
+Clips: any rig's clip can drive any other library rig, because all of them share the same 24-joint Meshy skeleton. Higgsfield `animation_actions` lists more
+clips; adding one is a new rig job, so prefer authoring simple poses (point, look up, carry) by hand on the existing rig.
+
+## Variants: one character → a crowd (no new generation)
+
+`tools/variants.py` makes N variants of one imported rig inside your scene: a tinted copy of each material (hue/sat/value), ±4% scale, a different or
+time-offset animation clip (so nobody moves in lockstep), and optional accessories (e.g. the BlenderKit Adrian helmet) parented to the head bone.
+Example: `tools/variants_example.jpg` (5 workers from worker_flatcap_rig). Usage is in the file's docstring. For strong silhouette changes, add accessories,
+and mix in a second base rig (e.g. flat cap plus beret) rather than generating a third.
+
+## Rules
+
+- Never commit BlenderKit .blend files or anything from `.env`. GLBs only through LFS (`git lfs ls-files` must list them).
+- Keep rows honest: real job ids, real credits, measured tris and dims (from `stats.json`).
+- If a library model looked bad in a video, say so in its row, so the next video doesn't reuse it blindly.

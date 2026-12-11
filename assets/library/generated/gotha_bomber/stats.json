@@ -1,0 +1,18 @@
+{
+ "file": "model.glb",
+ "mb": 14.2,
+ "tris": 100000,
+ "dims_m": [
+  1.487,
+  1.902,
+  0.499
+ ],
+ "bones": 0,
+ "actions": [],
+ "materials": [
+  "Material_0"
+ ],
+ "textures": [
+  "2048x2048"
+ ]
+}

@@ -1,0 +1,54 @@
+key	assetBaseId	name	licence	tris	dims_m	verdict	note
+airship	31f86b4f-7c52-40e2-b2a3-df9faec05286	Airship | Dirigible | Blimp	cc_zero	125992	34.9x107.7x22.5	REJECT	modern ad blimp
+bld_french_apartment	cd70b9c2-6d41-4aea-accb-9efe665c6b45	French Style Apartment Building	rf	270484	45.0x35.0x56.0	ok	mansard+dormers; 14 storeys, cut down
+bld_mediterranean	f1c2805b-c06d-48d7-bddc-41bfb65c2f9d	Mediterranean Apartment Building	rf	474954	18.7x18.7x15.9	REJECT	wrong region
+bld_old_european_house	d7b44249-a95b-4c13-8a89-505a7b62d2d7	Old European House	rf	316580	12.2x9.6x20.1	ok	5-storey ornate stone facade; add mansard cap for Paris
+bld_retro_european	8af5c254-3922-4fb2-9d83-1d22b88dafab	Retro European Building	rf	37372	8.7x12.0x13.4	REJECT	chapel
+bld_scan_old_brick	07d2ef92-7878-41e9-8f0a-104973496cb6	Scan Old Brick Building	cc_zero	66969	5.9x7.7x4.1	REJECT	shed
+bld_stcharles_facade	246843d1-902e-4add-8a2b-927290f77aed	StCharles Facade	rf	74076	22.6x1.0x7.1	ok	arched arcade frontage
+bld_unfinished	694baa4b-b62c-459b-b5d3-6429c8ceff76	Unfinished Building	rf	27382	15.0x11.1x16.8	REJECT	concrete frame
+bld_venetian_res	770f61f9-99b4-42ed-a008-aad9f498be73	Old Venetian Residential Building	rf	96126	11.0x8.7x11.4	REJECT	wrong region
+bridge_susp_arch	5358ddd3-6dbf-4a1c-8731-4c6bdcfa8338	Suspension/arch bridge	rf	1022894	4.3x40.6x10.7	REJECT	modern bowstring
+bridge_victorian_arch	c3741627-f57b-461f-a818-79c7caaaf637	Victorian arch bridge	rf	84584	16.7x5.1x8.4	ok	cast-iron arch bridge, single span
+bulb_01	ea58e2ba-97ce-45e7-a7a9-18bf38d78930	Lightbulb 01	cc_zero	4372	0.1x0.1x0.1	ok	pear bulb, 4k tris, instance-friendly
+bulb_edison	1ce9d15c-a673-4c6e-aa03-61868a325956	Edison Light Bulb VIntage	rf	33876	0.2x0.1x0.1	ok	Edison bulb alt
+bulb_squirrel_cage	3ff27468-9871-459d-b2b2-d7f2b1fd53d7	E27 - ST64 Squirrel Cage Lamp	cc_zero	43464	0.1x0.1x0.1	ok	Edison filament bulb (macro only)
+cobblestone_road	3d1f28ec-a83c-47ab-b62d-2d63849837d4	Cobblestone road II	rf	6144	24.0x4.1x0.2	ok	cobblestone strip, 730 MB textures
+eiffel_1892	850a2a21-1fce-4c27-8d13-d01cfe7d37cd	Eiffel Tower 1892	rf	4928664	0.6x0.4x0.6	REJECT	is a TELEPHONE
+eiffel_b	5337efa9-d639-4117-8be5-120dacfbdefa	Eiffel Tower	rf	564148	124.3x123.6x325.0	ok	Eiffel Tower, true scale, instantly recognisable
+factory_industrial_small	d9ffe965-3d18-4b42-a56e-abbacfe1c518	Industrial building	cc_zero	12396	2.9x1.0x0.9	REJECT	2.9 m shopfront
+factory_old	c53cc966-c299-4c82-9fde-ea2e4dc98528	Old Factory	cc_zero	435799	31.1x9.9x12.2	ok	industrial block, steel windows, flat roof
+fence_split_rail	dca9bba9-5922-4ce7-896b-363169f1a437	Split Rail Fence	rf	20520	17.1x0.3x1.6	ok	split-rail fence
+gun_cannon_carriage	34efcbae-cff5-4446-8ce7-b08dba2b4193	Robust cannon on a gun carriage	rf	1057575	1.4x2.6x1.3	REJECT	1800s cannon
+gun_flak88	fa87f2db-97d3-480c-bdad-bd652b71848c	Flak 88	rf	283555	5.2x6.1x7.8	REJECT	WW2 German
+gun_machine	9fb3ae86-0338-41f9-a9a5-789991145bec	Military Machine Gun	rf	221541	0.2x1.0x0.3	REJECT	modern GPMG
+hangar_arched	16ce132d-e808-479a-8699-dfb8c09bb0b8	Arched hangar	rf	351829	21.3x37.3x9.3	REJECT	Quonset hut
+helmet_adrian	d202d3b3-d9af-4281-8d79-1107d2da8aff	French WW2 Adrian Helmet Blue	rf	9362	0.2x0.3x0.2	ok	WWI French Adrian helmet
+lamp_gas_on	5847251a-625a-464f-ba66-d692eaf2d6a2	Historic gas street lamp on	rf	34638	0.8x0.8x3.5	ok	green gas lamp alt
+lamp_swan_neck	e53a6360-1ae1-4f3e-95af-cdfb792da351	Vintage Swan Neck Lamp Post	rf	81340	0.5x1.6x6.2	ok	green swan-neck lamp, reads modern
+lamp_victorian_002	900e0ca6-9d82-41e6-ac22-e3b46bbd9157	Vintage Victorian Street Lamp 002	rf	159596	1.9x1.6x3.9	ok	twin lantern lamp, has street-sign blades
+lamp_victorian_004	817afea1-78e7-47a8-aadc-60b0f95ef0cf	Vintage Victorian Street Lamp 004	rf	55306	0.8x1.4x4.0	ok	ornate cast-iron street lamp
+landscape_bavarian	b131dd10-a290-49f8-a917-cf606245f021	Bavarian Landscape	rf	134695	2999.6x2999.6x204.3	REJECT	alpine hills
+light_industrial	978112a1-aee2-4480-919b-80d357ab36ff	Industrial Light	rf	26400	1.3x3.1x1.6	REJECT	modern work light
+loco_lbsc_e2	91f76055-6914-4cae-b388-e3e446b54ede	LBSC E2 Series 1 Steam Loco	rf	574072	2.5x10.0x3.9	ok	1913 tank engine, British livery
+loco_lms_dock_tank	87eccabf-1ad7-4b1e-a271-3e732ce7d72d	LMS 2F Fowler Dock Tank	rf	136710	2.5x8.4x3.6	ok	small dock tank loco
+loco_ner_y7	61bfb8a0-37f5-44da-ae30-8be479ff106c	NER Y7 Steam Locomotive Black	rf	296480	2.3x6.2x3.5	ok	1888 tank engine, British livery
+loco_steam_generic	469880dd-585b-4a9d-955e-b8b593421adf	Steam Locomotive	cc_zero	3195032	15.1x3.4x5.0	ok	continental steam loco + tender, 3.2M tris (decimate)
+man_farmer	a372fdf9-b7f3-4c52-bc28-141a99894406	Low Poly Farmer Man	rf	12546	0.5x0.4x1.8	REJECT	modern overalls
+man_lowpoly_09	0732bf24-b15f-47f5-b1f7-47794f0616c3	Low poly man	rf	2472	0.9x0.3x1.7	REJECT	bare base mesh
+man_smoking	48868696-f755-4378-ad9e-be557093d114	Lowpoly Smoking Man	rf	2238	0.6x0.5x1.8	ok	low-poly untextured man (long shots only)
+plane_cartoon	39cbf3bb-0b6e-4fea-8317-b27f06756a0b	Cartoon Airplane	rf	83932	9.0x8.8x4.0	REJECT	1930s cartoon fighter
+plane_farman3	4e3be967-01f1-4adc-b498-c3ecf8bad5c2	Farman III - Gnome Pioneer Aircraft	rf	2475279	10.0x11.0x3.2	ok	1909 pusher biplane (NOT a Gotha)
+plane_toy_biplane	ed6b3610-327d-447b-bb7a-c87bf4af3c41	Airplane Toy - Biplane	rf	10176	0.2x0.3x0.1	REJECT	wooden toy
+river_terrain	e0199ee8-c68b-471a-bee0-14f82ccf2c07	River Terrain	rf	2093058	4096.0x4096.0x664.2	ok	steep wild river terrain
+scaffold_platform	0d034c7e-974f-4595-b804-45dc93884c2c	Wooden Scaffolding Platform	rf	29856	1.9x4.5x3.4	ok	lashed-log scaffold
+scaffold_ramp	5e7737e4-6f82-437c-b676-64225709b145	Wooden Scaffolding Ramp	rf	27888	2.1x2.8x3.4	ok	lashed-log ramp
+searchlight_portable	3d46add9-8d86-459f-abc7-af4a339bebf6	Portable Searchlight	cc_zero	18802	0.2x0.3x0.2	REJECT	26 cm lantern
+straw_bale	ce80e2da-f013-4abd-a6ce-900136275e34	Dry Straw Bale	rf	106828	0.5x0.6x0.4	ok	modern square bale
+tarp_logs	fa5233f3-4e30-481a-9a50-c0721fb5b311	Logs stack with tarp on	rf	223436	1.6x0.8x1.0	ok	dark tarp over logs
+tent_cloth_frame	a89536dd-2a15-4700-a2c7-c79fe814abe9	Cloth Tent Wooden Frame	rf	47340	2.7x4.0x2.3	ok	canvas over timber frame
+track_rail	448cb1f1-2243-4faf-9bcf-c9de724494a3	Rail	cc_zero	70653	1.4x1.5x0.1	ok	scanned rail close-up, 129 MB
+track_train_tracks	aacc8a2b-275d-4ae3-9693-473313ed4f81	Train Tracks	rf	152618	12.2x3.9x0.5	ok	12 m rails on sleepers
+train_coach_suspended	712951a3-fbcb-4576-aa0d-73db4f9b6808	Suspended Train Coach	rf	25996	26.5x3.2x4.6	REJECT	modern monorail car
+tree_poplar	c4552e7f-9261-4c17-a3df-360d1aab44ea	High Quality Poplar Tree	rf	4807548	7.2x8.1x20.5	ok	French roadside poplar, 4.8M tris (instance)
+utility_pole_wood	33739a5d-04a8-44a8-a652-bfe1df819112	Wooden Power Pole	rf	76748	2.9x27.6x8.4	ok	wooden power pole
