@@ -227,6 +227,9 @@ video that reuses the library is about **180–220**. On the Ultra plan ~2¢/cre
     Trade-offs: global changes (grade, lights, camera, materials) correctly come out FULL; render-time settings (render.py) and the Blender
     version must be identical; check the seams. Fake Paris v2's fixes were mostly global, so this would have saved little there.
 37. **Buy credits through the plan, not packs**, when the balance runs low (~2¢ vs ~5.5¢).
+38. **Who makes new 3D models (tested 2026-12-11):** people = Higgsfield Meshy rigged (an open-source Hunyuan3D-2 engineer had a
+    broken face, mitten hands and no rig). Props and far-background figures = Hunyuan3D-2 on a rented L40S, ~2 cr/model warm + ~8 cr
+    setup, so batch 4+ per box. Evidence: `.context/fakeparis/assets/oss3d_test/compare.jpg`.
 
 ---
 

@@ -9,7 +9,8 @@ Every 3D model we have paid for lives here, so no video pays for the same thing 
    `blenderkit/fetch.sh <key>` (or `--ok`). Contact sheets are in `blenderkit/sheets/`. The .blend files are **not** committed
    (licence and size); the ID is enough to re-download.
 2. **This library second.** Use it if no free asset passes the still test. For people, also see "Variants" below: one rigged model gives a whole crowd.
-3. **Generate new last.** Higgsfield image→3D costs 38 cr per model. People: generate **rigged + animated in ONE job** (never static first, then rigged).
+3. **Generate new last.** People (anything seen up close): Higgsfield Meshy rigged, 38 cr. Props and far-background figures:
+   open-source Hunyuan3D-2 on a rented L40S (~2 cr each + ~8 cr setup; batch 4+), recipe in the viral-short skill's HIGGSFIELD.md. People: generate **rigged + animated in ONE job** (never static first, then rigged).
    Then **add it here**: `generated/<name>/model.glb`, `source.jpg`, plus `stats.json` and `preview.jpg` from
    `tools_bl.sh -b -P tools/lib_preview.py -- generated/<name>/model.glb generated/<name>`, plus a row below.
 
