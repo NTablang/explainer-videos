@@ -87,3 +87,110 @@ shoe_9fdd	9fdd7c5d-cd28-4bc0-8095-4788a11f3078	Men Shoes	royalty_free			REJECT	s
 shoe_1537	15379593-b6c3-4edb-9295-6ec5c8f8d0c1	Old, used leather shoes / boots	royalty_free			REJECT	shoe candidate, lost to the derby (props/assets/shoe_candidates.jpg)
 shoe_8f2f	8f2f875e-6776-4259-ab7c-fda2b013807e	Formal Shoes	royalty_free			REJECT	shoe candidate, lost to the derby (props/assets/shoe_candidates.jpg)
 shoe_5d9b	5d9b4bb2-bae5-4502-82d9-3095407b3e9a	Scan Shoe 7	cc_zero			REJECT	shoe candidate, lost to the derby (props/assets/shoe_candidates.jpg)
+bar_generic	2ba053ee-16f7-498c-a1e6-256e92ecd05f	Bar	cc_zero	157764	4.6x5.5x1.2	REJECT	small cabinet + stray objects, not a bar (husband-daycare)
+bar_countertop_angled	f5feb430-ee51-413e-b6d4-b59e516cdbfd	Angled Bar Countertop with swing gate	royalty_free	30972	1.7x6.5x1.2	ok	panelled dark-wood bar, angled run, swing gate, 6.5 m x 1.2 m; NOX bar counter (husband-daycare)
+bar_reception_desk	5c8d14b0-9c73-47d9-99fe-c1a00c6820ed	Reception Desk	royalty_free	91334	2.2x1.0x1.4	REJECT	teal office reception desk
+bar_kitchen_counter	44c6eed7-c308-4071-bfc6-0aaaa7b709a2	Kitchen Counter 001	royalty_free	5924	2.0x0.91x1.1	ok	marble-top dark kitchen island 2 m; fallback counter
+stool_bar_7a05	7a0556e8-bd41-45ac-ae9a-c18df28282a9	Bar Stool	royalty_free	40960	0.46x0.46x0.83	REJECT	rustic turned-leg pub stool, too rough for an upscale bar
+stool_bar_wood	f28d5f34-fb95-4294-8940-522a1738c35e	Wooden bar stool	cc_zero	51622	0.68x0.68x0.87	REJECT	cane-back counter chair, reads kitchen
+stool_brooklyn	466007f8-4551-4527-911d-03ad7c75883e	Brooklyng bar and couter stools	royalty_free	36096	0.44x0.44x0.66	ok	black bentwood bar stool 0.66 m; alt bar stool
+stool_pub_industrial	9d44b2b3-6259-4df0-a2ee-c670523f26ba	Industrial Pub Stool	royalty_free	17016	0.39x0.39x0.69	ok	pedestal bar stool, black base + wood seat 0.69 m (x1.12); NOX stools (husband-daycare)
+shelf_wall_glass	e85bbc1d-0bb5-4b62-bf43-68948039a754	Wall shelves with book and glass	royalty_free	849688	1.1x0.29x0.28	REJECT	849k-tri plain wooden box
+liquor_cabinet_vintage	eed8aec0-58da-4e77-b29a-8684c3c16f5a	Vintage Liquor Cabinet	royalty_free	7322	1.3x0.83x0.94	REJECT	bar cart, not a back-bar
+wine_rack_lattice	3a0713f3-4645-4e74-b2fb-e5d24032c2f4	Rustic Wood Lattice Wine Rack	royalty_free	100703	0.29x0.34x0.34	REJECT	tiny 0.34 m wine cube
+bottles_wine_01	a4e11527-b336-4b4a-a378-dc70f4a206fd	Wine Bottles 01	cc_zero	28848	0.68x0.08x0.33	ok	4 wine bottles cc0 (472 MB); back-bar bottles (husband-daycare)
+bottle_whisky_jd	ddda5a9d-8801-44bf-9998-faf14ff2f208	Jack Daniel’s Whiskey	royalty_free	32336	0.16x0.20x0.30	ok	Jack Daniel's bottle + tumbler, branded; far background only
+bottle_gin_vintage	a3213ec3-dba1-491f-a5ff-ac97b0dd7f91	Vintage Dry Gin Bottle	royalty_free	5212	0.08x0.06x0.22	ok	vintage dry-gin bottle with label; back-bar
+bottle_rum	b2961ac4-1d79-4387-924d-dbcfcf006d1a	Rum Bottle	royalty_free	47086	0.15x0.15x0.27	ok	red ribbed decanter; back-bar
+bottle_alcohol_02	fe39513e-d736-4dcb-b499-a536cd769b95	Alcohol bottle 02	royalty_free	3388	0.08x0.08x0.30	ok	plain corked bottle; back-bar filler
+rope_barrier	aa1e5cbf-bd9e-4fbc-85dd-7a1253c1b993	Rope Barrier fence	royalty_free	13900	5.8x0.13x0.90	REJECT	rustic wood posts + jute rope, not velvet/brass
+brass_jenner_post	a5184711-13c8-4f84-bb59-67fbd10c5100	Brass Jenner Post	royalty_free	66038	1.4x1.1x1.6	REJECT	is a bronze STATUE (Jenner), not a post
+tv_55_thin	340bcfd2-1760-4985-9202-dc27d63c65ca	TV 55 inches ultra thin	royalty_free	5310	1.2x0.22x0.75	ok	ultra-thin 55in TV, baked mountain wallpaper; alt TV
+tv_generic_modern	58a50a96-841c-444e-a69a-00598504cb58	Generic Modern TV	royalty_free	132	0.9x0.16x0.59	REJECT	curved small TV on legs
+tv_50_inch	ad2a1b9a-c3dc-4176-8150-be4715302b74	Television 50 inch	royalty_free	11344	1.1x0.11x0.69	ok	50in thick-bezel flat TV, plasma-era look, black screen; NOX TV (husband-daycare)
+tv_crt_freepoly	50bcf486-ad70-4a05-b879-48921559d8a2	Crt tv-Freepoly.org	cc_zero	241468	0.19x0.14x0.14	REJECT	19 cm Soviet monitor
+sofa_black_leather	e978b763-6e8d-40b6-82af-273fc598ce82	Black Leather Sofa	royalty_free	337248	3.0x1.1x0.89	REJECT	modern sectional with chaise
+sofa_chesterfield	2213b4b3-d307-4f99-a34c-8d95437f5fdd	Chesterfield sofa	royalty_free	770700	2.5x1.0x1.0	ok	tan-red tufted Chesterfield 2.55 m, 770k tris (decimate); garden sofa (husband-daycare)
+sofa_3seat	7c84e9eb-d51b-476f-afc0-3336fdc7e81c	3-seated sofa	royalty_free	27838	1.8x0.92x0.73	REJECT	green 1960s teak-frame sofa
+sofa_wanek	baab0191-a5fc-4a44-9dee-6af94a08fca6	Wanek Sofa	royalty_free	95328	2.0x0.92x0.79	ok	plain brown leather sofa 2 m, 95k; alt sofa
+chair_chesterfield_red	2dfb65a0-92bb-4111-9c9c-e8618888520f	Chesterfield club chair red	royalty_free	372212	1.0x0.83x0.73	ok	oxblood Chesterfield club chair 372k; alt armchair
+chair_leather_finn	2ac63214-f72f-4a92-ab3e-a3f907a743d4	Leather Finn Club Chair	royalty_free	254756	1.2x0.91x0.94	ok	brown tufted leather club chair 1.15 m, 254k (decimate); Otto's armchair (husband-daycare)
+chair_wanek_recliner	e22d3a41-8bb3-445b-aa6f-9f3de69dbbed	Wanek Recliner Sofa Armchair	royalty_free	211272	0.86x0.93x1.0	REJECT	US power recliner
+chair_chesterfield_lite	f315fc34-ba80-426b-afab-d0c5f131bb73	Cihesterfirld Chair	royalty_free	704608	0.69x0.81x0.69	REJECT	pink velvet tub chair
+table_poker	6e6f9db6-e0bd-4ebe-9e90-1b49c3abce2f	Poker Table	cc_zero	50248	2.2x0.91x0.78	REJECT	casino poker table with LED trim
+table_folding	5c766f97-bce1-44a9-8483-bfc0750ab335	Folding Table	cc_zero	34596	3.6x1.8x0.45	ok	square folding card table (file holds 6 objects; isolate); Skat table + green baize (husband-daycare)
+table_dining_simple	8c7111e8-3d2e-4be1-a2d2-b03e9acd9a45	Dining Table	cc_zero	1048	2.3x1.4x0.88	REJECT	checked tablecloth dining table
+cards_playing	7c8318b2-4ebd-4b6e-a782-6e394d2fba0e	Playing Cards	royalty_free	5832	0.17x0.17x0.01	REJECT	checkerboard card faces
+card_procedural	62d7ef05-080e-483a-ab47-dbae0daf5fd9	Playing card  (procedural )	royalty_free	2	0.06x0.09x0.00	ok	single playing card, red back; instance for hands/fans (husband-daycare)
+rc_vw_beetle	e8a58537-3114-4962-a5c5-60fdb0346f1c	VolksWagen Beetle	royalty_free	506793	1.5x4.0x1.6	ok	real VW Beetle 4 m 506k: x0.1 = 1:10 RC car, repaint yellow, decimate (husband-daycare)
+rc_toy_car_cartoon	b24f0fab-da30-4a85-bdec-c3b2fced3bb7	Cartoon Car / toy car	royalty_free	683456	1.9x4.0x1.8	REJECT	Trabant-like cartoon car
+rc_rally_toy	41a8c92b-f1cb-40d3-9ae0-e9f0091d9aa0	Rally Toy Car  Race	royalty_free	24358	0.13x0.30x0.10	ok	0.30 m toy rally car, BURNOUT 99 livery; second RC car
+remote_device	0d50baa9-21d6-4dbc-af6a-92d0a2846e4c	Remote Control Device	royalty_free	854	0.14x0.06x0.04	REJECT	sci-fi button box, not an RC transmitter
+aquarium_fish	f31f86a2-714d-4caf-8d93-fb7f5b2b6a53	Aquarium with fish	royalty_free	39398	0.66x0.58x0.55	unused	free-standing 0.66 m glass tank; fish not visible
+fish_neon_tetra	51940421-cefc-4447-bfa0-7cc5b16d7a98	Red neon tetra fish (animated)	cc_zero	7428	0.01x0.04x0.01	ok	animated neon tetra cc0; x2-3 swarm in the built-in tank (husband-daycare)
+terrarium	24479bce-3284-4369-abbb-508ec32f4ac9	Terrarium	cc_zero	104292	0.17x0.17x0.14	REJECT	17 cm fishbowl
+clock_wall_e6b0	e6b0a61b-c30c-4eca-be2e-2e34316a8e8f	Wall Clock	cc_zero	3658	0.32x0.32x0.05	ok	white office wall clock 0.32 m, separate hands (husband-daycare)
+clock_wall_1233	1233fa1c-0a5f-4456-9302-1e8767068a1b	Wall Clock	royalty_free	22114	0.10x0.41x0.32	REJECT	railway bracket clock with bell
+clock_wall_old	ab69ce90-8e6b-4d1c-94c7-cff1bd203529	Old Wall Clock	royalty_free	17125	0.26x0.44x0.13	REJECT	wooden box
+clock_wall_empty	d86d8576-9dfb-4adb-95ee-8aa4d5c15aed	Empty Wall clock	royalty_free	298688	0.07x0.09x0.01	REJECT	298k pocket-watch frame
+coatrack_191c	191c5195-7123-44b3-8d3f-e4006ff4fa24	Coat Rack	royalty_free	22556	0.25x0.27x1.9	REJECT	designer branch coat stand
+coatstand_alma	b9a2470f-bfd9-4180-a07f-7c771efd646c	Alma Coat Stand	royalty_free	25728	0.38x0.38x1.8	unused	wooden fork coat stand
+coat_hooks	53c9ca32-c53a-4ed2-b55b-fc4e6294a386	Hooks	royalty_free	326912	0.33x0.27x0.09	REJECT	loose hook assortment, 326k
+hatrack_pinnig	9657047c-89d0-4134-923e-7506422f357c	Hatrack pinnig	royalty_free	79756	1.1x0.18x0.15	ok	wall rail with 4 double hooks 1.11 m; coat-check rail (husband-daycare)
+coat_red_jacket	07f14cd5-f65d-4e07-93ae-2050be4d7390	Red jacket	royalty_free	49294	0.27x0.84x0.23	REJECT	crumpled jacket on the floor
+suit_hanger	63e33172-c827-461a-a583-d152a4ffe8c4	Suit Hanger	royalty_free	24555	0.04x0.43x0.26	ok	black wooden suit hanger
+umbrella_closed	afad4302-67e7-4150-8ab6-fb8cdb09fff6	Umbrella Close	royalty_free	22960	0.14x0.87x0.07	ok	closed black umbrella, crook handle 0.87 m (husband-daycare)
+hat_fedora	c981c3d6-8abc-4991-841b-bcd8743d9ca4	Hat Fedora Accessory	royalty_free	19008	0.33x0.36x0.39	ok	beige fedora; delete the mannequin-stand faces (Material #54.001)
+scarf_hanging	2f573618-d7ed-46a1-8d24-5f8a7e641609	Hanging scarf	royalty_free	94080	0.09x0.66x0.08	unused	mushy hanging scarf
+cert_diploma_college	2a345403-d033-4355-aa3d-1de4ecd46e01	Antique Framed College Diploma	cc_zero	1774	0.51x0.37x0.02	ok	dark wood frame 0.51x0.37; swap insert for our gold-seal certificate (husband-daycare)
+cert_diploma_antique	569c8e16-e736-4640-bc17-ba7ef1c8181f	Antique Framed Diploma	cc_zero	3140	0.54x0.42x0.02	ok	light oak diploma frame; alt
+cert_membership	b792cdfc-5168-4a2e-b29a-adf7778c882f	Antique Framed Social Membership	cc_zero	1774	0.37x0.51x0.02	unused	portrait frame
+beer_bottle_330	6a4b0890-e704-4ea0-b2b8-3b3d817501d9	Beer Bottle 330ml	royalty_free	24504	0.06x0.06x0.23	ok	brown 330 ml bottle, crown cap, worn label; replace the label (husband-daycare)
+beer_bottle_74d5	74d57046-8f2b-4a27-b167-8e3cd54fad39	Beer	royalty_free	74044	0.08x0.08x0.20	REJECT	green Kronenbourg 1664, branded
+beer_glass_857c	857c2407-bba1-4ced-afea-c8bc20e9bd2e	Beer glass	royalty_free	8576	0.07x0.07x0.17	unused	Weizen glass, duplicate of the pick
+beer_pilsner_glass	e59c0f98-46b8-451c-9fd8-7bde601a85b0	Pilsner Glass	royalty_free	2360	0.08x0.08x0.20	ok	Weizen-shaped beer glass 0.20 m, 2k (husband-daycare)
+food_english_breakfast	400f5d10-b5f6-4a52-9ed2-9608d0e8eb08	English Breakfast	royalty_free	43906	0.25x0.25x0.03	unused	wrong dish; its plate is reusable if stripped
+food_steak	86f2a503-8641-498c-95a1-15463ad701cc	Steak	royalty_free	8368	0.39x0.26x0.12	ok	grill-marked steak; x0.4 = the pork chop (husband-daycare)
+food_beef_steaks	cc1ab85d-69d2-4785-8b4e-40f7d43c95ba	Beef Steaks	royalty_free	52788	0.16x0.25x0.05	REJECT	raw meat in shop packaging
+food_fries	1a83b6a4-b4b1-464d-b2a6-830ae3e0031e	French fries	royalty_free	1075832	0.10x0.03x0.13	REJECT	McDonald's fries box
+plate_place_set	7244f5f7-c037-4b4a-99db-0c0b5b39ede1	4 piece place set	royalty_free	17008	0.50x0.46x0.10	REJECT	pastel crockery set
+bag_shopping	2554253e-f233-495c-bf96-1566e8fde4f0	Shopping bag	royalty_free	69022	0.43x0.18x0.44	ok	boutique bag with rope handles 0.43 m; recolour (husband-daycare)
+bag_paper	73f7539e-5fc0-4e0b-9183-88cd84d00ddd	Paper Bag	royalty_free	48640	0.30x0.08x0.30	ok	plain white paper shopping bag 0.30 m
+box_cardboard	691400ae-b9ae-4012-99de-1d92448f61c2	Cardboard box	royalty_free	2152	0.25x0.24x0.28	REJECT	open DARC BOX crate
+box_gift_red	ed7a9354-1dc7-4895-9209-01509fb2fd46	Stylized Red Gift Box	royalty_free	996	0.61x0.61x0.70	REJECT	stylised gift cube
+stairs_f4c3	f4c3adf2-ba37-45c5-86af-13a46aae6b11	Stairs	cc_zero	10202	6.0x2.1x0.47	REJECT	6 m outdoor 3-step terrace
+stairs_8488	8488e5f2-1301-4b78-8122-d88d0cc09b16	Stairs	cc_zero	29975	6.0x2.1x0.41	REJECT	6 m outdoor 3-step terrace
+stairs_wooden	aa0d50cd-7c03-4dfe-9c80-a4894869e1e2	Wooden Stairs	royalty_free	25880	4.4x2.0x4.2	REJECT	slatted half-built stair kit
+door_glass_metal	81588432-f5a5-4c92-9606-a0a8157619c7	Glass Metal Door	cc_zero	654	2.5x0.21x2.4	REJECT	sliding patio door
+door_black_glass	af1015e0-9a5b-4807-941c-a79e753d6bef	Black Glass Interior Door	royalty_free	55651	0.90x0.22x2.1	ok	black French door, frosted panes; alt
+door_alu_french	2fcce744-e50d-40ec-87e0-47e937389179	Simple Aluminium Door (French Style)	royalty_free	3824	1.0x0.13x2.4	ok	black steel-grid clear glass door 1.0x2.43; entrance door (husband-daycare)
+palm_areca	941e31c1-13b8-4808-a4bf-51458e3c05fc	Areca palm	royalty_free	89052	0.77x0.78x1.3	ok	areca palm in a white pot 1.33 m (x1.3) (husband-daycare)
+palm_tropical_pot	68330ea8-024e-4c7e-b007-aa456a564e0d	Large Tropical Indoor Plant with Pot	royalty_free	92864	1.2x1.3x2.2	ok	bird-of-paradise in a pot 2.2 m; alt plant
+aboard_sign	3a1a8b3d-26ee-4492-b338-afa17e6f5b00	ABoard sign stand	royalty_free	220144	0.29x0.36x0.63	REJECT	yellow Chinese wet-floor sign
+chalkboard_standing	2c85a9d3-9d4f-4e08-be95-8b82df56d633	Standing Chalkboard 01	cc_zero	2372	0.92x0.76x1.5	ok	wooden A-frame chalkboard 1.51 m (x0.75); Maenner Garten A-board (husband-daycare)
+pendant_hanks	deba4979-b225-4d11-bc6e-f7598fad43ce	Hanks One Light Mini Pendant	royalty_free	22848	0.21x0.22x0.70	ok	globe pendant with brass ring + chain; asset is UPSIDE DOWN (rot X 180) (husband-daycare)
+pendant_cyl	d8c7e8ac-9916-4184-8dcf-9dcd40a2ea68	Cylindrical Pendant Lamp	royalty_free	12456	0.22x0.22x1.4	ok	glass-tube pendant on a brass rod; alt
+coffee_table_round	01fa0023-7fa4-4400-b98a-376f010ce463	Round coffee table	royalty_free	2798	0.90x0.90x0.45	ok	round oak top on a black frame 0.9 m; low table (husband-daycare)
+ottoman_degnan	702ea17d-5498-4305-8824-eaaf1a191e43	Degnan Upholstered Ottoman	royalty_free	69978	0.41x0.41x0.58	unused	ottoman with baked coffee cups
+mat_wood_floor_old	c92aad55-6ab5-48f6-bc5a-116d139f5a25	Old Wood Floor	cc_zero			ok	material: worn brown plank floor; darken + UV x3 = the dark wood floor (husband-daycare)
+mat_floor_planks_02	f1ab7b61-d279-49c4-9b6c-c80f487fbc97	Floor Planks 02	royalty_free			REJECT	material: yellow/black chevron parquet, garish
+mat_dark_paneled_wood	4e1e3811-7a82-499b-850b-c66cbc9fdf4a	Dark Paneled Wood	cc_zero			ok	material: dark coffered wood panels; bar front / wainscot (husband-daycare)
+mat_red_plaster_weathered	f278af22-f881-4e3c-b881-fc150ba6f8f4	Red Plaster Weathered	cc_zero			ok	material: terracotta plaster; the red/terracotta walls (husband-daycare)
+mat_plastered_wall_02	a1ca7ea8-0beb-4de0-a229-6fbed80c5d45	Plastered Wall 02	cc_zero			unused	material: white plank-lined plaster
+mat_brick_wall_08	222f4856-803e-40c2-8e56-29b0e32125a4	Brick Wall 08	cc_zero			REJECT	material ~1 GB blend: preview Blender hit 36 GB RAM, killed; never load on the Mac
+mat_painted_brick	e9b9d994-8310-467b-8f84-68cb0b5b6322	Painted Brick	cc_zero			REJECT	material ~0.9 GB blend; skipped for the same RAM risk
+mat_plank_flooring_02	c6119338-50df-440a-a555-61c0308584fd	Plank Flooring 02	cc_zero			ok	material: light pine planks; alt floor if darkened
+mat_red_velvet	88473b86-b02f-4917-bc40-931a825c9440	Plain Red Velvet	royalty_free			ok	material: plain red velvet; the rope (husband-daycare)
+mat_quilted_leather	4582410d-230c-433e-8f6a-31933c4cb9a7	Lux Quilted Leather	royalty_free			unused	material: black quilted leather
+ppl_axel_hawaii	410dc2b5-840a-4431-ad30-a83baeffd633	Axel Blue Hawaii Shirt Walking 1	royalty_free	75950	0.67x0.89x1.8	unused	photoscan man in a Hawaiian shirt, walking pose, static; wrong season
+ppl_ju_leather	70f6f0d8-3f14-447d-a0c4-b95d8b1dacac	Ju Black Leather Jacket Standing 1	royalty_free	38195	0.65x0.47x1.7	ok	photoscan man in a leather jacket + brown trousers, standing, static; background husband (husband-daycare)
+ppl_sitting_boy_sweater	b25f5355-48aa-427f-81cf-418715b3e006	Sitting Boy with Black Sweater and Hat	royalty_free	59434	0.76x0.65x1.4	ok	photoscan young man, black hoodie + cap, SEATED, static; background husband on the sofa (husband-daycare)
+ppl_sitting_girl_coat	b7df714a-5ae3-4585-b2b9-c4b87ed189ea	Sitting girl big coat	royalty_free	62840	0.50x0.65x1.3	REJECT	photoscan girl in a lightning-print fur coat
+ppl_bald_man_standing	f2589c09-1b1d-4e0c-bdb7-0df4dc7ea97b	Standing Cool Bald Man	royalty_free	77015	0.73x0.54x1.8	ok	photoscan bald man ~40, denim jacket, beige trousers, standing, static; background husband (husband-daycare)
+ppl_base_mesh_male_rigged	c2bd2ded-e310-4947-9c23-56c797de27e7	Base Mesh Male Rigged	royalty_free	52784	11.1x1.9x2.7	ok	nude base mesh, Auto-Rig Pro rig 514 bones WITH 130 finger bones; use for the hand-to-hand loop CUs
+ppl_rigged_char_armature	bed8b0b2-af1c-47eb-91fb-04d7eceb261d	Rigged Character Armature	royalty_free	33790	1.4x0.42x1.6	REJECT	anime girl, T-pose
+magazines_stack	5476e76e-0c2f-49b0-889f-1c882136695e	Stacked Magazine Set	royalty_free	49152	0.26x0.30x0.06	ok	stack of magazines 0.30 m; coffee-table magazines (husband-daycare)
+magazines_stack_red	641c9d63-8540-48e3-9055-594d48ffbd28	Stacked Magazine Set Red	royalty_free	24576	0.27x0.31x0.03	ok	magazine stack, red/pink top cover
+handbag_carlotti	9d752f78-c902-4349-8c48-9aed515a1266	Carlotti leather handbag	royalty_free	788572	0.28x0.11x0.14	REJECT	toiletry bag, 788k
+handbag_cognac	c46b5c9d-a0c8-4b29-a373-d361d6b1459e	Handbag Cognac	royalty_free	50416	0.15x0.37x0.44	ok	cognac tote with black handles 0.44 m; recolour RED = the wife's handbag (husband-daycare)
+handbag_black	9ffa78b3-a8d0-4a88-98fb-573e4473f6fb	Black Handbag	royalty_free	1055163	0.07x0.15x0.13	REJECT	camera bag, 1M tris
