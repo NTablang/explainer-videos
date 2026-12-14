@@ -52,3 +52,38 @@ track_train_tracks	aacc8a2b-275d-4ae3-9693-473313ed4f81	Train Tracks	rf	152618	1
 train_coach_suspended	712951a3-fbcb-4576-aa0d-73db4f9b6808	Suspended Train Coach	rf	25996	26.5x3.2x4.6	REJECT	modern monorail car
 tree_poplar	c4552e7f-9261-4c17-a3df-360d1aab44ea	High Quality Poplar Tree	rf	4807548	7.2x8.1x20.5	ok	French roadside poplar, 4.8M tris (instance)
 utility_pole_wood	33739a5d-04a8-44a8-a652-bfe1df819112	Wooden Power Pole	rf	76748	2.9x27.6x8.4	ok	wooden power pole
+taxi	222f3511-34c3-4dee-bf5d-298cc0091434	Taxi	royalty_free			ok	Ford SUV NYC cab; repaint red; reads as cab but not a sedan (villain v1-v2)
+taxi2	a6a05a69-a085-4709-8a99-43212a2bcb42	Car TAXI	royalty_free			REJECT	vintage taxi
+bus_skyliner	a30c8001-3e0b-4410-8056-245943ac4df6	Neoplan Skyliner bus	royalty_free			ok	Neoplan Skyliner double-deck coach, cream/red; decimate (villain)
+stool_plastic	927ccc70-f42d-4e14-bae5-81804da78879	Plastic Stool	royalty_free			ok	plastic stool, HK street stall look; scale low, recolour (villain)
+can_rusty	8a3aec3e-eeed-40d9-b9f2-baf807565bcf	Rusty Can	royalty_free			REJECT	rectangular thin tin
+can_tin	f52953ee-cb81-434d-a6ac-0008bff15508	Tin Can	royalty_free			REJECT	Meiji label tin
+incense_burner	a3d9d224-de9e-4cc3-b2ac-168532f06c28	Incense Burner	cc_zero			REJECT	ceramic with lid
+buddha_313	313b29e5-9b08-4b0a-91e8-931290fc4ebd	Buddha	royalty_free			unused	seen, not picked
+buddha_8ac	8ac726bb-9e5b-487c-b86c-34fa1bbab12b	Buddha	cc_zero			unused	seen, not picked
+orange	63fab3ae-acb2-4dec-a26c-cb40d86f736f	Orange	royalty_free			ok	hue-shifted offering orange (villain)
+candle	fe0bfb51-4f9d-423e-9fa7-cab60cc2e08d	Candel	royalty_free			REJECT	pink pillar candle
+lantern_red	77ddbb28-4f8b-4fd6-bf2e-e8baf61bccab	Traditional Red Chinese Lantern	royalty_free			ok	round red Chinese lantern (villain)
+lantern_red2	b97e433c-2eb1-46b8-9633-5bdee21e4e7a	Chinese red lamp	cc_zero			unused	seen, not picked
+shutter_door	edb57f3b-5b40-4eaa-82c1-857a0c6812aa	Roller shutter door	royalty_free			unused	seen, not picked
+hk_sign	714cee9e-1f68-4194-9082-3a53241aef3b	Hong Kong Shop Sign – Vertical Wall Sign	royalty_free			ok	Hong Kong shop sign, backdrop (villain)
+apt_brutalist	401de5b8-0bd0-4803-a79e-70566296ae8e	Brutalist Apartment Building	royalty_free			ok	brutalist apartment tower, backdrop x4 decimated (villain)
+apt_modern	b3faf096-32df-466d-b04d-7c8b3b3983df	Modern apartment building	royalty_free			REJECT	1.4 GB
+apt_bafa	bafa467d-7022-418c-8089-7f628ce8563c	Apartment building	royalty_free			REJECT	reads as a house
+mat_brick_pave	7e7e3c14-b35b-48bf-9911-b793dcd4787a	Brick Pavement	cc_zero			ok	material: brick pavement (villain)
+mat_concrete_pave	ffb88a74-e31f-4a74-b0bc-28189ae98427	Concrete Pavement 02	cc_zero			ok	material: concrete pavement 02 (villain)
+mat_rusty_paint	a93f21ff-b166-4bd9-9401-6f7ad63fd952	Rusty Painted Metal	cc_zero			ok	material: rusty painted metal, tin can (villain)
+mat_concrete_panels	33a7901c-7eaa-4463-81dd-05f0ca2df9bb	Concrete Panels	cc_zero			unused	material seen, not picked
+concrete_blocks	e5aa38d3-22be-47b6-a3c3-28f901f64bfb	Concrete Blocks	royalty_free			REJECT	kerb blocks, wrong shape
+brass_pot	3c4039d4-5db7-4be7-94a0-3e5888c57782	Brass Pot 01	cc_zero			ok	Brass Pot 01 = incense pot (villain)
+cn_candlestick	eb156fb7-b6d3-4777-a5f4-2282c2ca0d2f	Chinese Candlestick-Freepoly.org	cc_zero			unused	seen, not picked
+buddha_garment	76e83ed8-d91b-4e62-ab17-705ca983f4bc	Buddha Statue With Garment	royalty_free			ok	white/blue porcelain seated deity; altar figurine (villain)
+mat_asphalt	e3b54069-5b6b-4ce5-a98d-84eb50dc6b5e	Asphalt 04	cc_zero			ok	material: asphalt 04, road/concrete (villain)
+mat_rusted_shutter	59524562-f5ec-49df-9d91-cab1bfbf0775	Rusted Shutter	cc_zero			ok	material: rusted shutter (villain)
+taxi_camry	113a1553-9cbc-4d8a-a90c-3555a5da0e73	NYPD Toyota Camry	royalty_free			ok	NYPD Toyota Camry; drop light bar/bumper, paint red + TAXI sign = HK-ish taxi sedan (villain V3)
+shoe_derby	8e006d2e-6010-48cf-8699-e9fc4e72ef1a	Leather business shoe	royalty_free			ok	Leather business shoe, brown derby; the grandma's hero shoe, aged by shader (villain)
+shoe_66da	66dacdaf-a951-42aa-8b7e-8f26fc4a6968	Old,worn-out shoe	royalty_free			REJECT	shoe candidate, lost to the derby (props/assets/shoe_candidates.jpg)
+shoe_9fdd	9fdd7c5d-cd28-4bc0-8095-4788a11f3078	Men Shoes	royalty_free			REJECT	shoe candidate, lost to the derby (props/assets/shoe_candidates.jpg)
+shoe_1537	15379593-b6c3-4edb-9295-6ec5c8f8d0c1	Old, used leather shoes / boots	royalty_free			REJECT	shoe candidate, lost to the derby (props/assets/shoe_candidates.jpg)
+shoe_8f2f	8f2f875e-6776-4259-ab7c-fda2b013807e	Formal Shoes	royalty_free			REJECT	shoe candidate, lost to the derby (props/assets/shoe_candidates.jpg)
+shoe_5d9b	5d9b4bb2-bae5-4502-82d9-3095407b3e9a	Scan Shoe 7	cc_zero			REJECT	shoe candidate, lost to the derby (props/assets/shoe_candidates.jpg)

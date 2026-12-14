@@ -1,0 +1,18 @@
+{
+ "file": "dispenser.glb",
+ "mb": 10.5,
+ "tris": 80000,
+ "dims_m": [
+  1.073,
+  0.664,
+  1.903
+ ],
+ "bones": 0,
+ "actions": [],
+ "materials": [
+  "Material_0"
+ ],
+ "textures": [
+  "2048x2048"
+ ]
+}
