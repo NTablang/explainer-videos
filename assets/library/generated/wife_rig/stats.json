@@ -1,0 +1,20 @@
+{
+ "file": "model.glb",
+ "mb": 9.7,
+ "tris": 30080,
+ "dims_m": [
+  1.902,
+  2.0,
+  2.728
+ ],
+ "bones": 24,
+ "actions": [
+  "Armature|Walking_Woman|baselayer"
+ ],
+ "materials": [
+  "Material_0"
+ ],
+ "textures": [
+  "2048x2048"
+ ]
+}
