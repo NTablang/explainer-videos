@@ -1,0 +1,16 @@
+#!/bin/bash
+# Blocks commits that contain keys/tokens or secret files. Enable once per clone: git config core.hooksPath .githooks
+# Bypass only for a verified false positive: git commit --no-verify
+fail=0
+files=$(git diff --cached --name-only --diff-filter=ACM)
+for f in $files; do
+  case "$f" in
+    .env|*/.env|.env.*|*.pem|*.key|*id_rsa*|*credentials*|.claude/settings.local.json|.context/*)
+      echo "BLOCKED: secret or local-only file staged: $f"; fail=1;;
+  esac
+done
+pat='sk_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{20,}|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|X-Amz-Signature=|X-Amz-Security-Token=|ghp_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{20,}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{30,}|-----BEGIN [A-Z ]*PRIVATE KEY|ELEVENLABS_API_KEY *= *[A-Za-z0-9]'
+scan=$(echo "$files" | grep -v "^.githooks/"); [ -z "$scan" ] && scan=/dev/null
+hits=$(git diff --cached -U0 --no-color -- $scan | grep -E '^\+' | grep -nE "$pat" | sed -E 's/([=: ])[A-Za-z0-9/+_.-]{8,}/\1<REDACTED>/g' | head -5)
+[ -n "$hits" ] && { echo "BLOCKED: possible key in staged changes:"; echo "$hits"; fail=1; }
+[ $fail = 0 ] || { echo "Commit aborted (see .githooks/pre-commit)."; exit 1; }
