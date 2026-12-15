@@ -1,5 +1,15 @@
-# Local secrets written by `elevenlabs onboard`
+# Secrets (ElevenLabs key etc.)
 /.env
+.claude/settings.local.json
 
-# Python caches
+# Per-video working folders: renders, blends, audio (6-13 GB each). The text record goes in projects/.
+/.context/
+
+# Python / OS
+.venv/
 __pycache__/
+*.pyc
+.DS_Store
+
+# Compiled helper (setup.sh builds it from ocr.swift)
+skills/viral-short/templates/tools/measure/ocr

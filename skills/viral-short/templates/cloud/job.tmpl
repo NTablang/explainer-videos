@@ -1,0 +1,26 @@
+#!/bin/bash
+# FINAL RENDER on a Higgsfield L40S box:  bash job.sh <start> <end>
+# Fill the 5 placeholders with sed before base64-ing (see references/CLOUD.md):
+#   __OUT__   /workspace/<slug>_v<N>/out   (NEW dir per version: render.py skips existing frames, old frames would be reused)
+#   __BLEND__ packed .blend filename inside the zip, e.g. <slug>_v<N>.blend (render.py must sit next to it in the zip)
+#   __CDN__   https://d2ol7oe51mr4n9.cloudfront.net/<user folder>  (from any media_upload "url" field)
+#   __PARTS__ media ids of the zip parts, in order (each part <= 140 MB, uploaded as .zip, confirmed type file)
+#   __SHA__   sha256 of the whole zip (verify in the log: line "sha <got> expect <want>")
+set -u
+S=$1; E=$2; OUT=__OUT__; mkdir -p $OUT; L=/tmp/blend; mkdir -p $L; cd $L
+export DEBIAN_FRONTEND=noninteractive
+PK="libxrender1 libxi6 libxkbcommon0 libxkbcommon-x11-0 libsm6 libice6 libxxf86vm1 libxfixes3 libxext6 libx11-6 libgl1 libegl1 libglx0 libopengl0 libvulkan1 libwayland-client0 libwayland-egl1 libxcursor1 libxinerama1 libxrandr2"
+apt-get install -y -qq $PK >/dev/null 2>&1 || { apt-get update -qq >/dev/null 2>&1; apt-get install -y -qq $PK >/dev/null 2>&1; }
+echo DEPS_OK
+BL=/workspace/blender-5.1.1-linux-x64/blender
+if [ ! -x $BL ]; then   # first box ever: install Blender into persistent /workspace (download.blender.org blocks scripts)
+  cd /workspace && curl -sfL -o bl.tar.xz https://mirrors.ocf.berkeley.edu/blender/release/Blender5.1/blender-5.1.1-linux-x64.tar.xz \
+    && tar -xf bl.tar.xz && rm bl.tar.xz; cd $L
+fi
+if [ ! -f __BLEND__ ]; then
+  rm -f job.zip; for m in __PARTS__; do curl -sf __CDN__/$m.zip >> job.zip; done
+  echo "sha $(sha256sum job.zip | cut -c1-64) expect __SHA__"
+  python3 -c "import zipfile;zipfile.ZipFile('job.zip').extractall('.')"; rm job.zip
+fi
+$BL -b __BLEND__ -P render.py -- $S $E $OUT
+echo JOB_DONE $S $E

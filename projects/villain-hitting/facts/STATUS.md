@@ -1,0 +1,27 @@
+# facts agent STATUS
+- 11:59a started; no prior STATUS. Plan: web research -> FACTS.md
+- 12:05p notes so far (verified):
+  - PRIMARY: LegCo paper CB(2)1719/13-14(04), 13 Jun 2014, first HK ICH inventory 480 items; item 3.16 "Offering Sacrifices to White Tiger during Insects Awaken Day ... also known as 'Beating Petty Person'" (legco.gov.hk/yr13-14/english/panels/ha/papers/ha0617cb2-1719-4-e.pdf)
+  - Price HK$50: Young Reporter HKBU 10 Mar 2025; World Journal/UDN 6 Mar 2026 (HK$50, 200-300 queue, >10 shenpo, >1000 orders one stall, Trump, Rio Ferdinand, Polish/British tourists)
+  - HK01 4 Mar 2024: Yung Ku >10 yrs; after NSL nobody brings officials' photos
+  - Sing Tao 5 Mar 2025: Wong Ku 32 yrs; chant "打你個頭..." ; most hit 小三
+  - Global Voices 15 Mar 2025: 5+ hr queue; fatty pork + pig blood curd on tiger head
+  - SCMP/Standard/Atlas 403 blocked
+- NEXT: physical details (shoe type, paper colours, tiger), history/flyover dates, TIME 2009, IShowSpeed, Ging Zat dates, myths, then write FACTS.md
+- 12:12p more verified:
+  - HKU cculture PDF (cculture.hku.hk/content/hkculture/tm/custom/custom01.pdf) quoting Ho Yiu-sang 2010 & Tsui Chun-bong 2009 & Chiao/Leung 1984: items list (小人紙, 貴人符, 五鬼紙, paper white tiger, fatty pork, 5-colour beans, brick, old shoe), 5 steps (Kwun Yam + Monkey King incense; report; beat on brick with shoe sole; tiger rubbed on pork, burn; scatter beans; bless + jiaobei); off-peak 1-2 stalls, Jingzhe ~10+ ah-po; good days 6th/16th/26th lunar; TIME 2009 claim
+  - CURE blog (Tammy Ho, 26 Jan 2026): HK$50-500, ~15 min session
+  - Techbang 7 Mar 2021: HK$50, ~10 stalls, >100 queued by 11am, 20+ per stall
+  - HK01 op-ed 9 Jun 2025 (Lau Kin-yu): >half century at bridge; "govt licensed" = IRD business reg w/ nature 打小人; argues 打小人 itself not the ICH item
+  - Canal Rd Flyover opened 29 Mar 1972 (wiki pointer); Bowrington canal 1850s; goose-neck shape
+- NEXT: TIME original, clothing/visuals, IShowSpeed date, myths; then write FACTS.md
+- 12:25p more verified:
+  - TIME Best of Asia 2009 entry FOUND (content.time.com/time/specials/packages/article/0,28804,1893324_1893306_1893302,00.html), Ling Woo Liu 23 Apr 2009 "Best Way to Get It Off Your Chest": Gu Yanzhi 77, US$6, old Rockport shoe, plastic stools, bricks, high heels, needles/blades, chant, Chien Chiao quote
+  - TIME blog 6 Mar 2009 (wayback world.time.com/2009/03/06/time-to-beat-your-enemies/): Gu slept outside overnight to reserve spot; up to US$500/day in jingzhe
+  - AP 14 Mar 2023: HK$50 five-minute act, Ho Pan-yong 60, police inspect booths
+  - IShowSpeed 4 Apr 2025 at Goose Neck Bridge (HK01 60226476)
+  - HKO: Jingzhe 2026-03-05, 2027-03-06
+  - Commons ref images saved to facts/ref_images/ (CC-licensed; see descriptionurl in FACTS.md)
+- NEXT: write FACTS.md
+- FACTS.md written (facts/FACTS.md) + ref_images/ (7 Commons photos)
+DONE 12:07p

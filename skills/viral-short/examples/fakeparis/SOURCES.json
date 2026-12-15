@@ -1,0 +1,124 @@
+{
+ "_note": "v2: Epidemic Sound via Higgsfield download_sound_effect (high, 320k). ALL tracks used in v2 were downloaded fresh for the v2 version on 2026-12-10 ~12:45-12:52 am (licence: one download per track per video/regeneration; byte-identical to v1 copies). Free.",
+ "bomber_twin_passbys.mp3": {
+  "id": "epidemic_sound:49386267-6850-4a65-b68f-27c60702296a",
+  "title": "Aircraft, Military, Bomber Beech AT 11 Kansan, Pass Bys 01",
+  "use": "Gotha twin-engine drone (two radial engines) L1-L2, L7"
+ },
+ "prop_pass_overhead.mp3": {
+  "id": "epidemic_sound:5fcf41d1-5e15-4162-9891-3f9a92caaf3e",
+  "title": "Aircraft, Prop, Propeller Plane, Pass Overhead",
+  "use": "v2: NEAR Gotha engines L1-L2 (two detuned copies of the steady approach side 15.6-19.6 s -> throb), L7 receding (27-34.5 s), L1 wing pass"
+ },
+ "wind_high_cliff.mp3": {
+  "id": "epidemic_sound:4913244f-8c22-4b91-b965-7d15d658c032",
+  "title": "Wind, General, High Cliff Alto Patache, Chile 01",
+  "use": "wind at altitude bed"
+ },
+ "siren_over_city.mp3": {
+  "id": "epidemic_sound:661b71c3-5e29-47c7-a232-3e201b88d187",
+  "title": "Alarms, Siren, Air Raid, Faulty Horn, Perspective Over City, Hill 01",
+  "use": "distant air-raid siren L2"
+ },
+ "crickets_night.mp3": {
+  "id": "epidemic_sound:d28b1acc-b284-4bd7-904f-6c03c3ef4008",
+  "title": "Ambience, Grassland, Countryside, Crickets, Wind, Night 01",
+  "use": "decoy-site night countryside L3-L8"
+ },
+ "switch_warehouse_large.mp3": {
+  "id": "epidemic_sound:202b9eb7-1024-4ea6-9e66-da367dfac414",
+  "title": "Mechanical, Switch, Light Switch, On, Large, Empty Warehouse, Reverberant 01",
+  "use": "knife switch clunks"
+ },
+ "switch_warehouse_large_02.mp3": {
+  "id": "epidemic_sound:62532484-3046-4882-967f-adad3dd119b8",
+  "title": "Mechanical, Switch, Light Switch, On, Large, Empty Warehouse, Reverberant 02",
+  "use": "knife switch clunks (variation), row-by-row off L8"
+ },
+ "lever_spotlight_switch_on.mp3": {
+  "id": "epidemic_sound:23aea9e9-eb93-4d09-a79d-4d1f73e0be8b",
+  "title": "Mechanical, Switch, Designed, Spotlight, Dramatic, Lever Pull, Switch On 01",
+  "use": "big lever + power-on L4 roofs glowing, L9 tower"
+ },
+ "rotary_old_switch.mp3": {
+  "id": "epidemic_sound:42f7f2be-2ee9-48d6-a4cf-f95a9ea0d227",
+  "title": "Mechanical, Switch, Light Switch, Old, Rotary",
+  "use": "dimmer thunk L6"
+ },
+ "bulbs_tink_01.mp3": {
+  "id": "epidemic_sound:a4efef14-8d0d-45d8-b834-f55353c82b7f",
+  "title": "Glass, Impact, Lightbulbs, Hit Together Lightly 01",
+  "use": "filament tinks"
+ },
+ "bulbs_tink_02.mp3": {
+  "id": "epidemic_sound:a559b528-9a00-4497-84fc-aa00d2edbfb1",
+  "title": "Glass, Impact, Lightbulbs, Hit Together Lightly 02",
+  "use": "filament tinks"
+ },
+ "electrical_hum_lights.mp3": {
+  "id": "epidemic_sound:db72319a-e0ff-4582-a0fb-e4b6c5fc4cb5",
+  "title": "Electricity, Buzz & Hum, Lights, Electrical Hum",
+  "use": "lamp/mains hum while decoy is lit"
+ },
+ "steam_hiss_far.mp3": {
+  "id": "epidemic_sound:0859a357-e7ab-4b7d-a2fa-2623c6a50209",
+  "title": "Air, Hiss, Steam, Mist, Smoke, Gas, Release, Far",
+  "use": "furnace steam hiss L3-L5"
+ },
+ "relay_click.mp3": {
+  "id": "epidemic_sound:93d7448a-0a28-4769-aa45-75743a9fbace",
+  "title": "Mechanical, Click, Portable Heater, Radiator, Switch Click",
+  "use": "relay click per light-train step L5"
+ },
+ "village_night_walla.mp3": {
+  "id": "epidemic_sound:12a9d5f1-e15e-4d3b-986e-3db35d903253",
+  "title": "Ambience, Town, Village, Quiet, Night, Distant Walla",
+  "use": "1925 peacetime Paris ambience L9 (no traffic, no music)"
+ },
+ "electric_swell.mp3": {
+  "id": "epidemic_sound:fae1d784-ab30-4b3a-bb9c-d74321c24f6b",
+  "title": "Scifi, Misc, Swell, Electric Hum",
+  "use": "rising electrical swell as Eiffel bulbs climb L9 (low-passed)"
+ },
+ "whoosh_wind_soft.mp3": {
+  "id": "epidemic_sound:332f44d6-da88-4821-8e22-6f3a1d06f15a",
+  "title": "Swooshes, Whoosh, Wind, Soft, Cinematic 01",
+  "use": "L3 glide"
+ },
+ "whoosh_wind_crisp.mp3": {
+  "id": "epidemic_sound:0c8f7264-34b0-409f-af6f-5b67690114d5",
+  "title": "Swooshes, Whoosh, Wind, Crisp, Calm, Cinematic 03",
+  "use": "L9 glide"
+ },
+ "canvas_cloth_flaps.mp3": {
+  "id": "epidemic_sound:3e089c17-1992-48c7-9ea4-967e71833b83",
+  "title": "Cloth, Flap, Cloth Flaps, Wind",
+  "use": "L4 decoy canvas roofs flapping (on 'canvas')"
+ },
+ "_v2_fresh_downloads": "2026-12-10 12:44a-12:52a",
+ "biplanes_stearman_distant.mp3": {
+  "id": "epidemic_sound:06f746b5-c970-49ef-9560-a754ee3df709",
+  "title": "Aircraft, Military, Boeing Stearman B75 Biplanes, Flying, Distant",
+  "use": "v2 hook: Gotha formation mid-band engine layer (L1-L2)"
+ },
+ "whoosh_fast_close_zoom.mp3": {
+  "id": "epidemic_sound:ef3da4c3-b32a-4d99-a58a-8c167e50c4f9",
+  "title": "Swooshes, Whoosh, Fast, Close, Airy, Zoom 01",
+  "use": "v2 hook transient at 0.31 s (chase camera rush)"
+ },
+ "whoosh_air_passby_fast.mp3": {
+  "id": "epidemic_sound:558b9994-34c0-4026-8e1f-20914ff21106",
+  "title": "Designed, Whoosh, Air, Passby, Fast",
+  "use": "v2 L3 and L9 whips"
+ },
+ "riser_aircraft_dive_pass.mp3": {
+  "id": "epidemic_sound:45788d9b-e863-4c89-bab3-78fe2e21f59e",
+  "title": "Designed, Riser, Aircraft, Dive, Pass By",
+  "use": "downloaded, measured, NOT used (no fast attack)"
+ },
+ "pitts_flypast_overhead.mp3": {
+  "id": "epidemic_sound:862817f5-abc0-4cf6-baa6-748bb0f1754a",
+  "title": "Aircraft, Prop, Pitts Special S1, Fly Past Overhead",
+  "use": "downloaded, measured, NOT used"
+ }
+}

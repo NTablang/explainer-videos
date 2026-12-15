@@ -1,0 +1,33 @@
+# Script v4 — Hong Kong villain hitting (v2 words unchanged; picture column v4 = storyboard judge r2 script gaps: grandma's hand/arm side, camera poses for 5-7, colour contrast, readable stressed-word pictures)
+Narrator: Dylan (seed_audio, speech_rate -20; audition 163 Hz, 161 wpm). Target ~31-33 s, 87 words at ~166-170 wpm.
+World: ONE continuous world, the shaded pavement under the Canal Road Flyover, Causeway Bay, by day (storyboard/CAST.md).
+CAMERA AXIS (fixed for the whole film): the two low stools sit face to face along the pavement, the red cloth between them.
+Frame-0 pose: camera on the building side of the stall, LOW (~40 cm), looking north toward the kerb/street:
+grandma on the LEFT (blue stool, GREEN floral blouse), client on the RIGHT (green stool, white shirt), both in profile;
+the round mural column + red altar at frame left; the bright street (double-deckers, shop signs, tower blocks) beyond the railings.
+GRANDMA'S HAND: she holds the shoe in her RIGHT hand, which is the side nearest the lens: her arm ALWAYS enters frame from the
+upper LEFT, and the shoe is ALWAYS attached to her hand. Her other hand actions (pork fat, feeding the tiger) also come from the LEFT.
+The client never reaches in except his right hand from the RIGHT in 1b.
+CAMERA PATH: lines 1-4 stay at the frame-0 spot (tilts + short slides; heights 40 cm -> 60 cm). Line 5 cranes straight UP to
+~3 m (just under the deck) at the kerb edge of the stall. Line 6 = a pure YAW 90 deg LEFT at that 3 m height (now facing west along
+the pavement: kerb/street on the RIGHT, building side and the stall row on the LEFT). Line 7 = yaw back right to face the kerb,
+then descend straight down the same crane path to the frame-0 pose (profile axis kept the whole way).
+COLOUR PLAN (contrast): red cloth; GREY concrete brick; WHITE paper man; YELLOW tiger; GREEN floral blouse; brown shoe.
+
+| # | line | picture (camera view; hero in frame) | fact refs |
+|---|---|---|---|
+| 1 | If you hate someone in Hong Kong, a grandma will beat them with a shoe for six bucks. | 1a Frame 0 MACRO, low, already moving: her aged RIGHT hand grips the heel of the old brown leather shoe (heel, laces, worn sole) and swings it DOWN; arm in a GREEN floral sleeve enters from the upper LEFT; the edge of her grey-haired head and cheek at the top-left corner ('grandma'); the strike lands just below frame (target hidden). Altar candles, round mural column, bright street + tower blocks soft behind. 1b: on 'six bucks' the client's hand (white cuff) reaches in from the RIGHT and lays a green banknote on the red cloth (number not readable); her arm lifts the shoe for the next swing (still attached, from the left). | §2 step 0, 3; §4 (HK$50 ≈ US$6.40) |
+| 2 | But she never touches them: she beats a paper man with their name on it, until it rips. | Tilt down to a 45 deg oblique from ~50 cm: a GREY concrete brick on the red cloth; on it a WHITE paper man (head, arms, legs) with a name in black ink; at frame right the client's untouched knees: green stool legs, dark trousered shins, a white shirt cuff and hand resting on his knee ('never touches them'); her shoe (hand + green sleeve from the upper left) slaps the paper again and again; it tears into two person-shaped halves on 'rips'. | §2 step 2, 3 |
+| 3 | Then she rubs pork fat on a paper tiger's mouth, so it's too full to bite you. | Short slide right along the cloth, same oblique: the YELLOW paper tiger stands HEAD-ON to the lens in the centre: head, ears, stripes, OPEN mouth; her fingers (from the left) push a thumb-sized strip of white pork fat with a pink rind into the open mouth ('too full to bite'). | §2 step 4; §3.6 |
+| 4 | She feeds it your villain, and both burn. | Same 45 deg oblique: a small rusty tin can (~18 cm tall) on the cloth beside the grey brick for scale; her fingers (from the left) stuff the torn paper man into the tiger's mouth and drop the tiger into the can; orange flames rise toward the lens. | §2 step 4; §3.4 |
+| 5 | All in five minutes, under a highway bridge. | 5a: CLOSE on the brass incense pot beside the can: three incense sticks burned down to short stubs and grey ash ('five minutes'); the camera starts to crane straight up through the smoke. 5b: at ~3 m, just under the deck, the camera tilts to look down and out toward the kerb: the stall below (blue stool + green blouse LEFT, green stool + white shirt RIGHT, face to face across the red cloth); the huge grey flyover deck fills the top of frame with its parapet edge; beyond the railings a double-decker bus and red taxis pass under shop signs and tower blocks ('highway bridge'). No bus on the deck. | §2 duration; §1.2; §3.1-3.2 |
+| 6 | Every March, hundreds queue here for hours. | Pure YAW 90 deg LEFT at the same ~3 m height, now looking west along the pavement under the deck: the street on the RIGHT, the building side on the LEFT with a row of red altar cabinets with lanterns, a grandma swinging a shoe at each; a queue of dozens runs along the pavement, past the frame edge and around the far column (some sitting on the kerb with fans and phones) ('hundreds... for hours'); on the near round column (red-and-gold mural) a tear-off calendar shows a big '3' with 驚蟄 ('Every March'). | §1.5; §4 (200-300 queuing, 3-5 h waits) |
+| 7 | And Hong Kong lists it as official heritage, shoe and all. | 7a: yaw back right to face the kerb and descend straight down the crane path; at ~1.5 m the stall is seen in profile from slightly above (grandma LEFT, client RIGHT); on 'heritage' the official stamp card pops in the upper third: 'HONG KONG INTANGIBLE CULTURAL HERITAGE INVENTORY · 2014'. 7b: land on the frame-0 MACRO: her right hand swings the shoe down from the upper left on 'shoe' (loop). | §5.1 (2014 ICH inventory item 3.16, "also known as Beating Petty Person") |
+
+Full text (87 words):
+If you hate someone in Hong Kong, a grandma will beat them with a shoe for six bucks. But she never touches them: she beats a paper man with their name on it, until it rips. Then she rubs pork fat on a paper tiger's mouth, so it's too full to bite you. She feeds it your villain, and both burn. All in five minutes, under a highway bridge. Every March, hundreds queue here for hours. And Hong Kong lists it as official heritage, shoe and all.
+
+Accuracy notes: "six bucks" = HK$50 ≈ US$6.40 (high). "official heritage list" = HK's own 2014 ICH inventory (not UNESCO), item 3.16
+"also known as Beating Petty Person" (high, primary LEGCO). "hundreds... for hours" = 2026 200-300 queuing (med, one report) + 2025 3-5 h waits (two reports).
+
+Caption/number decision: captions show the spoken words ('six bucks'); the banknote's number is never readable on screen.

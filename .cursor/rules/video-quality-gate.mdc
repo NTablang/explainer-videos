@@ -1,0 +1,31 @@
+---
+description: Require independent rubric-based review loops before handing off video output
+alwaysApply: true
+---
+
+# Video Quality Gate
+
+Read `skills/viral-short/references/PLAYBOOK.md` first — it supersedes and extends this rule (genre DNA, lessons R1-R34, review process).
+
+For every rendered video, animation, or reference recreation, run a private review loop before user handoff.
+
+## Define the rubric first
+
+- Establish measurable criteria from the request and any reference: visual fidelity, modeling/anatomy, composition, lighting/materials, motion/physics, camera/editing, narration/caption timing, educational clarity, and technical delivery.
+- Select only criteria relevant to the artifact, but never omit reference fidelity, motion continuity, or technical integrity when a reference video exists.
+
+## Use independent judges
+
+- Assign at least three independent review roles: visual/model fidelity; motion/editing/retention; narration/educational/technical QA.
+- Each judge scores relevant criteria from 1–5 and cites concrete frame or timestamp evidence.
+- A passing artifact needs every critical criterion at 4 or higher, no blocking defect, and explicit `READY` verdicts.
+
+## Iterate until it passes
+
+1. Render a representative gate segment before committing to a full render.
+2. Compare it side-by-side and frame-by-frame with the reference.
+3. Collect judge verdicts and consolidate duplicate findings.
+4. Fix all blockers and the highest-impact non-blockers.
+5. Re-render affected frames, then repeat review until the thresholds pass.
+
+Do not hand off a known failed or unreviewed artifact as finished. Show failed iterations only if user input or an external limitation is required. The final handoff must include the judge verdict, key checks performed, remaining honest limitations, and links to the final artifact and QA contact sheet.

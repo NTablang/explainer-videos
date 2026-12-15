@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="conductor-embed-aspect" content="1:1">
+<title>Review</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 20px 22px 40px; line-height: 1.45; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  .sub { color: var(--muted-foreground); font-size: 13px; margin-bottom: 18px; }
+  .item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 14px; }
+  .q { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+  .why { color: var(--muted-foreground); font-size: 12.5px; margin-bottom: 10px; }
+  .opts { display: grid; gap: 8px; }
+  .opt { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; padding: 10px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); cursor: pointer; }
+  .opt:hover { background: var(--accent); }
+  .opt.sel { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 10%, transparent); }
+  .opt input { margin-top: 3px; }
+  .olabel { font-weight: 600; }
+  .rec { font-size: 11px; font-weight: 600; color: var(--success-foreground); background: var(--success); border-radius: 999px; padding: 1px 7px; margin-left: 6px; }
+  .otext { font-size: 13px; margin-top: 2px; white-space: pre-wrap; }
+  .facts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .fact { font-size: 11px; color: var(--muted-foreground); border: 1px solid var(--border); border-radius: 999px; padding: 0 7px; }
+  audio { width: 100%; height: 32px; margin-top: 6px; }
+  img.thumb { max-width: 100%; border-radius: 6px; margin-top: 6px; }
+  .lines { counter-reset: ln; margin: 6px 0 10px; }
+  .line { display: grid; grid-template-columns: 26px 1fr 26px; gap: 6px; padding: 4px 0; border-bottom: 1px dashed var(--border); font-size: 13.5px; }
+  .line::before { counter-increment: ln; content: counter(ln); color: var(--muted-foreground); font-size: 11px; padding-top: 2px; }
+  .pen { background: none; border: none; cursor: pointer; color: var(--muted-foreground); font-size: 13px; }
+  .lnote { grid-column: 2 / 4; display: none; }
+  .lnote.open { display: block; }
+  .verdict { display: flex; gap: 8px; margin: 6px 0; }
+  .vbtn { padding: 6px 14px; border-radius: calc(var(--radius) - 2px); border: 1px solid var(--border); background: var(--secondary); color: var(--secondary-foreground); cursor: pointer; font: inherit; font-size: 13px; }
+  .vbtn.on.approve { background: var(--success); color: var(--success-foreground); border-color: var(--success); }
+  .vbtn.on.change { background: var(--warning); color: var(--warning-foreground); border-color: var(--warning); }
+  textarea, input.txt { width: 100%; font: inherit; font-size: 13px; padding: 7px 9px; border: 1px solid var(--input); border-radius: calc(var(--radius) - 2px); background: var(--background); color: var(--foreground); resize: vertical; }
+  .note { margin-top: 8px; }
+  .bar { position: sticky; bottom: 0; background: var(--background); border-top: 1px solid var(--border); padding: 12px 0 4px; margin-top: 10px; }
+  .copy { padding: 9px 18px; border-radius: var(--radius); border: none; background: var(--primary); color: var(--primary-foreground); font: inherit; font-weight: 600; cursor: pointer; }
+  .status { margin-left: 10px; font-size: 13px; color: var(--muted-foreground); }
+  #out { margin-top: 8px; font-family: var(--font-mono); font-size: 11.5px; height: 90px; }
+  .progress { font-size: 12px; color: var(--muted-foreground); margin-left: 10px; }
+  /* storyboard: low-fi pencil panels */
+  .sb { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--sbw, 150px), 1fr)); gap: 10px; margin: 8px 0 10px; }
+  .panel { border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .panel .frame { aspect-ratio: 9 / 16; background: #f6f3ea; border: 1.5px solid #333; border-radius: 3px; overflow: hidden; }
+  .panel .frame svg, .panel .frame img { width: 100%; height: 100%; display: block; object-fit: cover; }
+  .phead { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted-foreground); }
+  .pvo { font-size: 12.5px; font-weight: 600; }
+  .pshot { font-size: 11.5px; color: var(--muted-foreground); }
+  .panel .pen { align-self: flex-end; }
+  .panel .lnote { display: none; } .panel .lnote.open { display: block; }
+  .frame .k { fill: none; stroke: #2a2a2a; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
+  .frame .kf { fill: #e4dfd2; stroke: #2a2a2a; stroke-width: 1.3; stroke-linejoin: round; }
+  .frame .gh { fill: none; stroke: #8f9bb5; stroke-width: 1.2; stroke-dasharray: 3 2; }
+  .frame .w { fill: none; stroke: #3d7fd1; stroke-width: 1; stroke-linecap: round; }
+  .frame .wf { fill: #9cc3ef; stroke: #3d7fd1; stroke-width: 1; }
+  .frame .a { fill: #e8a317; stroke: #9a6a00; stroke-width: .8; }
+  .frame .rust { fill: #b5562a; opacity: .8; }
+  .frame .x { fill: none; stroke: #8f9bb5; stroke-width: 1.3; stroke-dasharray: 2 2; }
+  .frame .cam { fill: none; stroke: #d6336c; stroke-width: 1.6; marker-end: url(#sb-arrow); }
+  .frame .t { font: 600 7px ui-sans-serif, system-ui, sans-serif; fill: #d6336c; }
+  .frame .tk { font: 600 7px ui-sans-serif, system-ui, sans-serif; fill: #2a2a2a; }
+  .frame .sh { fill: url(#sb-sheen); stroke: #9a6a00; stroke-width: .5; opacity: .85; }
+  .frame .nt { fill: #1d2742; }
+  .frame .gl { fill: #fffdf2; stroke: #2a2a2a; stroke-width: 1; }
+  .frame .wet { fill: #2c3654; }
+  .frame .sky { fill: #4a5878; opacity: .35; }
+  .frame .car { fill: #d9443a; stroke: #2a2a2a; stroke-width: 1.2; stroke-linejoin: round; }
+  .frame .fas { fill: #3a9a4a; stroke: #2a2a2a; stroke-width: 1; }
+  .frame .lit { fill: #fff6cf; stroke: #2a2a2a; stroke-width: 1; }
+  .frame .dk { fill: #3a3a3a; stroke: #2a2a2a; stroke-width: 1; }
+  .frame .jn { fill: #6f8fb8; stroke: #2a2a2a; stroke-width: 1; }
+  .frame g.rough, .frame .rough { filter: url(#sb-rough); }
+  .frames { display: grid; grid-template-columns: 1fr; gap: 4px; }
+  .frames.two { grid-template-columns: 1fr 1fr; }
+  .flab { font-size: 10px; color: var(--muted-foreground); text-align: center; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="sb-rough"><feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6"/></filter>
+  <linearGradient id="sb-sheen" x1="0" x2="1"><stop offset="0" stop-color="#e86ad8"/><stop offset=".3" stop-color="#6ab8e8"/><stop offset=".55" stop-color="#8be06a"/><stop offset=".8" stop-color="#f0d050"/><stop offset="1" stop-color="#e8806a"/></linearGradient>
+  <marker id="sb-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d6336c"/></marker>
+</defs></svg>
+<h1 id="title"></h1>
+<div class="sub" id="intro"></div>
+<div id="items"></div>
+<div class="item"><div class="q">Anything else?</div><textarea id="overall" rows="2" placeholder="Optional overall note"></textarea></div>
+<div class="bar">
+  <button class="copy" id="copy">Copy answers</button><span class="progress" id="progress"></span><span class="status" id="status"></span>
+  <textarea id="out" readonly></textarea>
+</div>
+<script type="application/json" id="review">/*__REVIEW_JSON__*/{
+  "review_id": "sample-review-1",
+  "project": "sample-short",
+  "title": "Review: sample short",
+  "intro": "Pick, approve or comment, then press Copy answers and paste the result into the chat.",
+  "items": [
+    {"id": "voice", "kind": "choice", "question": "Which narrator voice?", "why": "Same 2 lines read by each voice. Target: ~170 Hz pitch, ~166 words/min.",
+     "recommended": "b",
+     "options": [
+       {"id": "a", "label": "Voice A", "text": "Warm, slower", "facts": ["148 Hz", "159 wpm"]},
+       {"id": "b", "label": "Voice B", "text": "Bright, punchy", "facts": ["165 Hz", "161 wpm"]}
+     ]},
+    {"id": "script", "kind": "approve", "question": "Approve the script?", "why": "8 lines, ~85 words, ~31 s.",
+     "lines": ["Line one of the sample script.", "Line two of the sample script."]},
+    {"id": "board", "kind": "storyboard", "question": "Does the storyboard tell the story?", "why": "Rough sketches only: the final shots will differ.",
+     "panels": [
+       {"line": "Line one of the sample script.", "t": "0.0-2.1 s", "shot": "Macro, already moving", "svg": "<g class='rough'><rect class='kf' x='10' y='90' width='70' height='40'/><path class='cam' d='M45 80 L45 40'/></g>"},
+       {"line": "Line two of the sample script.", "t": "2.1-4.0 s", "shot": "Crane up"}
+     ]},
+    {"id": "title", "kind": "text", "question": "Any title you prefer?", "placeholder": "Optional"}
+  ]
+}</script>
+<script>
+const R = JSON.parse(document.getElementById('review').textContent.replace('/*__REVIEW_JSON__*/', ''));
+const A = {};                          // answers by item id
+const $ = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
+document.getElementById('title').textContent = R.title || 'Review';
+document.getElementById('intro').textContent = R.intro || 'Pick, approve or comment, then press Copy answers and paste the result into the chat.';
+const box = document.getElementById('items');
+for (const it of R.items) {
+  const card = $('div', 'item'); card.append($('div', 'q', it.question));
+  if (it.why) card.append($('div', 'why', it.why));
+  A[it.id] = { note: '' };
+  if (it.kind === 'choice') {
+    const opts = $('div', 'opts');
+    A[it.id].pick = null;
+    for (const o of it.options) {
+      const row = $('label', 'opt'); const r = $('input'); r.type = 'radio'; r.name = it.id; r.value = o.id;
+      const body = $('div'); const lab = $('span', 'olabel', o.label); body.append(lab);
+      if (it.recommended === o.id) body.append($('span', 'rec', 'my pick'));
+      if (o.text) body.append($('div', 'otext', o.text));
+      if (o.image) { const im = $('img', 'thumb'); im.src = o.image; body.append(im); }
+      if (o.audio) { const au = $('audio'); au.controls = true; au.preload = 'none'; au.src = o.audio; body.append(au); }
+      if (o.facts && o.facts.length) { const f = $('div', 'facts'); o.facts.forEach(x => f.append($('span', 'fact', x))); body.append(f); }
+      r.addEventListener('change', () => { A[it.id].pick = o.id; opts.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); row.classList.add('sel'); update(); });
+      row.append(r, body); opts.append(row);
+    }
+    card.append(opts);
+  } else if (it.kind === 'approve') {
+    A[it.id].verdict = null; A[it.id].line_notes = {};
+    if (it.body) card.append($('div', 'otext', it.body));
+    if (it.audio) { const au = $('audio'); au.controls = true; au.preload = 'none'; au.src = it.audio; card.append(au); }
+    if (it.lines) {
+      const ls = $('div', 'lines');
+      it.lines.forEach((t, i) => {
+        const ln = $('div', 'line'); const txt = $('div', null, t); const pen = $('button', 'pen', '✎'); pen.title = 'Comment on this line';
+        const ta = $('input', 'txt lnote'); ta.placeholder = 'Change to… / comment';
+        pen.onclick = () => { ta.classList.toggle('open'); ta.focus(); };
+        ta.oninput = () => { if (ta.value.trim()) A[it.id].line_notes[i + 1] = ta.value.trim(); else delete A[it.id].line_notes[i + 1]; update(); };
+        ln.append(txt, pen, ta); ls.append(ln);
+      });
+      card.append(ls);
+    }
+    const v = $('div', 'verdict');
+    for (const [k, lbl] of [['approve', 'Approve'], ['change', 'Needs changes']]) {
+      const b = $('button', 'vbtn ' + k, lbl);
+      b.onclick = () => { A[it.id].verdict = k; v.querySelectorAll('.vbtn').forEach(x => x.classList.remove('on')); b.classList.add('on'); update(); };
+      v.append(b);
+    }
+    card.append(v);
+  } else if (it.kind === 'storyboard') {
+    A[it.id].verdict = null; A[it.id].panel_notes = {};
+    const sb = $('div', 'sb'); if (it.panels.some(p => p.ref)) sb.style.setProperty('--sbw', '240px');
+    it.panels.forEach((p, i) => {
+      const pn = $('div', 'panel');
+      const hd = $('div', 'phead'); hd.append($('span', null, '#' + (p.n || i + 1)), $('span', null, p.t || '')); pn.append(hd);
+      const fr = $('div', 'frame');
+      if (p.image) { const im = $('img'); im.src = p.image; fr.append(im); }
+      else fr.innerHTML = '<svg viewBox="0 0 90 160" xmlns="http://www.w3.org/2000/svg">' + (p.svg || '') + '</svg>';
+      const fs = $('div', 'frames' + (p.ref ? ' two' : ''));
+      if (p.ref) {   // optional "what we actually built" frame next to the sketch (drift check)
+        const c1 = $('div'); c1.append(fr, $('div', 'flab', 'sketch'));
+        const rf = $('div', 'frame'); const im = $('img'); im.src = p.ref; rf.append(im);
+        const c2 = $('div'); c2.append(rf, $('div', 'flab', p.ref_label || 'built'));
+        fs.append(c1, c2);
+      } else fs.append(fr);
+      pn.append(fs, $('div', 'pvo', p.line || ''));
+      if (p.shot) pn.append($('div', 'pshot', p.shot));
+      const pen = $('button', 'pen', '✎ comment'); const ta = $('input', 'txt lnote'); ta.placeholder = 'Change to… / comment';
+      pen.onclick = () => { ta.classList.toggle('open'); ta.focus(); };
+      ta.oninput = () => { const k = String(p.n || i + 1); if (ta.value.trim()) A[it.id].panel_notes[k] = ta.value.trim(); else delete A[it.id].panel_notes[k]; update(); };
+      pn.append(pen, ta); sb.append(pn);
+    });
+    card.append(sb);
+    const v = $('div', 'verdict');
+    for (const [k, lbl] of [['approve', 'Approve'], ['change', 'Needs changes']]) {
+      const b = $('button', 'vbtn ' + k, lbl);
+      b.onclick = () => { A[it.id].verdict = k; v.querySelectorAll('.vbtn').forEach(x => x.classList.remove('on')); b.classList.add('on'); update(); };
+      v.append(b);
+    }
+    card.append(v);
+  } else if (it.kind === 'text') {
+    const ta = $('textarea'); ta.rows = 2; ta.placeholder = it.placeholder || '';
+    ta.oninput = () => { A[it.id].text = ta.value; update(); }; card.append(ta);
+  }
+  if (it.kind !== 'text') {
+    const n = $('input', 'txt note'); n.placeholder = 'Note (optional)';
+    n.oninput = () => { A[it.id].note = n.value; update(); }; card.append(n);
+  }
+  box.append(card);
+}
+document.getElementById('overall').oninput = update;
+function payload() {
+  const answers = {};
+  for (const it of R.items) {
+    const a = A[it.id], o = {};
+    if (it.kind === 'choice') o.pick = a.pick;
+    if (it.kind === 'approve') { o.verdict = a.verdict; if (Object.keys(a.line_notes).length) o.line_notes = a.line_notes; }
+    if (it.kind === 'storyboard') { o.verdict = a.verdict; if (Object.keys(a.panel_notes).length) o.panel_notes = a.panel_notes; }
+    if (it.kind === 'text') o.text = (a.text || '').trim();
+    if (a.note && a.note.trim()) o.note = a.note.trim();
+    answers[it.id] = o;
+  }
+  const overall = document.getElementById('overall').value.trim();
+  return { review_answers: R.review_id, project: R.project, answers, ...(overall ? { overall_note: overall } : {}) };
+}
+function update() {
+  const p = payload(); document.getElementById('out').value = JSON.stringify(p);
+  const need = R.items.filter(i => i.kind !== 'text');
+  const done = need.filter(i => (i.kind === 'choice' ? p.answers[i.id].pick : p.answers[i.id].verdict)).length;
+  document.getElementById('progress').textContent = done + ' / ' + need.length + ' answered';
+}
+document.getElementById('copy').onclick = async () => {
+  update(); const out = document.getElementById('out'); const st = document.getElementById('status');
+  try { await navigator.clipboard.writeText(out.value); st.textContent = 'Copied. Paste it into the chat.'; return; } catch (e) {}
+  out.focus(); out.select();
+  try { if (document.execCommand('copy')) { st.textContent = 'Copied. Paste it into the chat.'; return; } } catch (e) {}
+  st.textContent = 'Selected. Press Cmd+C, then paste it into the chat.';
+};
+update();
+</script>
+</body>
+</html>

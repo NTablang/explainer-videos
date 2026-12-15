@@ -1,0 +1,24 @@
+# The user's own verdicts: calibration for every judge (read BEFORE scoring)
+
+Our judges have twice passed or praised something the user then rejected. The rubric never held the user's taste, so it was
+added only after each rejection. These are the user's real verdicts, verbatim where quoted. Judges must check the candidate
+against them first: **a cut that repeats a rejected pattern cannot score >= 8 on any lens it touches, whatever the rubric says.**
+
+| Video / version | User verdict | What it means for scoring |
+|---|---|---|
+| Rivet v1 (three.js cartoon kit) | "egregious mistakes" | Wrong pipeline for a realistic topic = fail. |
+| Rivet v2 (Blender primitives + 1,377 lines of fix scripts; our judges gave 4/5) | "the most bad and poorest implementation I've ever seen" | Passing our checklist is not the same as a viewer liking it. Judge the viewing experience. |
+| Rivet v3 (primitives in a teal void) | "the items in the visuals are very poor representation of what they're supposed to represent" | Every object must be recognisable in a still with the sound off. |
+| **Rivet v4** (real BlenderKit A320, one continuous world) | **"I really really love it."** | The bar: real assets, one world, one camera, mechanism shown. |
+| Sprinkler | dropped: already covered by an existing Short | Novelty is non-negotiable. |
+| Villain-hitting v2 preview | liked "for its restraint" | Quiet and deadpan beats busy. |
+| Villain-hitting v3 (3 gags: floating arm, T-pose, queue stare) | "tacky" | At most ONE quiet glitch, played straight. More gags = lower score. |
+| Husband-daycare v2d (~12 loud uncanny moments) | "Yeah this is bad.. i think you're forgetting to think about how subtle the comedic gaffes (uncanny valley like things) are" | Any LOUD uncanny moment (broken arms, A-pose, clones, hovering hands, clipping) caps Visual and Motion at 6. |
+
+## How judges use this
+1. Before scoring, list which rows the candidate resembles (good or bad), with timestamps.
+2. One loud uncanny moment caps the "uncanny loudness" row at 6. Two or more cap the whole lens at 6.
+3. More than one deliberate gag caps the glitch row at 5.
+4. If the cut resembles Rivet v4 / Villain v2 (restraint, real objects, one world), say so: that is the target.
+
+Add a row every time the user gives a verdict on a cut (the coordinator does this in Phase 10).

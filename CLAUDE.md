@@ -1,0 +1,21 @@
+# Agent instructions: explainer-videos
+
+This repo makes original vertical 3D explainer Shorts (Blender + real assets + cloud GPU render + independent AI judges).
+The whole pipeline is the **`/viral-short` skill in `skills/viral-short/`**. Read `skills/viral-short/SKILL.md` first, then
+`references/USER_TASTE.md` and `references/PLAYBOOK.md` in full before scripting, building, rendering, reviewing or shipping any video.
+
+Layout:
+- `skills/viral-short/`: the pipeline (SKILL.md, references/, templates/, examples/). `skills/progress`, `skills/plain-eng`: helper skills.
+- `assets/library/`: reusable 3D models (Git LFS) + vetted BlenderKit IDs. Reuse before paying for anything.
+- `projects/<video>/`: text record of every video we made (summary, script, facts, judge reports, checkpoint log, links).
+- `.context/<slug>/`: per-video working folder (renders, blends, audio). Gitignored; never commit it.
+
+Non-negotiables (details in the playbook):
+- Measure, never assume: every claim about a reference or our output comes from saved measurements (`skills/viral-short/templates/tools/`).
+- Real assets first (BlenderKit via `templates/tools/measure/bk.py`, then `assets/library/`), recognisable in a still with sound off.
+- One continuous world and one continuous camera; show every mechanism physically; hold consequences in focus.
+- Independent judges grade against the reference, a first-time viewer and the user's past verdicts (`references/USER_TASTE.md`);
+  fix root causes, never stack patch scripts.
+- Checkpoint everything (CHECKPOINT.md, saved agent prompts, STATUS files, resumable renders); parallelise with multiple agents.
+- **Never make the user wait for the judges**: the moment a cut is assembled, send its link and the side-by-side, THEN judge.
+- Never commit secrets (`.env` holds the ElevenLabs key) or anything under `.context/`.
