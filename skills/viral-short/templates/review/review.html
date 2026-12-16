@@ -6,49 +6,66 @@
 <title>Review</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; padding: 20px 22px 40px; line-height: 1.45; }
+  body { font-family: var(--font-sans, system-ui, sans-serif); color: var(--foreground, #192437); background: var(--background, #fff); margin: 0; padding: 20px 22px 40px; line-height: 1.45; }
   h1 { font-size: 20px; margin: 0 0 4px; }
-  .sub { color: var(--muted-foreground); font-size: 13px; margin-bottom: 18px; }
-  .item { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 14px; }
+  .sub { color: var(--muted-foreground, #535e70); font-size: 13px; margin-bottom: 18px; }
+  .item { background: var(--card, #fff); border: 1px solid var(--border, #d8dee7); border-radius: var(--radius, 8px); padding: 14px 16px; margin: 0 0 14px; }
   .q { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
-  .why { color: var(--muted-foreground); font-size: 12.5px; margin-bottom: 10px; }
+  .why { color: var(--muted-foreground, #535e70); font-size: 12.5px; margin-bottom: 10px; }
   .opts { display: grid; gap: 8px; }
-  .opt { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; padding: 10px; border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); cursor: pointer; }
-  .opt:hover { background: var(--accent); }
-  .opt.sel { border-color: var(--primary); background: color-mix(in oklab, var(--primary) 10%, transparent); }
+  .opt { display: grid; grid-template-columns: 22px 1fr; gap: 8px; align-items: start; padding: 10px; border: 1px solid var(--border, #d8dee7); border-radius: calc(var(--radius, 8px) - 2px); cursor: pointer; }
+  .opt:hover { background: var(--accent, #eff5ff); }
+  .opt.sel { border-color: var(--primary, #1759b3); background: color-mix(in oklab, var(--primary, #1759b3) 10%, transparent); }
   .opt input { margin-top: 3px; }
   .olabel { font-weight: 600; }
-  .rec { font-size: 11px; font-weight: 600; color: var(--success-foreground); background: var(--success); border-radius: 999px; padding: 1px 7px; margin-left: 6px; }
+  .rec { font-size: 11px; font-weight: 600; color: var(--success-foreground, #166438); background: var(--success, #def5e6); border-radius: 999px; padding: 1px 7px; margin-left: 6px; }
   .otext { font-size: 13px; margin-top: 2px; white-space: pre-wrap; }
   .facts { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
-  .fact { font-size: 11px; color: var(--muted-foreground); border: 1px solid var(--border); border-radius: 999px; padding: 0 7px; }
+  .fact { font-size: 11px; color: var(--muted-foreground, #535e70); border: 1px solid var(--border, #d8dee7); border-radius: 999px; padding: 0 7px; }
   audio { width: 100%; height: 32px; margin-top: 6px; }
   img.thumb { max-width: 100%; border-radius: 6px; margin-top: 6px; }
   .lines { counter-reset: ln; margin: 6px 0 10px; }
-  .line { display: grid; grid-template-columns: 26px 1fr 26px; gap: 6px; padding: 4px 0; border-bottom: 1px dashed var(--border); font-size: 13.5px; }
-  .line::before { counter-increment: ln; content: counter(ln); color: var(--muted-foreground); font-size: 11px; padding-top: 2px; }
-  .pen { background: none; border: none; cursor: pointer; color: var(--muted-foreground); font-size: 13px; }
+  .line { display: grid; grid-template-columns: 26px 1fr 26px; gap: 6px; padding: 4px 0; border-bottom: 1px dashed var(--border, #d8dee7); font-size: 13.5px; }
+  .line::before { counter-increment: ln; content: counter(ln); color: var(--muted-foreground, #535e70); font-size: 11px; padding-top: 2px; }
+  .pen { background: none; border: none; cursor: pointer; color: var(--muted-foreground, #535e70); font-size: 13px; }
   .lnote { grid-column: 2 / 4; display: none; }
   .lnote.open { display: block; }
   .verdict { display: flex; gap: 8px; margin: 6px 0; }
-  .vbtn { padding: 6px 14px; border-radius: calc(var(--radius) - 2px); border: 1px solid var(--border); background: var(--secondary); color: var(--secondary-foreground); cursor: pointer; font: inherit; font-size: 13px; }
-  .vbtn.on.approve { background: var(--success); color: var(--success-foreground); border-color: var(--success); }
-  .vbtn.on.change { background: var(--warning); color: var(--warning-foreground); border-color: var(--warning); }
-  textarea, input.txt { width: 100%; font: inherit; font-size: 13px; padding: 7px 9px; border: 1px solid var(--input); border-radius: calc(var(--radius) - 2px); background: var(--background); color: var(--foreground); resize: vertical; }
+  .vbtn { padding: 6px 14px; border-radius: calc(var(--radius, 8px) - 2px); border: 1px solid var(--border, #d8dee7); background: var(--secondary, #f4f6f9); color: var(--secondary-foreground, #192437); cursor: pointer; font: inherit; font-size: 13px; }
+  .vbtn.on.approve { background: var(--success, #def5e6); color: var(--success-foreground, #166438); border-color: var(--success, #def5e6); }
+  .vbtn.on.change { background: var(--warning, #fff2da); color: var(--warning-foreground, #7c4607); border-color: var(--warning, #fff2da); }
+  textarea, input.txt { width: 100%; font: inherit; font-size: 13px; padding: 7px 9px; border: 1px solid var(--input, #c6cfdb); border-radius: calc(var(--radius, 8px) - 2px); background: var(--background, #fff); color: var(--foreground, #192437); resize: vertical; }
   .note { margin-top: 8px; }
-  .bar { position: sticky; bottom: 0; background: var(--background); border-top: 1px solid var(--border); padding: 12px 0 4px; margin-top: 10px; }
-  .copy { padding: 9px 18px; border-radius: var(--radius); border: none; background: var(--primary); color: var(--primary-foreground); font: inherit; font-weight: 600; cursor: pointer; }
-  .status { margin-left: 10px; font-size: 13px; color: var(--muted-foreground); }
-  #out { margin-top: 8px; font-family: var(--font-mono); font-size: 11.5px; height: 90px; }
-  .progress { font-size: 12px; color: var(--muted-foreground); margin-left: 10px; }
+  .bar { position: sticky; bottom: 0; background: var(--background, #fff); border-top: 1px solid var(--border, #d8dee7); padding: 12px 0 4px; margin-top: 10px; }
+  .copy { padding: 9px 18px; border-radius: var(--radius, 8px); border: none; background: var(--primary, #1759b3); color: var(--primary-foreground, #fff); font: inherit; font-weight: 600; cursor: pointer; }
+  .status { margin-left: 10px; font-size: 13px; color: var(--muted-foreground, #535e70); }
+  #out { margin-top: 8px; font-family: var(--font-mono, ui-monospace, monospace); font-size: 11.5px; height: 90px; }
+  .progress { font-size: 12px; color: var(--muted-foreground, #535e70); margin-left: 10px; }
+  .variant { border: 1px solid var(--border, #d8dee7); border-radius: var(--radius, 8px); margin: 12px 0; padding: 12px; }
+  .variant.sel { border-color: var(--primary, #1759b3); box-shadow: inset 3px 0 var(--primary, #1759b3); }
+  .variant label { display: flex; gap: 8px; align-items: baseline; cursor: pointer; }
+  .variant label input { margin: 0; }
+  .variant .subtitle { display: block; font-weight: 400; font-size: 13px; color: var(--muted-foreground, #535e70); margin-top: 3px; }
+  .variant .line { font-size: 14px; padding: 6px 0; }
+  .variant summary { font-size: 13px; font-weight: 600; cursor: pointer; padding: 4px 0; }
+  .variant .sb { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--sbw, 150px)), 1fr)); }
+  .variant .panel { min-width: 0; overflow-wrap: anywhere; }
+  .selection { font-size: 13px; font-weight: 600; }
+  .vbtn:disabled { opacity: .5; cursor: default; }
+  .vbtn.on { box-shadow: inset 0 0 0 2px currentColor; }
+  @media (max-width: 480px) {
+    body { padding: 12px; }
+    .item, .variant { padding: 10px; }
+    .verdict { flex-wrap: wrap; }
+  }
   /* storyboard: low-fi pencil panels */
   .sb { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--sbw, 150px), 1fr)); gap: 10px; margin: 8px 0 10px; }
-  .panel { border: 1px solid var(--border); border-radius: calc(var(--radius) - 2px); padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+  .panel { border: 1px solid var(--border, #d8dee7); border-radius: calc(var(--radius, 8px) - 2px); padding: 6px; display: flex; flex-direction: column; gap: 4px; }
   .panel .frame { aspect-ratio: 9 / 16; background: #f6f3ea; border: 1.5px solid #333; border-radius: 3px; overflow: hidden; }
   .panel .frame svg, .panel .frame img { width: 100%; height: 100%; display: block; object-fit: cover; }
-  .phead { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted-foreground); }
+  .phead { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted-foreground, #535e70); }
   .pvo { font-size: 12.5px; font-weight: 600; }
-  .pshot { font-size: 11.5px; color: var(--muted-foreground); }
+  .pshot { font-size: 11.5px; color: var(--muted-foreground, #535e70); }
   .panel .pen { align-self: flex-end; }
   .panel .lnote { display: none; } .panel .lnote.open { display: block; }
   .frame .k { fill: none; stroke: #2a2a2a; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; }
@@ -75,7 +92,7 @@
   .frame g.rough, .frame .rough { filter: url(#sb-rough); }
   .frames { display: grid; grid-template-columns: 1fr; gap: 4px; }
   .frames.two { grid-template-columns: 1fr 1fr; }
-  .flab { font-size: 10px; color: var(--muted-foreground); text-align: center; }
+  .flab { font-size: 10px; color: var(--muted-foreground, #535e70); text-align: center; }
 </style>
 </head>
 <body>
@@ -98,13 +115,13 @@
   "title": "Review: sample short",
   "intro": "Pick, approve or comment, then press Copy answers and paste the result into the chat.",
   "items": [
-    {"id": "voice", "kind": "choice", "question": "Which narrator voice?", "why": "Same 2 lines read by each voice. Target: ~170 Hz pitch, ~166 words/min.",
+    {"id": "voice", "kind": "choice", "question": "Which narrator voice?", "why": "Both read the same two lines. I recommend the higher, brighter voice for its brisk, natural delivery.",
      "recommended": "b",
      "options": [
        {"id": "a", "label": "Voice A", "text": "Warm, slower", "facts": ["148 Hz", "159 wpm"]},
-       {"id": "b", "label": "Voice B", "text": "Bright, punchy", "facts": ["165 Hz", "161 wpm"]}
+       {"id": "b", "label": "Voice B", "text": "Bright, expressive", "facts": ["175 Hz", "198 wpm"]}
      ]},
-    {"id": "script", "kind": "approve", "question": "Approve the script?", "why": "8 lines, ~85 words, ~31 s.",
+    {"id": "script", "kind": "approve", "question": "Approve the script?", "why": "8 lines, ~85 spoken words, ~26 s.",
      "lines": ["Line one of the sample script.", "Line two of the sample script."]},
     {"id": "board", "kind": "storyboard", "question": "Does the storyboard tell the story?", "why": "Rough sketches only: the final shots will differ.",
      "panels": [
@@ -116,11 +133,132 @@
 }</script>
 <script>
 const R = JSON.parse(document.getElementById('review').textContent.replace('/*__REVIEW_JSON__*/', ''));
-const A = {};                          // answers by item id
+const A = Object.create(null);                          // answers by item id
 const $ = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.textContent = h; return e; };
 document.getElementById('title').textContent = R.title || 'Review';
 document.getElementById('intro').textContent = R.intro || 'Pick, approve or comment, then press Copy answers and paste the result into the chat.';
 const box = document.getElementById('items');
+function addComment(row, notes, key, type) {
+  const pen = $('button', 'pen', type === 'panel' ? '✎ comment' : '✎');
+  const input = $('input', 'txt lnote');
+  const label = 'Comment on ' + type + ' ' + key;
+  pen.title = label;
+  pen.setAttribute('aria-label', label);
+  pen.setAttribute('aria-expanded', 'false');
+  input.setAttribute('aria-label', label);
+  input.placeholder = 'Change to… / comment';
+  pen.onclick = () => {
+    const open = input.classList.toggle('open');
+    pen.setAttribute('aria-expanded', String(open));
+    if (open) input.focus();
+  };
+  input.oninput = () => {
+    if (input.value.trim()) notes[key] = input.value.trim();
+    else delete notes[key];
+    update();
+  };
+  row.append(pen, input);
+}
+
+function scriptLines(lines, notes) {
+  const list = $('div', 'lines');
+  lines.forEach((text, i) => {
+    const row = $('div', 'line');
+    row.append($('div', null, text));
+    addComment(row, notes, i + 1, 'line');
+    list.append(row);
+  });
+  return list;
+}
+
+function storyboard(panels, notes) {
+  const sb = $('div', 'sb'); if (panels.some(p => p.ref)) sb.style.setProperty('--sbw', '240px');
+  panels.forEach((p, i) => {
+    const pn = $('div', 'panel');
+    const hd = $('div', 'phead'); hd.append($('span', null, '#' + (p.n || i + 1)), $('span', null, p.t || '')); pn.append(hd);
+    const fr = $('div', 'frame');
+    if (p.image) { const im = $('img'); im.src = p.image; fr.append(im); }
+    else fr.innerHTML = '<svg viewBox="0 0 90 160" xmlns="http://www.w3.org/2000/svg">' + (p.svg || '') + '</svg>';
+    const fs = $('div', 'frames' + (p.ref ? ' two' : ''));
+    if (p.ref) {   // optional "what we actually built" frame next to the sketch (drift check)
+      const c1 = $('div'); c1.append(fr, $('div', 'flab', 'sketch'));
+      const rf = $('div', 'frame'); const im = $('img'); im.src = p.ref; rf.append(im);
+      const c2 = $('div'); c2.append(rf, $('div', 'flab', p.ref_label || 'built'));
+      fs.append(c1, c2);
+    } else fs.append(fr);
+    pn.append(fs, $('div', 'pvo', p.line || ''));
+    if (p.shot) pn.append($('div', 'pshot', p.shot));
+    addComment(pn, notes, p.n || i + 1, 'panel');
+    sb.append(pn);
+  });
+  return sb;
+}
+
+function verdictButtons(answer, disabled = false) {
+  const buttons = $('div', 'verdict');
+  for (const [key, label] of [['approve', 'Approve'], ['change', 'Needs changes']]) {
+    const button = $('button', 'vbtn ' + key, label);
+    button.disabled = disabled;
+    button.setAttribute('aria-pressed', 'false');
+    button.onclick = () => {
+      answer.verdict = key;
+      for (const other of buttons.children) {
+        other.classList.toggle('on', other === button);
+        other.setAttribute('aria-pressed', String(other === button));
+      }
+      update();
+    };
+    buttons.append(button);
+  }
+  return buttons;
+}
+
+function addVariations(card, it, answer) {
+  answer.pick = null;
+  answer.verdict = null;
+  answer.line_notes = Object.create(null);
+  answer.panel_notes = Object.create(null);
+  const selection = $('div', 'selection', 'Choose a variation to approve it or request changes.');
+  selection.setAttribute('aria-live', 'polite');
+  const buttons = verdictButtons(answer, true);
+  it.options.forEach((option, index) => {
+    const section = $('section', 'variant');
+    const name = 'Variation ' + (index + 1);
+    section.setAttribute('aria-label', name);
+    const label = $('label');
+    const radio = $('input');
+    radio.type = 'radio';
+    radio.name = it.id;
+    radio.value = option.id;
+    const title = $('span', 'olabel', name);
+    if (option.id === it.recommended) title.append($('span', 'rec', 'recommended'));
+    if (option.label) title.append($('span', 'subtitle', option.label));
+    label.append(radio, title);
+    const lines = answer.line_notes[option.id] = {};
+    const panels = answer.panel_notes[option.id] = {};
+    const board = $('details');
+    const count = option.panels.length;
+    board.append($('summary', null, 'Storyboard · ' + count + (count === 1 ? ' panel' : ' panels')),
+                 storyboard(option.panels, panels));
+    section.append(label, scriptLines(option.lines, lines), board);
+    radio.onchange = () => {
+      answer.pick = option.id;
+      // A verdict is valid only for the specific pair the reviewer approved.
+      answer.verdict = null;
+      for (const button of buttons.children) {
+        button.disabled = false;
+        button.classList.remove('on');
+        button.setAttribute('aria-pressed', 'false');
+      }
+      selection.textContent = name + ' selected';
+      card.querySelectorAll('.variant').forEach(s => s.classList.toggle('sel', s === section));
+      update();
+    };
+    card.append(section);
+  });
+  card.append(selection, buttons);
+}
+
 for (const it of R.items) {
   const card = $('div', 'item'); card.append($('div', 'q', it.question));
   if (it.why) card.append($('div', 'why', it.why));
@@ -144,55 +282,13 @@ for (const it of R.items) {
     A[it.id].verdict = null; A[it.id].line_notes = {};
     if (it.body) card.append($('div', 'otext', it.body));
     if (it.audio) { const au = $('audio'); au.controls = true; au.preload = 'none'; au.src = it.audio; card.append(au); }
-    if (it.lines) {
-      const ls = $('div', 'lines');
-      it.lines.forEach((t, i) => {
-        const ln = $('div', 'line'); const txt = $('div', null, t); const pen = $('button', 'pen', '✎'); pen.title = 'Comment on this line';
-        const ta = $('input', 'txt lnote'); ta.placeholder = 'Change to… / comment';
-        pen.onclick = () => { ta.classList.toggle('open'); ta.focus(); };
-        ta.oninput = () => { if (ta.value.trim()) A[it.id].line_notes[i + 1] = ta.value.trim(); else delete A[it.id].line_notes[i + 1]; update(); };
-        ln.append(txt, pen, ta); ls.append(ln);
-      });
-      card.append(ls);
-    }
-    const v = $('div', 'verdict');
-    for (const [k, lbl] of [['approve', 'Approve'], ['change', 'Needs changes']]) {
-      const b = $('button', 'vbtn ' + k, lbl);
-      b.onclick = () => { A[it.id].verdict = k; v.querySelectorAll('.vbtn').forEach(x => x.classList.remove('on')); b.classList.add('on'); update(); };
-      v.append(b);
-    }
-    card.append(v);
+    if (it.lines) card.append(scriptLines(it.lines, A[it.id].line_notes));
+    card.append(verdictButtons(A[it.id]));
   } else if (it.kind === 'storyboard') {
     A[it.id].verdict = null; A[it.id].panel_notes = {};
-    const sb = $('div', 'sb'); if (it.panels.some(p => p.ref)) sb.style.setProperty('--sbw', '240px');
-    it.panels.forEach((p, i) => {
-      const pn = $('div', 'panel');
-      const hd = $('div', 'phead'); hd.append($('span', null, '#' + (p.n || i + 1)), $('span', null, p.t || '')); pn.append(hd);
-      const fr = $('div', 'frame');
-      if (p.image) { const im = $('img'); im.src = p.image; fr.append(im); }
-      else fr.innerHTML = '<svg viewBox="0 0 90 160" xmlns="http://www.w3.org/2000/svg">' + (p.svg || '') + '</svg>';
-      const fs = $('div', 'frames' + (p.ref ? ' two' : ''));
-      if (p.ref) {   // optional "what we actually built" frame next to the sketch (drift check)
-        const c1 = $('div'); c1.append(fr, $('div', 'flab', 'sketch'));
-        const rf = $('div', 'frame'); const im = $('img'); im.src = p.ref; rf.append(im);
-        const c2 = $('div'); c2.append(rf, $('div', 'flab', p.ref_label || 'built'));
-        fs.append(c1, c2);
-      } else fs.append(fr);
-      pn.append(fs, $('div', 'pvo', p.line || ''));
-      if (p.shot) pn.append($('div', 'pshot', p.shot));
-      const pen = $('button', 'pen', '✎ comment'); const ta = $('input', 'txt lnote'); ta.placeholder = 'Change to… / comment';
-      pen.onclick = () => { ta.classList.toggle('open'); ta.focus(); };
-      ta.oninput = () => { const k = String(p.n || i + 1); if (ta.value.trim()) A[it.id].panel_notes[k] = ta.value.trim(); else delete A[it.id].panel_notes[k]; update(); };
-      pn.append(pen, ta); sb.append(pn);
-    });
-    card.append(sb);
-    const v = $('div', 'verdict');
-    for (const [k, lbl] of [['approve', 'Approve'], ['change', 'Needs changes']]) {
-      const b = $('button', 'vbtn ' + k, lbl);
-      b.onclick = () => { A[it.id].verdict = k; v.querySelectorAll('.vbtn').forEach(x => x.classList.remove('on')); b.classList.add('on'); update(); };
-      v.append(b);
-    }
-    card.append(v);
+    card.append(storyboard(it.panels, A[it.id].panel_notes), verdictButtons(A[it.id]));
+  } else if (it.kind === 'variants') {
+    addVariations(card, it, A[it.id]);
   } else if (it.kind === 'text') {
     const ta = $('textarea'); ta.rows = 2; ta.placeholder = it.placeholder || '';
     ta.oninput = () => { A[it.id].text = ta.value; update(); }; card.append(ta);
@@ -205,12 +301,20 @@ for (const it of R.items) {
 }
 document.getElementById('overall').oninput = update;
 function payload() {
-  const answers = {};
+  const answers = Object.create(null);
   for (const it of R.items) {
     const a = A[it.id], o = {};
     if (it.kind === 'choice') o.pick = a.pick;
     if (it.kind === 'approve') { o.verdict = a.verdict; if (Object.keys(a.line_notes).length) o.line_notes = a.line_notes; }
     if (it.kind === 'storyboard') { o.verdict = a.verdict; if (Object.keys(a.panel_notes).length) o.panel_notes = a.panel_notes; }
+    if (it.kind === 'variants') {
+      o.pick = a.pick;
+      o.verdict = a.verdict;
+      for (const key of ['line_notes', 'panel_notes']) {
+        const entries = Object.entries(a[key]).filter(([, notes]) => Object.keys(notes).length);
+        if (entries.length) o[key] = Object.fromEntries(entries);
+      }
+    }
     if (it.kind === 'text') o.text = (a.text || '').trim();
     if (a.note && a.note.trim()) o.note = a.note.trim();
     answers[it.id] = o;
@@ -219,6 +323,7 @@ function payload() {
   return { review_answers: R.review_id, project: R.project, answers, ...(overall ? { overall_note: overall } : {}) };
 }
 function update() {
+  document.getElementById('status').textContent = '';
   const p = payload(); document.getElementById('out').value = JSON.stringify(p);
   const need = R.items.filter(i => i.kind !== 'text');
   const done = need.filter(i => (i.kind === 'choice' ? p.answers[i.id].pick : p.answers[i.id].verdict)).length;
