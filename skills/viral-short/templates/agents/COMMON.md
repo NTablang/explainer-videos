@@ -7,7 +7,7 @@ ROOT={{ROOT}}            SKILL=~/.claude/skills/viral-short
 3. LOCKED NARRATION: ROOT/audio/vo/vo.wav, word timings vo.words.json, line ranges vo.lines.json.
    Timing: 30 fps, global frame f = round(s*30)+1, N = {{N}} frames. Line ranges and stressed-word frames: {{LINES}}
 4. LAYOUT CONTRACT: ROOT/LAYOUT.md (metres, Z up, ground z=0, 1 BU = 1 m). Build in place at those coordinates.
-5. LOOK TARGETS: {{LOOK}}. Measure every gate still with `SKILL/.venv/bin/python SKILL/templates/tools/gates/measure_still.py <png>`.
+5. LOOK TARGETS: {{LOOK}}. Use saturated red, black, ivory and brass by default. Keep skin, labels and shadow textures legible. Measure every gate still with `SKILL/.venv/bin/python SKILL/templates/tools/gates/measure_still.py <png>`.
    It prints mean, p95, sat, warm% and cool%. Write the numbers into STATUS.md.
    Night scenes: warm practicals (~#f0bf99) are the brightest things in frame; the sky never outshines them. This holds in "dark"
    beats too: show darkness by contrast, never by an overall dim grade (playbook lesson 21).

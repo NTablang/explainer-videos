@@ -8,7 +8,7 @@ SPEC: copy the caption system MEASURED in ROOT/refs/REFS.md (font, cap height, c
 Defaults if REFS has none:
 - sentence case, Tahoma/Verdana Bold, white, a THICK dark outline (3-4 px) plus a soft shadow, no box
 - 1-4 words per card (median ~2.5), never across a sentence end
-- each card appears on its first word's frame and holds until the next card
+- start on the first word. Check both edges of the card and the camera move between them. Reposition or clear early to protect eyes, mouths, object contact, prices and attribution
 - MIN card length 0.35 s (merge short ones); the last card clears ~0.4 s before the end
 - highlight words in white or a subtle tint, never low-contrast yellow on bright scenes (fake Paris lesson 28)
 - never place a card over the brightest region of a frame: check the band luma per frame

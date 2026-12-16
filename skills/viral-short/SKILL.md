@@ -1,20 +1,20 @@
 ---
 name: viral-short
-description: End-to-end maker of an ORIGINAL vertical 3D explainer Short (1080x1920, ~28-34 s), our full proven pipeline. Online novelty check, research, script plus judge, Higgsfield narration, Blender world built from real or generated assets, one continuous camera, captions, sound design, cloud GPU render, assembly, a side-by-side against a reference, and 3 independent judges. Argument = a topic (build it), a genre (list the top 10 original ideas and wait for the user's pick), or nothing (invent the most viral original idea and build it). Always checks online that nobody has already covered the topic. Stops once for the user's storyboard + voice review page (and the genre-mode topic pick); after that runs unattended, assuming the user is away, and drives the video to its best quality. With an overnight/unattended request ("--overnight", "end to end without my approval") it never stops. Use when the user runs /viral-short, or asks to "make a new short/video about X", "come up with a viral short", or "give me short ideas for <genre>".
+description: Create original vertical 3D explainer Shorts from a topic, genre or open idea request. Research facts and novelty, offer five paired scripts and storyboards with voice auditions, reuse 3D assets, animate in Blender, synchronize Foley, render and review. Use for /viral-short or requests to make an explainer video. Overnight mode chooses a direction without waiting.
 ---
 
 # /viral-short: topic to finished, judged Short
 
-Everything needed is inside this skill folder (SKILL=~/.claude/skills/viral-short). A fresh session needs no other context.
+Use this checkout’s `skills/viral-short` as SKILL. Resolve the sibling [Foley skill](../foley/SKILL.md) and `assets/library` from the same repo, even when invoked via a symlink.
 Proven on: the rivet video (user: "I really really love it" on v4), the sprinkler short (dropped: not original) and fake Paris
 (v1 judged 4/10, v2 judged 6.5-7/10). Their lessons are folded into `references/PLAYBOOK.md`.
 
 ## 0. Operating mode: user-present until the storyboard is approved, then AFK
 **Before the storyboard approval (user request 2026-12-13): the user is present.** Run topic, facts, script, the blind
-storyboard judge loop and the voice auditions on your own, then send ONE review page (storyboard + voice choices, §6b)
+storyboard judge loop and the voice auditions on your own, then send ONE review page (five paired variations + voice choices, §6b)
 and END THE TURN to wait for the pasted `review_answers`. If they ask for changes, apply them (re-judge if the board
 changed), re-send the page and wait again. Stop waiting only on an `approve` verdict for the storyboard. A voice left
-blank = your recommended pick. Genre mode also waits for the topic pick.
+blank = your recommended pick. Approve only the chosen script and its matching storyboard. Genre mode also waits for the topic pick.
 **Overnight mode (user request 2026-12-13) skips every stop.** Turn it on when the request says so in any words:
 `--overnight`, "unattended", "end to end without my approval", "no approvals", "while I sleep". Then:
 - Still run the blind storyboard judge loop and still build + publish the storyboard + voice page (so the user can look later),
@@ -75,6 +75,17 @@ all (§0). Example: `/viral-short why do bridges have expansion joints --overnig
 Never script a topic that an existing Short or explainer with >= 1M views already covers.
 
 ## 3. Standing rules from the user (always in force)
+
+### Defaults for new productions
+
+Use the current brief first. The following are creative defaults. Reference medians describe other videos.
+- **Five directions.** Write five distinct scripts, one sentence per line. Pair each with its own camera-view sketches. Offer all five in one review and produce only the selected direction. See PIPELINE phase 3.
+- **Color.** Start with saturated deep red, rich black, ivory and restrained brass. Test the hero, skin tones, shadow detail and lettering at phone size. Preserve factual colors and use another palette when the story needs it.
+- **Voice.** Audition a naturally higher, expressive register at a brisk conversational pace. Plan around 200 spoken wpm, usually 190–205. Prefer a clear number and natural emphasis over forcing a speed.
+- **Performance.** For playful adult scenes, use audible, breathy, flirtatious vocal reactions on selected character movements. Give each a visible motivation. Keep the hook and payoff intelligible. See [performance notes](references/PLAYBOOK.md#performance-and-staging).
+- **Object sound.** Invoke [Foley](../foley/SKILL.md) for every production with object interactions. Plan contacts at layout, build separate physical and reaction tracks, then verify both preview and final. Read and run the linked instructions directly if the command is unavailable.
+
+### Production rules
 - **House style: at most ONE quiet, almost-accidental "Blender-short" glitch** (user 2026-12-13, revised after v3 felt tacky).
   Example: a floating arm doing the strike while she sits calmly. Play it totally straight: no prop, sting or camera move pointing at it.
   Never a gag reel. Rules are in `references/PLAYBOOK.md` §0b.
@@ -83,6 +94,7 @@ Never script a topic that an existing Short or explainer with >= 1M views alread
 - **Never make the user wait for the judges.** The moment a cut is assembled, send its link and the side-by-side link, THEN
   launch the judges. The same for every re-cut and preview.
 - **Measure, never assume.** Every claim about a reference or our output comes from a saved measurement.
+- For each important beat, apply [Viewer questions](references/PLAYBOOK.md#viewer-questions) at script, board and preview.
 - **Real assets first, via the asset ladder:** (1) free BlenderKit, (2) our paid-model library `LIB`, (3) only then a new
   Higgsfield image-to-3D model, which is then ADDED to LIB. Preview every asset and LOOK. Every object must be
   recognisable in a still with the sound off. One continuous world, one continuous camera, mechanisms shown physically.
@@ -111,9 +123,10 @@ Never script a topic that an existing Short or explainer with >= 1M views alread
 (`git -C "$(realpath ~/.claude/skills/viral-short)" rev-parse --show-toplevel`). Read its LIBRARY.md at phase 5.
 1. **Asset ladder.** Use free BlenderKit first (LIB/blenderkit/BLENDERKIT.tsv lists assets we already vetted; fetch.sh re-downloads).
    Use a LIB model only if no free asset passes the still test. Generate new (38 cr) only if both fail. Every new GLB goes into
-   LIB with source.jpg, stats.json, preview.jpg (LIB/tools/lib_preview.py) and a LIBRARY.md row (job ids, credits).
+   LIB with source.jpg, stats.json, preview.jpg (LIB/tools/lib_preview.py) and a LIBRARY.md row (generation method, credits).
    **Save to LIB automatically, without asking (user 2026-12-13):**
-   - the moment a new model is generated: GLB + source.jpg + stats.json + preview.jpg + LIBRARY.md row
+   - Before generation run `python3 assets/library/tools/catalog.py search` with role or clothing terms. Preview suitable matches and test a rig variant. Fetch missing LFS objects before rejecting a candidate.
+   - Save each usable generation immediately, including alternates. Follow [library intake](../../assets/library/LIBRARY.md#save-each-new-model), run `python3 assets/library/tools/catalog.py check` and verify LFS tracking. Keep private job IDs in CHECKPOINT.md.
    - after asset vetting: every BlenderKit asset you reviewed goes into LIB/blenderkit/BLENDERKIT.tsv as ok / REJECT / unused, with a note
    - then `git add` only those LIB paths and commit on the current branch (GLBs go through LFS)
    - never sweep in other files, and never push unless asked
@@ -136,18 +149,18 @@ Never script a topic that an existing Short or explainer with >= 1M views alread
 | 0 | Setup: `bash SKILL/setup.sh`, ROOT=`<cwd>/.context/<slug>/`, CHECKPOINT and RESUME | folders, checklist | setup prints all tools |
 | 1 | Topic + novelty | topic/NOVELTY.md (+ IDEAS.md) | CLEAR (if not, switch to an original angle and log it; genre mode waits for the pick) |
 | 2 | Facts agent + craft-refs agent (parallel) | facts/FACTS.md, refs/REFS.md | every number sourced or measured |
-| 3 | Script (you) + script judge, then CAST.md + storyboard + blind storyboard judge, then the user review page (storyboard + voice auditions) | script/script_vN.md, storyboard/CAST.md, storyboard/judge_rN.md, review artifact | script judge PASS (all >= 8); storyboard judge PASS (every panel >= 7 on all lenses, board >= 8) or plateau -> fix script gaps; page sent; **WAIT for the user's approve** (the last stop; AFK from here on). Overnight mode: don't wait, lock your picks |
-| 4 | Voice (Higgsfield TTS) | audio/vo/vo.wav, words, lines | pauses <= 1 s, ~165-175 wpm |
-| 5 | Layout + beat plan + COMMON.md | LAYOUT.md, agents/COMMON.md | every line has a hero and a stressed-word frame |
+| 3 | Five script and board pairs, blind reviews, one selection page with short voice auditions | script/script_vN.md, storyboard/CAST.md, storyboard/judge_rN.md, review artifact | script judge PASS (all >= 8); storyboard judge PASS (every panel >= 7 on all lenses, board >= 8) or plateau -> fix script gaps; page sent; **WAIT for the user's approve** (the last stop; AFK from here on). Overnight mode: don't wait, lock your picks |
+| 4 | Voice for the selected script | audio/vo/vo.wav, words, lines | pauses <= 1 s, pitch and spoken pace checked against the brief |
+| 5 | Layout + contact plan with Foley + COMMON.md | LAYOUT.md, agents/COMMON.md | every line has a hero and a stressed-word frame |
 | 6 | Parallel build: builders, captions, sound, director | packed .blends, overlay.mov, master.wav | STATUS DONE + measured gate stills |
-| 7 | Preview: animatic + gates + preview cut to the user + preview judges | renders/<slug>-v<N>-preview.mp4 | all automatic gates; **every judge lens >= 8 before the final render** |
+| 7 | Preview: animatic + gates + preview cut to the user + preview judges | renders/<slug>-v<N>-preview.mp4 | Foley coverage and sync plus all automatic gates; **every judge lens >= 8 before the final render** |
 | 8 | Final: cloud render, sound re-sync, assembly, side-by-side | renders/<slug>-v<N>.mp4 + side-by-side | frames == N, sfx_sync all within 2 frames; **send links at once** |
 | 9 | 3 judges, then the AUTONOMOUS fix loop (root-cause plan → fix → preview → partial or full render → judges) | judging/*-r<N>.md, V<N+1>_PLAN.md, SUMMARY.md | loop until SHIP (all >= 8) or a stop rule fires (PIPELINE phase 9) |
 | 10 | Write the lessons back | PLAYBOOK.md §3b-style, NOVELTY.md lists | done before you finish |
 
 If ROOT already exists with a CHECKPOINT.md, **resume** from its last log line instead of restarting.
 
-## 5. Templates and tools (copy into ROOT, then edit; never edit the skill copies in place for one project)
+## 5. Templates and tools (copy into ROOT before adapting them to a project)
 - `templates/review/`: review.html + build_review.py: the user review page (choice / approve / storyboard / text), §6b.
 - `templates/agents/storyboard_judge.md`: the blind storyboard judge (PIPELINE Phase 3). Example run: `examples/storyboard_gas/`.
 - `templates/agents/`: briefs with {{PLACEHOLDERS}}: COMMON, facts, refs, script_judge, builder, director, captions, sound,
@@ -181,7 +194,7 @@ Python: `SKILL/.venv/bin/python` (numpy, scipy, soundfile, PIL, yt-dlp). Blender
 ## 6b. User reviews in a page, not in chat (user request 2026-12-13)
 Whenever the user must pick or approve something (genre top-10 pick, script, voice, look stills, any judgement call), do NOT dump a
 blurb + loose audio files in chat. Build a review page instead:
-1. Write a spec JSON (`templates/review/build_review.py` docstring: items of kind `choice` (options with audio/image/facts and
+1. For the five script and board pairs use one `variants` item plus a voice `choice`. Use `storyboard` for single-board revisions and drift checks. Write a spec JSON (`templates/review/build_review.py` docstring: items of kind `variants` (five pairs), `choice` (options with audio/image/facts and
    your `recommended` pick), `approve` (script lines; per-line comments), `storyboard` (one low-fi sketch panel per
    script line, per-panel comments; PIPELINE Phase 3), `text`).
 2. `SKILL/.venv/bin/python SKILL/templates/review/build_review.py spec.json <cwd>/.context/artifacts/<dir>` (embeds the clips; <= 8 MB).
@@ -189,5 +202,5 @@ blurb + loose audio files in chat. Build a review page instead:
    with a 1-line /plain-eng note. Conductor template: `short-review` (if it's missing, `CreateArtifactTemplate` from
    `templates/review/review.html`; after editing review.html, copy it into the workspace and `UpdateArtifactTemplates`).
 4. The user presses **Copy answers** and pastes `{"review_answers": "<review_id>", "answers": {...}}`. Apply it, log it in CHECKPOINT.md.
-The storyboard + voice page is the one page you WAIT on (end the turn; the user pastes answers), except in overnight mode (§0). Any later page (look stills,
+The five-variation + voice page is the one page you WAIT on (end the turn; the user pastes answers), except in overnight mode (§0). Any later page (look stills,
 V2 options) is AFK: build it, proceed with your recommended pick, and say the page can override it.

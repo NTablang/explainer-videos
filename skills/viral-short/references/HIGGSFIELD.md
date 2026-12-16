@@ -3,17 +3,24 @@ The user pre-approved all Higgsfield spend (GPU, TTS, generations): "Assume that
 in the future." Still spend efficiently and report the credits spent at each delivery. Check `balance` at the start.
 Load tool schemas with ToolSearch (`select:mcp__claude_ai_Higgsfield__<name>`) before the first call.
 
+## Voice direction for either provider
+- Unless the brief asks otherwise, recommend a **bright, naturally high-pitched, expressive** voice with a slightly fast conversational pace. Aim for **190–205 spoken wpm** across the full read.
+- Audition 3–5 voices on the same 1–2 short lines. Include the hook and a tricky name, figure or turn when possible. Compare natural pitch, changes in stress and clarity. A higher register should still sound relaxed through the whole phrase. Retake a strained or sing-song read before trying pitch or speed processing.
+- Measure the selected full take again after trimming. Count words as spoken, including both parts of “twenty-eight.” Supply expanded, space-separated speech text to the counters. Divide by the first-to-last speech span in minutes, including internal pauses (`wpm_span` in `elevenlabs/meas.py` or `wpm_all` in `meas_vo.py`). Keep total internal pauses ≤ 1 s. `wpm_inner` excludes pauses.
+- Save the method, median F0, pitch spread, pace, pause total and listening notes in `audio/VOICE.md`. Compare pitch with the same estimator. Our hotel take measured 178 Hz median F0 and 207.8 spoken wpm across 29.45 s with `elevenlabs/meas.py`. This is one example. There is no universal pitch cutoff.
+- Check the full phrases and the final mix by ear and with an independent transcript. Verify names, numbers, units and key nouns. Give a price or payoff extra time locally. If listening is unavailable, say which checks remain unverified.
+
 ## Narration via the user's OWN ElevenLabs account (preferred since 2026-12-14: the user asked for "non-free but amazing voices")
 - Key: ELEVENLABS_API_KEY in the repo .env (never print it). Plan was Starter (30k chars/month); a full ~90-word take costs ~500 chars.
 - Library voices work directly in /v1/text-to-speech/<voice_id> (no need to add them). Search GET /v1/shared-voices
   (gender, language=en, accent, use_cases, search, sort=usage_character_count_1y).
 - MEASURED (husband-daycare, 99 calls): the genre narrator (8 top Zack Shorts) = F0 178.8 Hz, pitch movement 6.18 st (std), 159 wpm.
-  Best match: **Alex `yl2ZDV1MzN4HbQJbMihG`, model eleven_turbo_v2_5, voice_settings.speed 0.85** (169 Hz, 6.35 st, 162 wpm). #2 Larry (v2).
+  Closest match in that study was Alex `yl2ZDV1MzN4HbQJbMihG`, model eleven_turbo_v2_5, voice_settings.speed 0.85 (169 Hz, 6.35 st, 162 wpm). Larry (v2) came second. Use the voice direction above for new projects.
   - eleven_v3 IGNORES speed; on v2 slowing also drops pitch 2.4-4.3 st; turbo + speed keeps pitch. Stability/style didn't move liveliness.
   - The model changes a voice's pitch (Larry 168 Hz on v2, 128 Hz on v3); library previews don't predict v3.
-  - Single takes vary up to 7.5 st: render 4-8 full takes and pick by measurement (STT word errors first, then F0/wpm).
+  - Single takes varied by up to 7.5 st. Render the full script only with the chosen voice, then retake as needed for clarity and delivery.
   - "ten-euro" was heard as "10-year" in 5 of 8 takes: STT-check every number/unit phrase and pick a clean take.
-- Tools: templates/audio/elevenlabs/ (tts.py, tts_final.sh <name> <text> <out.wav> --measure, meas.py: F0 median/std, wpm, pauses, WER, LUFS).
+- Copy `templates/audio/elevenlabs/` into the project. For `bash tts_final.sh NAME TEXT_FILE OUT.wav --measure`, put a private `final.json` beside that script, e.g. `[{"name":"take","voice_id":"YOUR_VOICE_ID","model":"eleven_turbo_v2_5","settings":{}}]`. Use the chosen audition’s actual model and settings. Pass the path to the script text. Check F0, pace, pauses and transcription in the measurement file.
 
 ## Narration (TTS) via Higgsfield (fallback)
 - Model: `generate_audio` with `{"model":"text2speech_v2","variant":"elevenlabs","voice_type":"preset","voice_id":…,"prompt":<full script>}`.
@@ -22,11 +29,10 @@ Load tool schemas with ToolSearch (`select:mcp__claude_ai_Higgsfield__<name>`) b
   - **Archie** `bd072316-f77c-588b-b6e5-e46b9b03d008`: the v2 pick; F0 141 Hz, natural ~185 wpm, few pauses.
   - **Fraser** `6705e465-7b52-5915-a1d8-b1222885e01d`: deep (118-131 Hz), slow, many pauses.
   - Browse others with `list_voices` (size 100).
-- Targets: genre narrator F0 ~170 Hz (Zack-style, 162-179) or ~131 Hz (engineering niche). Total pause 0.2-1.0 s,
-  ~165-175 wpm including pauses.
+- The reference medians (~170 Hz for Zack, ~131 Hz for engineering) describe those samples. Apply the same voice direction above to fallback auditions.
 - Download each result with curl from its URL (mp3), then convert:
   `ffmpeg -i take.mp3 -ar 48000 -ac 1 -c:a pcm_s24le take.wav`.
-- Measure every take:
+- Measure every take with a transcript of just the recorded lines, writing out figures and units as spoken and separating hyphenated words with spaces:
   ```
   SKILL/.venv/bin/python SKILL/templates/audio/meas_vo.py script.txt take*.wav
   ```
@@ -53,7 +59,7 @@ Load tool schemas with ToolSearch (`select:mcp__claude_ai_Higgsfield__<name>`) b
 
 ## Image to 3D (the last rung of the asset ladder: check free BlenderKit and LIB first; SKILL.md cost rules 1-2)
 - Every model you generate goes into LIB right away (model.glb, source.jpg, `lib_preview.py` stats+preview, LIBRARY.md row
-  with the job ids and credits).
+  with the method and credits). Keep job IDs in the private checkpoint.
 - People: generate the rigged version DIRECTLY (one job, 38 cr). Fake Paris wasted 38 cr making a static engineer first.
   Make crowds from one base with LIB/tools/variants.py, not with more generations.
 - Props and vehicles:
