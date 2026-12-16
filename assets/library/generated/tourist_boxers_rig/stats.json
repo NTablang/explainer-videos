@@ -1,0 +1,20 @@
+{
+ "file": "model.glb",
+ "mb": 10.2,
+ "tris": 40080,
+ "dims_m": [
+  1.902,
+  2.0,
+  2.707
+ ],
+ "bones": 24,
+ "actions": [
+  "Armature|Idle|baselayer"
+ ],
+ "materials": [
+  "Material_0"
+ ],
+ "textures": [
+  "2048x2048"
+ ]
+}
