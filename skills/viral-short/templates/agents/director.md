@@ -31,8 +31,8 @@ GATES (automatic, before any cloud render; write the numbers into STATUS.md):
 - The final scene is < ~8M evaluated tris; the .blend is packed. A render.py at ROOT/director/ is copied from
   SKILL/templates/cloud/render.py.
 ANIMATIC: 360x640 at 8 spp locally via tools_bl.sh, or ask the coordinator for a cloud preview (720p, 16 spp).
-Write ROOT/director/events.json, MEASURED on the animatic. List every visible event (lights on/off, impacts, whips, hops), each
-as {"name","frame","t": (frame-1)/30,"kind":"light"|"motion","box":[x0,y0,x1,y1] for local events}. This is exactly
+Apply the spotting step in skills/foley/SKILL.md. Frame the hand and the object through contact, with related props together. Write ROOT/director/events.json, MEASURED on the animatic. List every visible event (lights on/off, impacts, whips, hops), each
+as {"name","action","material","frame","t": (frame-1)/30,"kind":"light"|"motion","box":[x0,y0,x1,y1] for local events}. This is exactly
 the input format of SKILL/templates/tools/gates/sfx_sync.py. The sound builder syncs to it, and the coordinator re-runs sfx_sync on
 the final render.
 NOTES: gate_motion.py needs a 15 fps copy: `ffmpeg -i animatic.mp4 -vf "select='not(mod(n,2))',setpts=N/15/TB" -r 15 animatic_15fps.mp4`.
