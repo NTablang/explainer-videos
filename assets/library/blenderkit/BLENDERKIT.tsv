@@ -198,3 +198,10 @@ tvcam_movie_camera	b388ed23-9efb-4bcc-9b76-268ff9fe1768	Movie camera	royalty_fre
 tvcam_digital_movie	2c6e1086-7a16-4c57-a893-22e31e7e5b8d	Digital Movie Camera	royalty_free	42815 faces (listing)	0.150x0.437x0.222 (listing)	REJECT	Thumbnail only: ARRI-style cinema camera body with antennas and prime lens; no shoulder pad/viewfinder - reads as cinema rig not news cam.
 tvcam_camcorder	3c94be19-9afe-44ae-aeb8-027400d882cb	Camcorder	royalty_free	2956 faces (listing)	0.097x0.196x0.088 (listing)	REJECT	Thumbnail only: consumer handheld camcorder (20cm), not shoulder broadcast.
 tvcam_camcorder_canon	4ae15620-9e37-4e8a-b41b-62882bdd0b79	Camcorder Canon	royalty_free	7010 faces (listing)	0.061x0.120x0.092 (listing)	REJECT	Thumbnail only: small silver consumer camcorder, reads as a box.
+mat_american_walnut_veneer	1acc3d68-000f-4ca9-976a-caf9c6139aad	American Walnut Veneer	cc_zero			ok	Poly Haven wood scan, warm oiled stain at 1.12 tiles/m for Hotel Zed desk, 4K diffuse and 2K normal from packed blend
+hdr_misty_pines	b167c06b-1830-433b-89dc-8656ee55138a	Misty Pines	cc_zero			ok	Poly Haven overcast pine forest at 2K, cropped view outside Hotel Zed window
+zed_bell	568fd8b6-f080-4175-bf95-65bddd097bc8	Antique Reception Desk Bell	royalty_free	8854	0.091x0.091x0.079	ok	Hotel counter, silver dome and brass base
+zed_drum	83197032-0d5e-4894-b441-d7ae13013659	Calendar – Minimal Table Decoration	royalty_free	6404	0.179x0.130x0.160	unused	Rotary desk calendar, no flipping pages
+ost_shirt	8a1db7b1-520c-4a2a-b5ac-e4f0b446f552	Crumpled T-Shirt Fabric Scan	royalty_free	215639	0.374x0.284x0.085	ok	Wadded cotton, use as tossed shirt with custom colour and reduced mesh
+ost_scales	3c8978f8-8752-4c85-9c5a-0b7d71488450	Electronic scales	royalty_free	30552	0.26x0.26x0.024	REJECT	Realistic but fixed small readout, no mechanical dial
+ost_coffee	117cd018-4f4e-4809-8216-65847d02603a	Cup of coffee	royalty_free	9388	0.149x0.095x0.081	ok	Porcelain cup, foam spiral and sculpted saucer. Swap decal surfaces to plain china (Ostfriesland).

@@ -20,7 +20,7 @@
 
 ## 🎬 What I've made
 
-Five Shorts so far, each on a topic nobody had already covered. Click a clip to watch the full video.
+Five examples, each on a topic nobody had already covered. Click a clip to watch the full video.
 
 <table>
   <tr>
@@ -58,14 +58,14 @@ Five Shorts so far, each on a topic nobody had already covered. Click a clip to 
 
 ## 🧭 How I make them
 
-I type one command, `/viral-short <topic>`, in Claude Code. A team of agents researches the topic, writes the script, builds the scene in
-Blender, renders it on rented cloud GPUs and judges the result. I step in once, to approve the storyboard and the narrator's voice,
-and again at the end to say whether I actually like it. That last step matters most: my verdicts have overruled the AI judges more than once.
+I start with `/viral-short <topic>`. I compare five scripts sentence by sentence, open the matching storyboards and choose a voice. Only the selected story goes into full production. The agents reuse characters from my [3D library](assets/library/LIBRARY.md), animate in Blender and check the finished cut against the brief.
+
+One tricky part is telling when a foot actually hits a scale while the camera is moving. The [Foley workflow](skills/foley/SKILL.md) checks physical sound separately from speech and keeps the original automatic result alongside any frame-by-frame correction. [See the nine-cue hotel case study](projects/hotel-ostfriesland/production.md).
 
 ```mermaid
 flowchart LR
     A["💡 Topic<br/>novelty check"] --> B["🔎 Research<br/>sourced facts"]
-    B --> C["✍️ Script +<br/>storyboard"]
+    B --> C["✍️ Five scripts +<br/>storyboards"]
     C --> H{{"👤 I approve<br/>board + voice"}}
     H --> D["🎙️ Voice"]
     D --> E["🧱 Agents build<br/>world · people · camera<br/>captions · sound"]
@@ -139,18 +139,24 @@ This is a personal setup, built and tested only on my own Mac. If you'd like to 
 git clone https://github.com/NTablang/explainer-videos.git && cd explainer-videos
 git lfs pull                                   # 3D models in assets/library
 git config core.hooksPath .githooks            # blocks commits containing keys or .env files
-for s in viral-short progress plain-eng; do ln -s "$PWD/skills/$s" ~/.claude/skills/$s; done
+git lfs install --local                         # add the LFS hooks alongside the secret check
+python3 assets/library/tools/catalog.py check  # verify the actual models and previews
+mkdir -p ~/.claude/skills
+for s in viral-short foley progress plain-eng; do ln -s "$PWD/skills/$s" ~/.claude/skills/$s; done
 bash skills/viral-short/setup.sh               # Python venv, ffmpeg/Blender checks, OCR helper
 ```
 
 Then `/viral-short <a topic>` in Claude Code. You'll need macOS, Blender 5.1, ffmpeg and a Higgsfield account (voice, generated models,
 cloud GPUs). The villain-hitting Short cost me about 220 Higgsfield credits end to end.
 
+To check the audio workflow offline after setup, run `skills/viral-short/.venv/bin/python -m unittest discover -s skills/foley/tests`. The tests generate their own video and audio with FFmpeg.
+
 <details>
 <summary><b>What's where in this repo</b></summary>
 
 ```text
 skills/viral-short/   the pipeline: SKILL.md, references/ (playbook, measurements, lessons), templates/, examples/
+skills/foley/         contact planning, physical sound design and sync checks
 skills/progress/      /progress: a % status table for long multi-agent runs
 skills/plain-eng/     /plain-eng: short plain-English replies
 assets/library/       my reusable 3D models (Git LFS) + vetted free BlenderKit IDs

@@ -22,7 +22,11 @@
   - **The ~10 non-Zack odd-business Shorts with 5M+ views could not be found.** I tried 36 searches, view-sorted Shorts searches, and the Shorts tabs of 7 channels, and read the views of 266 candidates. The best was 2.55M (`tools/search_log.md`). This matches `shorts-study/TOP30.md`, where the best non-Zack Short in the whole genre had 46M views. At this view level, the genre is Zack D. Films.
 
 ## 1. The engine: a beat template with timing
-The template is timed for a **33 s, ~88-word** Short. Genre medians: 33.0 s, 86 words, 160.6 wpm, 6 sentences of ~15 words.
+The table models a **33 s, ~88-word** reference. The genre medians were 33.0 s, 86 words, 160.6 wpm and 6 sentences of ~15 words.
+
+**For a new script**, write for a bright, naturally high-pitched, expressive read at **190–205 spoken wpm** unless the brief calls for a different delivery.
+Use the percentages below to place beats. At 200 wpm, 88 spoken words take about 26.4 s before the tail. Say prices, dates and units aloud when counting.
+Keep the shorter cut if the payoff lands. If a number or a turn feels rushed, trim the surrounding words to give it room.
 
 | beat | when (s / %) | what the words do | measured basis |
 |---|---|---|---|
@@ -145,4 +149,4 @@ In short, **LOW Shorts in this genre are just as fast, concrete and early. They 
 7. **A chain, not an inventory.** There are at least 3 causal links and at most 1 list sentence. Each fact causes or reframes the next. [R7: median 3.8 vs 2.35 per 100 words; HIGH list sentences median 0]
 8. **The payoff ending.** The last line, at 85 to 96%, is a consequence, twist, irony or number that answers the hook. No cliché, summary, moral or CTA. [R5: 14/18 vs 1/6]
 9. **The strongest fact is placed, not buried.** The best fact sits at either the turn or the payoff, and it is set up by an earlier line, so it answers a question the viewer already has.
-10. **Visual and spoken plainly.** Every sentence names something a camera can show. Sentences average about 15 words (range 6 to 24). The pace is 155 to 170 wpm. "You" stays at 2 or fewer per 100 words in a story Short. There are no meta-announcements. [Genre medians; R8]
+10. **Visual and spoken plainly.** Every sentence names something a camera can show. Sentences average about 15 words (range 6 to 24). "You" stays at 2 or fewer per 100 words in a story Short. There are no meta-announcements. [Genre medians, R8] Check that names, figures and the payoff are clear at the planned pace (§1).

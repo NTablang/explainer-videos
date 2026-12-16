@@ -1,6 +1,7 @@
 #!/bin/bash
 # full v2 sound chain: cues -> mix -> report -> demucs judge-parity check
 set -e; cd "$(dirname "$0")"
+mkdir -p work
 PY=${PY:-$HOME/.claude/skills/viral-short/.venv/bin/python}
 $PY build_cues.py && $PY mix.py > work/mix_out.json && $PY tools/report.py > work/report_out.txt
 ffmpeg -v error -y -i master.wav -ar 44100 work/master44.wav

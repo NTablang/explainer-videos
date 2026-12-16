@@ -22,6 +22,16 @@ carry everything. Rhetoric and decoration are secondary to *showing the mechanis
 
 ---
 
+### Performance and staging
+
+Use the new production defaults in SKILL §3 unless the brief says otherwise. Check these in the composite.
+
+- **Show the cause.** Put the actor, contact and result in one readable composition where possible. Keep related props together so the camera can follow a gesture. Preserve label context in close-ups. Show dated evidence when a surprising claim needs grounding. Separate illustrative arithmetic from documented outcomes.
+- **Fit the wardrobe.** For a changed silhouette, fit the sleeves, seams and fasteners independently. Check at both ends of the gesture. Test captions on the first and last frames of each card and whenever a face, hand, price or source crosses the text band.
+- **Color by material.** Establish a red focal surface, black framing and a warm highlight. Check readability, neutral skin and texture in deep shadows before increasing saturation. Compare similar shots at matching scale with captions excluded. A global saturation average can conceal dull character shots.
+- **Time reactions to acting.** In playful scenes with adult characters, try a distinct, sultry voiced breath or moan on a committed turn, glance or effort. Start with one in the opening eight seconds and roughly three in a 30-second comedy. These are starting points, never quotas. Keep routine motion physical. Use ordinary reactions for children, serious or distressing scenes.
+- **Listen locally.** Keep reactions separate from object effects and the quiet visual glitch. Check against neighboring words in mono and stereo. Match the level of each remaining cue after cuts, since normalizing the entire shortened track can boost every survivor. A transcript cannot establish tone.
+
 ## 0b. House style: ONE quiet "Blender-short" glitch, never a gag reel (user direction 2026-12-13, revised the same night)
 Viewers know this genre (the same Blender look, hooks and beats across many channels), so a knowing wink sets us apart. But the wink
 must be QUIET. On odd-business, v2 had one accidental glitch: a floating forearm swinging the shoe while grandma's real arm rested on
@@ -186,7 +196,7 @@ Evidence: `examples/fakeparis/` (V2_PLAN.md and the round-2 judge reports). v1 s
 
 **Topic and script**
 17. **Run the novelty check before scripting.** We dropped the sprinkler Short, fully rendered, because it was too close to a Zack D. Films video.
-18. **Fix the length at the script stage.** Word budget = target seconds × wpm ÷ 60. Our approved script had 110 words, so it ran 38 s against the references' ~31 s. Once the voice is recorded, every downstream timing depends on it and the length can no longer change cheaply.
+18. **Fix the length at the script stage.** Word budget = speech seconds × spoken wpm ÷ 60. Our approved script had 110 words, so it ran 38 s against the references' ~31 s. Once the voice is recorded, every downstream timing depends on it and the length can no longer change cheaply.
 
 **Voice (lock it first: it sets every frame range)**
 19. **Measure the take before using it:**
@@ -284,8 +294,8 @@ Preview means: v1 animatic 4.8 → v2 6.3 → v3 ~7.1.
 48. **The sound must be synced to the RENDER, not to the scene.**
     - "63/63 PASS" twice meant only that the declared scene frames agreed with themselves, which is circular.
     - On the render the fat squish was +4 f late and halves_into_jaw +9 f.
-    - Fix: the director measures events on its own animatic of the final camera. Then after the cloud preview, run
-      `sync_director.py --measured --video <render>`, rebuild master.wav and remux locally (`ffmpeg -c:v copy`). That costs no box time.
+    - Fix: the director measures events on its own animatic of the final camera. After the preview,
+      follow [Foley](../../foley/SKILL.md), rebuild master.wav and remux locally (`ffmpeg -c:v copy`). That costs no box time.
 49. **Gain comes from how readable the shot is, not from box-area classes.**
     - Five clear medium-shot strikes were classed WIDE (−16 dB), then ducked 6 dB under the VO, so the payoff build was silent.
     - Accents chosen by stall index landed on a raised arm.
@@ -368,6 +378,10 @@ Preview means: v1 animatic 4.8 → v2 6.3 → v3 ~7.1.
       lost in one outage. -> templates/cloud/patch/ (one tested kit) + the outage rule in PIPELINE Phase 0.
 
 ---
+
+### Viewer questions
+
+At the script, storyboard and preview stages, record what viewers can infer, what question remains and what changes in the next shot. Compare the first readable frame of each reveal against the spoken word. Look for stray clues in signs and reflections. End on the last new consequence. [Hotel case study](../../../projects/hotel-ostfriesland/production.md)
 
 ## 4. Review: how to judge before the user sees anything
 
@@ -455,11 +469,11 @@ Preview means: v1 animatic 4.8 → v2 6.3 → v3 ~7.1.
 ## 7. Pre-flight checklist (copy into every new video's CHECKPOINT.md)
 
 - [ ] Novelty check passed against existing Shorts, especially Zack D. Films (original topics only).
-- [ ] Word budget = target s × wpm ÷ 60, fixed in the script before the voice-over.
+- [ ] Five paired variations reviewed. Budget spoken words over speech time, excluding the end tail.
 - [ ] Topic = everyday thing + hidden mechanism/surprising consequence; title is a plain question/"How X works".
-- [ ] Script: voice at frame 0; "If/When you…" situation; belief → "But" flip by ~5–9 s; failure ladder or escalation;
+- [ ] Script opens immediately. Use SCRIPT_ENGINE timing for people and business stories, or a 5–9 s flip for mechanism explainers. failure ladder or escalation;
       one picture per sentence; FK ≤ 8 (≤ 4 for engineering); last line = payoff (callback to the first words); no CTA.
-- [ ] Length/pace in band: Zack-style 25–35 s @ ~165 wpm, or engineering 55–90 s @ ~180 wpm with ~9-word sentences.
+- [ ] Duration matches the brief. Check the bright, higher-register take at the selected pace (normally 190–205 spoken wpm).
 - [ ] Reference measured (cuts, events, captions, loudness, colours) and saved before building.
 - [ ] One continuous world from real assets; every asset previewed; still-frame recognition gate passed.
 - [ ] One continuous camera; consequences held ≥ 1.5 s in focus; focus on the spoken noun; payoff = spatial pull-back.
@@ -468,7 +482,7 @@ Preview means: v1 animatic 4.8 → v2 6.3 → v3 ~7.1.
 - [ ] Voice measured (total pause ≤ 1 s, wpm, F0) and locked before any picture timing.
 - [ ] Night scenes: warm/p95/mean gates pass on stills in EVERY beat, dark beats included (lamps brighter than the sky).
 - [ ] Animatic gates: 0 camera collisions, ≤ 5% still frames, first change by frame 3; a hero fills ≥ 25% of width in every beat.
-- [ ] SFX sync gate on the FINAL render: every light/impact sound within 2 frames of its measured picture event.
+- [ ] Foley on preview and final. Every interaction accounted for, impacts within two frames, reviewed contact evidence saved and reactions checked separately.
 - [ ] 10 s gate segment passed; independent judges (visual / motion / audio) vs reference; root causes fixed.
 - [ ] Preview judge ≥ 8 on every lens BEFORE the full final render (otherwise fix and re-preview at preview cost).
 - [ ] User gets the assembled cut + side-by-side as soon as they exist.

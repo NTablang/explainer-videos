@@ -19,3 +19,7 @@ Non-negotiables (details in the playbook):
 - Checkpoint everything (CHECKPOINT.md, saved agent prompts, STATUS files, resumable renders); parallelise with multiple agents.
 - **Never make the user wait for the judges**: the moment a cut is assembled, send its link and the side-by-side, THEN judge.
 - Never commit secrets (`.env` holds the ElevenLabs key) or anything under `.context/`.
+
+## Before publishing
+
+Keep commits focused. Before any authorized push to the public repository, review the outgoing commits and the complete diff against the target branch. Run the affected tests, check links and inspect new media, provenance and LFS pointers. Exclude secrets, personal notes, generation job IDs, local paths and media without redistribution rights from all outgoing history. If a check fails, correct it and review again before pushing. Local asset intake continues independently.

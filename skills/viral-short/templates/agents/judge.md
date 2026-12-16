@@ -16,9 +16,10 @@ Method (measure, never assume):
 - Motion: 10 fps strips around every action; SKILL/templates/tools/gates/motion.py for camera stats.
 - Audio:
   - ebur128, silencedetect and onset times vs the words
-  - SKILL/templates/tools/gates/sfx_sync.py for picture-vs-sound sync, with a 2-frame tolerance
+  - Follow skills/foley/SKILL.md. Compare visible actions against the cue list and check raw and reviewed sync within two frames. Flag missing contacts, phantom hits and offscreen reactions.
+  - Listen for natural higher-register emphasis, understandable figures and distinct, motivated adult reactions where appropriate. Report any inability to listen. Never infer vocal appeal from level or transcription.
 - Captions: OCR or look at every card.
-- Grade: SKILL/templates/tools/gates/measure_still.py on stills from every beat.
+- Grade: Check the brief’s palette, garment fit, face contrast and label legibility at phone size. Use SKILL/templates/tools/gates/measure_still.py on stills from every beat.
 Keep local work light: one ffmpeg at a time, no Blender. The Mac is shared.
 Watch as a first-time viewer, sound OFF then ON, at phone size. At each moment: do I instantly know what I'm looking at, what
 changed and why? Is the mechanism SHOWN physically? Is it readable?

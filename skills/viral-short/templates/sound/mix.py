@@ -11,7 +11,9 @@ Inputs
 Cue fields
   rate      varispeed factor (sync is in original-clip seconds); reverse: play backwards
   t         timeline seconds (our VO timeline) where the clip's `sync` point lands
-  file      path relative to audio/
+  file      path relative to sound/
+  event     physical event name from director/events.json for contact cues
+  bus       bed (default) or reaction for an actor's vocal response
   gain_db   gain after the clip is peak-normalised to -1 dBFS
   note      free text
   optional: trim [a,b] seconds inside the file, sync (s into trimmed clip, default 0),
@@ -22,7 +24,8 @@ Cue fields
 
 Outputs (48 kHz stereo, 24-bit)
   sfx_bed.wav   ambience + SFX only, at exactly the gain used inside the master (pre-limiter)
-  master.wav    VO + bed, TARGET_LUFS (-10) integrated, true peak <= -1 dBTP
+  work/reactions.wav   actor reactions only, excluded from contact detection
+  master.wav    VO + bed + reactions, TARGET_LUFS (-10) integrated, true peak <= -1 dBTP
 """
 import json, re, subprocess, sys, tempfile, os
 from pathlib import Path
@@ -190,11 +193,14 @@ def main():
     I_vo, _, _ = measure(vo)
     vo *= db(-16.0 - I_vo)                      # VO stem at -16 LUFS before master gain
     act = vo_activity(vo)
-    bed = render_bed(cues, act)
+    if any(c.get('bus', 'bed') not in ('bed', 'reaction') for c in cues):
+        raise ValueError('Expected bed or reaction bus')
+    bed = render_bed([c for c in cues if c.get('bus', 'bed') == 'bed'], act)
+    reactions = render_bed([c for c in cues if c.get('bus') == 'reaction'], act)
     # SFX bus peak limiter: ElevenLabs hits have a higher crest factor than the reference SFX
     # (ref non-vocal stem peaks -2.4 dBFS at similar 10 ms RMS). Shave transient spikes only.
     bed = true_peak_limit(bed, BED_CEIL)
-    mix = vo + bed
+    mix = vo + bed + reactions
     I0, _, _ = measure(mix)
     g = TARGET_LUFS - I0
     ceiling = TP_CEIL - 0.4
@@ -204,7 +210,9 @@ def main():
         if tp > TP_CEIL - 0.05: ceiling -= (tp - TP_CEIL) + 0.1
         g += TARGET_LUFS - I
         if abs(I - TARGET_LUFS) < 0.05 and tp <= TP_CEIL - 0.05: break
+    (HERE / 'work').mkdir(exist_ok=True)
     write_wav(HERE / 'master.wav', out)
+    write_wav(HERE / 'work' / 'reactions.wav', reactions * db(g))
     write_wav(HERE / 'sfx_bed.wav', bed * db(g))
     write_wav(HERE / 'work' / 'vo_stem.wav', vo * db(g))
     Ib, lrab, tpb = measure(bed * db(g)); Iv, _, _ = measure(vo * db(g))
