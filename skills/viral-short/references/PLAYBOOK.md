@@ -11,7 +11,7 @@ Measurement tools: `templates/tools/measure/` (see §8). Numbers below are MEASU
 
 ## 0. The job to be done (why any of this exists)
 
-We make ~30–60 s vertical 3D-animated explainer Shorts ("Zack D. Films style"; our niche = engineering "how does X work").
+We make vertical 3D explainers about surprising realities, from unusual services to engineering. [Absurd Reality](IDENTITY.md) sets the house style. Sections 1 and 2 describe other channels. Their measured craft informs our pacing and clarity.
 A viewer scrolling at 1 swipe/second must (1) stop in the first ~0.5 s, (2) never find a moment where swiping is
 tempting, and (3) feel the payoff was worth it — so they rewatch/loop and the algorithm keeps serving it.
 Every choice (topic, frame 0, sentence, camera move, sound, caption) either serves those three or it is noise.
@@ -28,13 +28,12 @@ Use the new production defaults in SKILL §3 unless the brief says otherwise. Ch
 
 - **Show the cause.** Put the actor, contact and result in one readable composition where possible. Keep related props together so the camera can follow a gesture. Preserve label context in close-ups. Show dated evidence when a surprising claim needs grounding. Separate illustrative arithmetic from documented outcomes.
 - **Fit the wardrobe.** For a changed silhouette, fit the sleeves, seams and fasteners independently. Check at both ends of the gesture. Test captions on the first and last frames of each card and whenever a face, hand, price or source crosses the text band.
-- **Color by material.** Establish a red focal surface, black framing and a warm highlight. Check readability, neutral skin and texture in deep shadows before increasing saturation. Compare similar shots at matching scale with captions excluded. A global saturation average can conceal dull character shots.
+- **Color by material.** Plan a focal color, a separating hue and a restrained accent with the approved look sheet. Check readability, neutral skin and texture in deep shadows before increasing saturation. Compare similar shots at matching scale with captions excluded. A global saturation average can conceal dull character shots.
 - **Time reactions to acting.** In playful scenes with adult characters, try a distinct, sultry voiced breath or moan on a committed turn, glance or effort. Start with one in the opening eight seconds and roughly three in a 30-second comedy. These are starting points, never quotas. Keep routine motion physical. Use ordinary reactions for children, serious or distressing scenes.
 - **Listen locally.** Keep reactions separate from object effects and the quiet visual glitch. Check against neighboring words in mono and stereo. Match the level of each remaining cue after cuts, since normalizing the entire shortened track can boost every survivor. A transcript cannot establish tone.
 
 ## 0b. House style: ONE quiet "Blender-short" glitch, never a gag reel (user direction 2026-12-13, revised the same night)
-Viewers know this genre (the same Blender look, hooks and beats across many channels), so a knowing wink sets us apart. But the wink
-must be QUIET. On odd-business, v2 had one accidental glitch: a floating forearm swinging the shoe while grandma's real arm rested on
+An optional wink works only when it feels incidental. The visual identity must stand on its own without a gag. On odd-business, v2 had one accidental glitch: a floating forearm swinging the shoe while grandma's real arm rested on
 her knee. The user loved it ("it wasn't trying too much"). v3 then planted 3 loud gags (that arm sharpened, plus a fan prop, a
 T-posing client and a whole queue staring at the lens), and the user called it **tacky**. The lesson: the charm is that it looks
 almost accidental.
@@ -165,8 +164,7 @@ Full evidence for each rule: `references/LESSONS_RAW.md` (R1–R34, ~60 failures
 **The rules**
 1. **Pick the pipeline by fidelity target before building.** Realistic mechanical topics = Blender + real assets, not a
    procedural cartoon kit. (R1)
-2. **Assets first, from real libraries (BlenderKit via `templates/tools/measure/bk.py`).** Only model trivially simple machined parts, to
-   real dimensions. **Preview every asset in a still and LOOK** — a "weld cutter" was an anvil; "sparks" rendered as blobs. (R2–R3)
+2. **Assets first, from real libraries (BlenderKit via `templates/tools/measure/bk.py`).** Keep real dimensions on machined parts. Author the character sculpt, silhouette, hinges and material detail in Blender where the shot requires it. **Preview every asset in a still and LOOK** — a "weld cutter" was an anvil; "sparks" rendered as blobs. (R2–R3)
 3. **Still-frame recognition gate:** with sound off, a stranger must name every key object from one still. (R4)
 4. **Props must carry the script's contrast**: a nail must not have threads if the line is "nails hold by friction, screws by
    threads"; "screws" means a screw, not a hex bolt. (R5)
@@ -186,9 +184,9 @@ Full evidence for each rule: `references/LESSONS_RAW.md` (R1–R34, ~60 failures
 14. **Audio**: loud short real SFX on every visible physical event (real recordings: Epidemic Sound via Higgsfield, or ElevenLabs SFX; never synthetic sines), a continuous bed
     (no silent gaps > 150 ms), voice clearly on top, master to the reference's loudness. Match narrator timbre; STT-check key
     nouns ("seam" must not be heard as "scene"). (R20–R22)
-15. **Captions**: measure and copy the reference system exactly (rivet used DIN Condensed Bold to match its reference; fake Paris matched Tahoma Bold; cap-height ~3-5% H, centre 77% H,
+15. **Captions**: measure the reference system and adapt the caption band for the action (rivet used DIN Condensed Bold to match its reference; fake Paris matched Tahoma Bold; cap-height ~3-5% H, centre 77% H,
     1–3 words per card, never across a sentence end); verify with a proof board composited on reference frames. (R23)
-16. **Grade to measured reference colours**; kill reflections that recolour metals (blue chrome, sky-mirroring paint). (R24)
+16. **Grade to measured project art targets**; kill reflections that recolour metals (blue chrome, sky-mirroring paint). (R24)
 
 ### 3b. Lessons from the fake Paris video (2026-12-10; night history topic; v1 → v2)
 
@@ -281,7 +279,7 @@ Preview means: v1 5.17 → v2 6.1 → v3 6.5 (visual 6, motion 6, audio 7.5). Th
 44. **Payoff wide ≥ 1.3-1.5 s, high enough to show the whole idea** (all see-through columns at once). 0.75 s at a low angle didn't land.
 45. **Meshy rigs have no finger bones.** For a hand on a nozzle: add 2 finger bones under the hand, split the hand weights by distance,
     give them a constant curl, and solve the hand orientation per frame against grip anchors on the prop. It read as gripping in judging.
-46. **Plateau rule in practice:** when the loop stops, the deliverable is still a real final render of the best version. Budget
+46. **Historical plateau practice.** For current work deliver the strongest full-length preview if the final gate remains closed. Budget
     one final (~130-200 cr) from the start, and keep the planned next fixes in V<N+1>_PLAN.md for the user.
 
 ---
@@ -327,7 +325,7 @@ Preview means: v1 animatic 4.8 → v2 6.3 → v3 ~7.1.
     - The slowest box runs `fin.sh` in the background from the start (`templates/cloud/fin.sh`).
     - fin.sh waits for its own render, pulls the other chunks from the CDN (retrying until they exist), uses its OWN lossless PNGs for its range, then runs asm.sh. No hand-off polling is needed.
     - Stop each box the moment its chunk.log shows `PUT 200`.
-59. **Launch the final render without waiting for the preview judges** once the stop rule has fired (the last fix round, picture locked).
+59. **Historical exception for the original villain cut.** The current preview gate takes precedence. A stop rule does not authorize a final render.
     - Any mix-only defects the audio judge finds after that are fixed in a sound polish pass. Remux the result onto the final with `ffmpeg -c:v copy` (0 cr), and keep the cloud-assembled mp4 as the fallback.
 60. **A sound "PASS" against the director's frame is not truth on the render.** The banknote landed 6-7 f off, and a coach peak was 19 f off.
     - Eye-check every non-strike cue on the rendered frames.
@@ -358,7 +356,7 @@ Preview means: v1 animatic 4.8 → v2 6.3 → v3 ~7.1.
 
     Meanwhile the one planned gag couldn't be seen. Judges scored them one by one, and nobody asked "does this read as deadpan
     Blender humour, or as a broken video?"
-    - Gate: an uncanny audit on a 2 fps 270x480 sheet before any 1080p spend. 0 loud moments, and exactly 1 subtle, visible gaffe
+    - Gate: an uncanny audit on a 2 fps 270x480 sheet before any 1080p spend. 0 loud moments and at most 1 subtle, planned gaffe
       (GAGS.md).
     - Contact beats that can't be proven clean are RE-STAGED so they need no contact.
     - Every visible person idles, and no two extras share a pose.
@@ -379,11 +377,23 @@ Preview means: v1 animatic 4.8 → v2 6.3 → v3 ~7.1.
 
 ---
 
+### 3g. Absurd Reality in the Hong Kong remake
+
+Read [the identity guide](IDENTITY.md) and use the [look sheet](../templates/LOOK.md). The [version record](../../../projects/villain-hitting/carved-remake.md) separates the director's choices from measurements and user feedback. Numbers below are findings for this film.
+
+67. **Match structure before color.** In the rejected opening, mean saturation was within 0.026 of target. The client was missing and the shoe was 18% of frame width against 62%. Compare the actual first frame, a two-shot and the hardest contact before spending on the full range.
+68. **Carry the same build through the story.** The opening earned 8 while the film earned 6 on visuals. The older middle changed the shoe, set and grip. Check every shared asset and screen edge across handoffs. A clean cut detector missed a storefront vanishing.
+69. **Give the second person a decision.** A bill already on the ground obscured who paid. A finger lands at frame 128 and clears by 138. A later release of tension completes the performance. Ask a silent viewer to identify the roles.
+70. **Test both sides of contact.** A 31° jaw turn left the strip stationary. Move and deform the recipient, follow its ownership and key its end independently. The withdrawing hand used to hide the strip at 589. Keep a consumed prop in view until its fate reads.
+71. **Show time without reversing consequences.** The next customer and a differently marked paper enter during the calendar move. The queue advances. Check identities and prop states on both sides of each occlusion. The replay returns on an action.
+72. **Recheck the composite.** Removing three obsolete sound events required five layers. The final seal moved 153 px after a one-frame eye overlap. Test the whole overlay interval, the first and last frame of each retake and all nearby contacts. Retime to visible events and listen again.
+73. **Keep the gaps visible.** The two torn pieces were clear for 36 frames at 30 fps, short of 1.5 s. Start the clock when the result is first clear. The viewer's praise for more life does not certify every technical gate.
+
 ### Viewer questions
 
 At the script, storyboard and preview stages, record what viewers can infer, what question remains and what changes in the next shot. Compare the first readable frame of each reveal against the spoken word. Look for stray clues in signs and reflections. End on the last new consequence. [Hotel case study](../../../projects/hotel-ostfriesland/production.md)
 
-## 4. Review: how to judge before the user sees anything
+## 4. Review each delivered cut
 
 - **Judges grade against the reference and a first-time viewer, never against our own checklist.** They must not have seen
   the build; score 1–10 vs reference; every defect gets timestamp + why it matters to a viewer + root-cause class. (R25)
@@ -391,7 +401,7 @@ At the script, storyboard and preview stages, record what viewers can infer, wha
   hold detection, watch with audio / muted / audio-only), not sparse still boards. (R26)
 - **Fix root causes, not lists**: before reacting to a judge list, answer for every beat "what am I looking at, what force
   acts, what changed, why keep watching?" Send failures back to assets/staging/mechanics; never stack `fix_v*` scripts. (R27–R28)
-- **Never call a gap "polish" without a paired-frame check** (reference | ours at the same timestamp). (R29)
+- **Never call a gap "polish" without a paired-frame check** (reference | ours at the same story beat). (R29)
 - **Gate a fully finished ~10 s segment** (model, material, light, camera, sound, captions) before the full render. (R30)
 - **Calibrate the judges**: the user loved v4 while three judges said REWORK at 4–7/10, and hated v2 which our judges passed.
   Use scores as a priority list anchored to the reference; the user's first-viewer reaction is the real bar.
@@ -468,21 +478,26 @@ At the script, storyboard and preview stages, record what viewers can infer, wha
 
 ## 7. Pre-flight checklist (copy into every new video's CHECKPOINT.md)
 
+- [ ] LOOK.md records the true surprise, approved cast, body and prop geometry, material roles, camera and display settings.
+- [ ] Decoded opener, contact, aftermath, widest reveal and replay compared on mute. Separate the opening verdict from the full cut.
+- [ ] LAYOUT.md tracks every important transfer, reaction, support and lasting change. Show each side of the action on a phone.
+- [ ] Review whole caption spans, visibility changes, local frame edges and Foley after every edit. Record unresolved issues.
 - [ ] Novelty check passed against existing Shorts, especially Zack D. Films (original topics only).
 - [ ] Five paired variations reviewed. Budget spoken words over speech time, excluding the end tail.
-- [ ] Topic = everyday thing + hidden mechanism/surprising consequence; title is a plain question/"How X works".
+- [ ] Topic = everyday thing + hidden mechanism/surprising consequence; title makes the surprise or mechanism clear.
 - [ ] Script opens immediately. Use SCRIPT_ENGINE timing for people and business stories, or a 5–9 s flip for mechanism explainers. failure ladder or escalation;
       one picture per sentence; FK ≤ 8 (≤ 4 for engineering); last line = payoff (callback to the first words); no CTA.
 - [ ] Duration matches the brief. Check the bright, higher-register take at the selected pace (normally 190–205 spoken wpm).
 - [ ] Reference measured (cuts, events, captions, loudness, colours) and saved before building.
 - [ ] One continuous world from real assets; every asset previewed; still-frame recognition gate passed.
-- [ ] One continuous camera; consequences held ≥ 1.5 s in focus; focus on the spoken noun; payoff = spatial pull-back.
-- [ ] Captions 1–3 words/card at ~77% H, ref font/size; SFX on every physical event, re-synced after picture lock;
+- [ ] One continuous camera; consequences held ≥ 1.5 s in focus; focus on the spoken noun; use a spatial pull-back when it reveals the payoff.
+- [ ] Captions 1–3 words/card, start near 77% H and move to a clear band as needed; SFX on every physical event, re-synced after picture lock;
       continuous bed; voice ≥ +13 dB over bed; loudness to reference; voice ends 0.2–0.7 s before the end.
 - [ ] Voice measured (total pause ≤ 1 s, wpm, F0) and locked before any picture timing.
 - [ ] Night scenes: warm/p95/mean gates pass on stills in EVERY beat, dark beats included (lamps brighter than the sky).
 - [ ] Animatic gates: 0 camera collisions, ≤ 5% still frames, first change by frame 3; a hero fills ≥ 25% of width in every beat.
 - [ ] Foley on preview and final. Every interaction accounted for, impacts within two frames, reviewed contact evidence saved and reactions checked separately.
+- [ ] A fresh visual judge identified what feels distinctive or generic without branding, citing a frame and action.
 - [ ] 10 s gate segment passed; independent judges (visual / motion / audio) vs reference; root causes fixed.
 - [ ] Preview judge ≥ 8 on every lens BEFORE the full final render (otherwise fix and re-preview at preview cost).
 - [ ] User gets the assembled cut + side-by-side as soon as they exist.
@@ -500,6 +515,7 @@ At the script, storyboard and preview stages, record what viewers can infer, wha
 | `bk.py search|get` | BlenderKit search + anonymous free-asset download |
 | `preview_asset.py` | auto-framed still render of any downloaded asset (LOOK before using) |
 | `../check_novelty.py` | novelty check: Zack titles + YouTube-wide search (>= 3 phrasings) -> COVERED / BORDERLINE / CLEAR |
+| [compare_look.py](../templates/tools/gates/compare_look.py) | Compare a matched pair using [native marks](../templates/LOOK.md#measure-the-pair) and save image and measurements |
 | `gates/measure_still.py <png>` | mean, p95, saturation, warm%, cool%, highlight colour (night recipe gate) |
 | `gates/gate_collide.py` | camera clearance vs scene BVH, every frame (Blender) |
 | `gates/gate_motion.py` + `gates/motion.py` | still %, longest still run, first change, hard cuts on the animatic |
@@ -515,3 +531,9 @@ The user only caught it by comparing with V3. A fresh judge that saw ONLY the sc
 screenshot scored it 4/10 and named the same faults, so the loop works with no video. Rules: every panel is a camera
 view; the cast is drawn as CAST.md says; split a busy line into a/b/c panels; the judge's "script gaps" go back into the script.
 The board's weak beats predicted the final video's weak beats (L4 what-if, L6-7 x-ray payoff).
+
+### The Alibi Network · test the read separately
+
+After the first cold viewing, ask the same reviewer to listen to the narration alone. Ask what the character thought they were doing, what actually happened and which spoken line the picture already gave away. Record the first urge to swipe with a time and a reason. Check the gap between recognizable action and its spoken reveal before adding more animation.
+
+In the first cut the boyfriend was visible at 6.3 seconds and named at 10.7. A simulated viewer would have swiped near 9 seconds. Moving the reveal and naming the intended destination in the hook made the call easier for a second reviewer to explain. They still lost interest over the price slip. The original inventory ran at 172 wpm while the transfer ran at 251. Always measure the pace of the explanation separately from the overall read. These are editorial tests. There are no audience retention measurements yet.

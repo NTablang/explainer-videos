@@ -10,12 +10,13 @@ Shape of a typical run, measured on fake Paris:
 - Expect at least one fix round: no first version has passed all three judges yet.
 
 ## Phase 0: setup and checkpoint skeleton
+- Read [user taste](USER_TASTE.md), the [playbook](PLAYBOOK.md) and [Absurd Reality](IDENTITY.md). Resolve {{SKILL}} to this checkout’s absolute skill directory in **every** brief, including early research and judges.
 - Run `SKILL/setup.sh` and check that it prints PY/YTDLP/FFMPEG/BLENDER. Get the time with `date +"%-I:%M%p"`; always speak in
   12-hour am/pm.
 - Create these folders:
   `ROOT/{topic,facts,refs/videos,script,audio/vo,assets,captions,sound,director,cloud,judging,renders,agents}`.
 - Create `ROOT/CHECKPOINT.md`:
-  - a step table (phases 0-9, with status)
+  - a step table (phases 0-10, with status)
   - the pre-flight checklist (PLAYBOOK §7)
   - an append-only log, one line per milestone: time, what happened, ids and paths, credits
 - Keep `ROOT/RESUME.md`; its top line is the newest status, so a new session can resume. Also add ONE pointer line at the top
@@ -30,6 +31,7 @@ Shape of a typical run, measured on fake Paris:
 one-line "where you were" from its STATUS; (3) append one CHECKPOINT line listing what was resumed. Never wait for the user to say "resume".
 
 ## Phase 1: topic and novelty (SKILL/references/IDEATION.md + NOVELTY.md)
+- State the surprising truth, whose ordinary problem it solves and how the opening action can prove it on mute.
 - Mode by argument: none, a topic, or a genre. The novelty check is ALWAYS run, with >= 3 phrasings plus a web search.
 - Output: ROOT/topic/NOVELTY.md (and IDEAS.md in no-topic and genre modes).
 - Genre mode STOPS here for the user's pick (the only planned stop). Topic mode never stops: if the topic is COVERED (or BORDERLINE
@@ -38,8 +40,8 @@ one-line "where you were" from its STATUS; (3) append one CHECKPOINT line listin
 ## Phase 2: research (2 agents in parallel, background)
 - **Facts:** brief from `templates/agents/facts.md`; output ROOT/facts/FACTS.md.
 - **Craft references:** brief from `templates/agents/refs.md`; output ROOT/refs/REFS.md and 4-6 measured reference videos.
-  The PRIMARY reference is the one whose setting and look is closest to ours (night, machine, body, etc.).
-  Craft only: never the same subject.
+  Choose the PRIMARY reference for comparable storytelling and staging challenges on a different subject.
+- **Coordinator.** Start ROOT/refs/LOOK.md from [the template](../templates/LOOK.md). Identify the chosen art for shape, color and materials separately. Record any supplied references, factual constraints and unresolved conflicts. Keep external craft measurements in REFS.md. If no art was supplied, use the identity guide and establish a matching Blender proof in phase 6.
 
 ## Phase 3: script (you write it, an independent judge grades it)
 - **Read references/SCRIPT_ENGINE.md FIRST (husband-daycare lesson, 2026-12-14).** It is the measured retention engine of the genre
@@ -57,9 +59,9 @@ one-line "where you were" from its STATUS; (3) append one CHECKPOINT line listin
   - **Middle:** a mechanism chain, one literal picture per sentence, escalating.
   - **Ending:** a late twist; the last line calls back to the first words; no CTA.
   - **Word budget.** Use speech seconds × 200 ÷ 60 as an initial estimate. Expand dates, units and prices as spoken. Reserve the end tail separately. Allow slower delivery on a complex phrase.
-- Add a picture column per sentence: what the 3D shows, and the hero object in frame.
+- Add a picture column per sentence. Identify the hero object, who acts, how the action affects something else and what the viewer can now tell. Vary the point of view across options while keeping the factual promise.
 - Use the [viewer questions in the playbook](PLAYBOOK.md#viewer-questions) when scripting and boarding. For each reveal record what the viewer can guess now, what is still unknown and which visible change supplies the answer. Check that someone unfamiliar with the niche has a reason to watch the first action.
-- **Write around body contact and crowds (lesson 66).** Our rigged characters have no finger bones: grips, hand-holds and hands on
+- **Write around body contact and crowds (lesson 66).** On rigs without finger bones, grips, hand-holds and hands on
   bodies caused most of the loud defects on 3 videos. Never put a stressed word on body contact; prove a relationship with a prop,
   a look or a position instead (she holds the lead/ticket; he follows). Use the fewest people that tell the story (extras multiply
   clipping and counting bugs). If a line claims a count ("outnumbered", "hundreds"), plan the shot that proves it.
@@ -85,7 +87,7 @@ one-line "where you were" from its STATUS; (3) append one CHECKPOINT line listin
      the review page, and pass GAGS.md to the storyboard judge, the director and every later judge.
   4. Rank the passing pairs by clarity, accuracy, continuity and strength of payoff. Present **all five**, with one recommendation, in a single page alongside the short voice auditions. Show any unresolved judge notes. Use a `variants` item in `templates/review/build_review.py`. Each option has a unique `id`, an array of sentence strings in `lines`, and matching `panels` containing sketches in order. Use one sketch per line by default. Retain the same IDs through revisions.
   5. Wait for approval in interactive mode. Apply comments to the correct variation and line. Rejudge changed scripts and panels and show the updated choices. For overnight, publish the page and select the strongest passing pair without waiting. Log the pick and why.
-  6. On approval copy the selected script, storyboard, cast, gag notes and judge reports to the canonical ROOT/script and ROOT/storyboard folders. Record the selected ID and voice. Preserve the five originals. Only the chosen version advances to paid production. In Phase 7 show its sketches with `ref` frames alongside for comparison.
+  6. On approval copy the selected script, storyboard, cast, gag notes and judge reports to the canonical ROOT/script and ROOT/storyboard folders. Record the selected ID and voice. Preserve the five originals. Reconcile LOOK.md with the selected CAST.md and user comments. Only the chosen version advances to paid production. In Phase 7 show its sketches with `ref` frames alongside for comparison.
   **Overlap these steps (user-approved 2026-12-13; saves ~15-25 min):**
   - Start the voice auditions (step 4) as soon as a draft hook exists, even during Phase 2. They cost ~0.5 cr per voice,
     so a re-run is cheap if the hook changes.
@@ -122,15 +124,16 @@ one-line "where you were" from its STATUS; (3) append one CHECKPOINT line listin
 - Write ROOT/assets/ASSETS.md: for every item, the asset-ladder rung (BlenderKit key / LIB model / NEW). Read LIB/LIBRARY.md and
   LIB/blenderkit/BLENDERKIT.tsv first. Search the catalog and inspect candidate previews before commissioning anything. Plan people as 1 rigged base per look plus variants (LIB/tools/variants.py), and
   estimate the 3D credits (NEW people: Meshy rigged, 38 each; NEW props/far figures: Hunyuan3D-2 batch ~2 each + ~8 setup if 4+,
-  else Meshy 38). Every NEW model is justified by a failed still of the rungs above it.
-- Draft the beat table: per line, the picture, the hero, the camera move, the event frames.
+  else Meshy 38). Justify each NEW model with the failed view or pose from the earlier rungs.
+- Draft the beat table in LAYOUT.md. Include the picture, hero, camera move and [acting and continuity row](../templates/LOOK.md#acting-and-continuity) for each interaction. Track prop owner, support, deformation, release, lasting state and time in clear view across the entire story.
 - Resolve SKILL in all briefs to the current checkout, including the companion Foley path. Write ROOT/agents/COMMON.md from `templates/agents/COMMON.md`. Fill {{TITLE}} (the working title), {{ROOT}}, {{N}}, {{LINES}}
-  (line ranges plus stressed frames), {{LOOK}} (start with deep red and black, ivory and brass accents, then check readability and per-act targets from REFS.md) and {{DEADLINE}} (a 12-hour time).
+  (line ranges plus stressed frames), {{LOOK}} (summarize LOOK.md and point to its selected images, per-beat targets and finish) and {{DEADLINE}} (a 12-hour time).
   For each builder also fill {{AREA}}, {{AREA_DIR}} (its folder, e.g. world/), {{LIB}} (the absolute LIB path, SKILL.md §3b) and {{JOB}} (what to build, real dimensions,
   exposed controls). For judges: {{CANDIDATE}}, {{DURATION}}, {{SBS}}, {{TOPIC}}, {{PRIMARY_REF}}, {{SCRIPT}}, {{BEATS}},
   {{LENS}}, {{ROUND}}, {{PREV_REPORTS}}.
 
 ## Phase 6: parallel build (background agents; split by area so they never edit the same file)
+- Prove the opening, hardest contact and widest reveal from the same editable Blender world. Check the lead in two views and a loaded grip in motion. Compare matched stills using [the look sheet](../templates/LOOK.md#measure-the-pair). Resolve staging before surface polish. Keep concept art out of the moving footage.
 - **2-4 builders** from `templates/agents/builder.md`: world/set, hero machine or prop, people. Each gets its own folder
   and .blend.
 - **Captions:** `templates/agents/captions.md`. It can start as soon as the voice is locked.
@@ -147,21 +150,24 @@ one-line "where you were" from its STATUS; (3) append one CHECKPOINT line listin
 
 ## Phase 7: preview gate (the cheapest place to fail)
 Compare the first frame that gives away each answer with the planned word or reaction. Use frames from the actual composite, including captions and reflections. Record early reveals and the last new information before the cut. Follow PLAYBOOK § Viewer questions.
-1. **Animatic.** The director renders it locally (360x640), or you render a cloud preview: job.tmpl with render.py args
-   `<pct> <spp>` = `67 16` (720x1280, 16 spp; ~16 credits on 2 boxes).
+1. **Animatic.** The director renders it locally (360x640), or you render a cloud preview: pass the optional arguments to the generated job script after the frame range
+   `<pct> <spp>` = `67 16` (about 723 × 1286 at 16 spp). Use `720x1280` for the assembly size in `asm.sh`.
 2. **Automatic gates** (director STATUS): collisions 0; still <= 5%; first change <= frame 3; per-beat look targets in EVERY
    beat; a hero >= 25% of width. **Plus the LINE-TRUTH gate** (director.md; lesson 66): hero area per stressed word, count claims,
-   no body contact, no interpenetration, no pose pops. It costs minutes in Blender and replaces a 75-160 cr render-to-find-out.
+   no unproven person-to-person contact, no interpenetration, no pose pops. It costs minutes in Blender and replaces a 75-160 cr render-to-find-out.
 3. **Preview cut.** Composite the animatic, captions and first-pass sound. Send both review links immediately. Run the [Foley check](../../foley/SKILL.md) on this render. Verify every visible action against the cue list and the actual frame of contact. Rebuild the mix if needed, remux with `-c:v copy`, send both updated links and recheck.
+   - Review the actual opening separately. Watch the full composite muted at 270×480 before consulting the intended reading. Record who paid, acted or changed and what a first-time viewer could mistake. Use a fresh reviewer for that observation.
+   - Check all frames around contacts, changes of support or visibility, retakes, text crossings and the loop. Check the acted response in world space as well as screen space. Measure clear aftermath time. Inspect every card over its whole duration.
 4. **One preview judge per lens** (`templates/agents/judge.md`, round "preview"), in parallel.
-5. **RULE (lesson 29):** if any lens scores < 8, fix the root causes and re-preview. Do NOT start the final render.
+5. **RULE (lesson 29):** if any applicable criterion scores < 8 or a judge requests rework, fix the root causes and re-preview. Do NOT start the final render.
    The preview score predicted the final score exactly on fake Paris. If you must ship anyway (the user asks), say so and why.
 
 ## Phase 8: final render, assembly, delivery (SKILL/references/CLOUD.md)
+- Confirm a representative remote frame matches the saved look and settings in LOOK.md before scaling up.
 - Freeze, upload, render on 6 L40S, rebalance the tail, and stop each box as it finishes, EXCEPT the last one: assemble on it
   (cost rule 5), then stop it.
 - Assemble on the last render box (asm.sh), upload, download. Verify frames, duration, audio and a contact sheet you LOOK at.
-- Build the side-by-side:
+- For a specific art target, pair the chosen stills on the left with the actual cut on the right, aligned by action. Label the plates, preserve the whole timeline and use the cut’s audio. Keep that reference track out of the film itself. For a moving craft comparison run the command below.
   ```
   bash SKILL/templates/cloud/sbs.sh <primary ref mp4> <ours mp4> renders/side-by-side-v<N>.mp4
   ```
@@ -176,10 +182,11 @@ Compare the first frame that gives away each answer with the planned word or rea
   - VISUAL FIDELITY & OBJECT TRUTH
   - MOTION, CAMERA & CADENCE
   - AUDIO, CAPTIONS & DELIVERY
-  Each gets the earlier-round reports so it can mark FIXED / PARTLY / NOT FIXED.
+  Each records an unaided first impression before reading previous reports and intended actions. Then mark each prior issue FIXED / PARTLY / NOT FIXED with evidence.
 - Report as results arrive: scores, verdict, top 3 changes per lens. When all are in, report the shared root cause.
 - **Fix ROOT CAUSES.** Write ROOT/V<N+1>_PLAN.md, grouping the defects into ~4-6 root causes (example:
   SKILL/examples/fakeparis/V2_PLAN.md). Rebuild from the build_*.py files; never stack patch scripts.
+- Change the source responsible. For a mix or title fix, reuse the verified picture or clean frames. Verify the unchanged stream, recheck the affected frames, cue alignment, both exports and first/last frame. For a scene fix, use the following render checks.
 - Re-render only what changed (cost rule 6). Dump both versions with scene_diff.py and diff them:
   ```
   tools_bl.sh -b old.blend -P SKILL/templates/tools/gates/scene_diff.py -- dump cloud/old.state.json
@@ -191,7 +198,7 @@ Compare the first frame that gives away each answer with the planned word or rea
   FULL: a global, grade, light, camera or material change that touches most frames; render everything. Put the verdict and
   the frame count in V<N+1>_PLAN.md with its credit estimate.
 - **Autonomous fix loop (the user is away; SKILL.md §0).** Don't ask. After each judged version:
-  1. All lenses >= 8: SHIP. Write SUMMARY.md and stop.
+  1. All three judges return SHIP with every applicable criterion >= 8. Then mark SHIP. Write SUMMARY.md and stop.
   2. Otherwise: write V<N+1>_PLAN.md (root causes + credit estimate), fix, re-preview (preview judges >= 8 before rendering),
      render (PARTIAL via scene_diff if possible), assemble, send the links, run the judges again.
   3. Stop rules, whichever comes first: (a) 3 fix rounds after v1; (b) a plateau, i.e. the mean score rose < 0.5 over the last round;
@@ -203,8 +210,7 @@ Compare the first frame that gives away each answer with the planned word or rea
   scored 4-7.
 
 ## Phase 10: write the lessons back (every project, before you finish)
-- Append new, generalisable lessons to SKILL/references/PLAYBOOK.md (§3b-style: rule, evidence, number). This file IS the repo copy
-  (`<repo>/skills/viral-short/`); commit it with the project's LIB changes.
+- Record the version history, evidence, user reactions, open defects and stopping reason in the project record. Put transferable rules with evidence in PLAYBOOK.md. Attribute preferences in USER_TASTE.md. Keep story-specific settings and temporary budget exceptions local to the project.
 - Append rejected topics to NOVELTY.md and the delivered topic to its "already made by us" list.
 - Add new tool gotchas to CLOUD.md / HIGGSFIELD.md. Update RESUME.md.
 - **The asset library is saved automatically, with no need to ask (user 2026-12-13).** Do this at phase 5/6 the moment assets are made or vetted, and check it again here:
@@ -212,3 +218,7 @@ Compare the first frame that gives away each answer with the planned word or rea
   - every reviewed BlenderKit asset (world, props, people agents' bk lists) is a BLENDERKIT.tsv row
   - commit just those LIB paths on the current branch (`git add assets/library/...`; GLBs via LFS); never push unless asked
   - in builder briefs, tell each builder to list its BlenderKit picks AND rejects (key, assetBaseId, verdict, note) in STATUS.md so the coordinator can copy them
+
+## Phase 11 · after publication, when audience data exists
+
+Record the exact cut, date range and sample size alongside stayed-to-watch versus swiped-away, average percentage viewed, retention dips and replays, shares and subscribers gained when available. Map the largest changes to frames, spoken words and newly visible information. Compare similar lengths and audiences. Record one hypothesis and vary one thing in the next comparable Short. Keep these observations separate from judge scores. A spike alone cannot distinguish delight from confusion. This step neither publishes the film nor delays delivery.

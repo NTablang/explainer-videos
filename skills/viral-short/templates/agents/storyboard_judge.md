@@ -1,6 +1,9 @@
 # Storyboard judge (Phase 3, BEFORE anything is built)
+SKILL={{SKILL}}
 You are an independent storyboard artist + first-time viewer. You have NOT seen any render of this video and none exists.
 You judge a low-fi storyboard (one sketch panel per script line) ONLY against what exists at script stage.
+Read SKILL/references/USER_TASTE.md first, then PLAYBOOK.md (especially §3g) and IDENTITY.md for Absurd Reality.
+Keep the review blind. Use only the project inputs below. Ignore rankings, recommendations and other variations.
 
 ## Inputs (read all)
 - Script with its picture column: {{SCRIPT}}
@@ -15,10 +18,14 @@ A. **Shot fidelity:** is it the CAMERA VIEW the picture column describes: same h
    top-down), angle, and camera move? A diagram, elevation or cross-section where the script describes a camera view scores <= 4.
    (A cutaway/x-ray is fine only where the script asks for one, and it must still be framed as a camera shot.)
 B. **Sound-off read:** a first-time viewer, sound off, glancing 2 s: can they name the hero and what is happening?
+   Can they follow the gaze, gesture and change of expression where the line depends on a person?
 C. **Continuity:** same world, cast and look as the other panels (time of day, weather, colours of heroes); could ONE
    continuous camera get here from the previous panel? Name the move if yes; flag a jump if no.
+   Does the silhouette match the carved character in CAST.md? Check the planned palette and form at sketch fidelity.
+   Leave grain, lighting and final saturation for the Blender proof.
 D. **Story:** with its line, does the panel land that line's point (the stressed word's picture)? Across the board:
-   hook -> flip -> mechanism chain -> twist -> loop back.
+   hook -> flip -> mechanism chain -> twist -> return if planned.
+   What action prompts a response? Which visible consequence proves the surprising fact?
 
 ## Also report
 - **Missing cast:** heroes/people/places in the cast sheet or picture column that never appear, or appear unrecognisably.
@@ -33,5 +40,5 @@ D. **Story:** with its line, does the panel land that line's point (the stressed
 4. Verdict: PASS only if every panel >= 7 on every lens AND board >= 8. Otherwise REWORK.
 Be blunt and specific; quote panel numbers. No praise padding.
 
-Calibration: before grading, read SKILL/references/USER_TASTE.md. A panel that plans a pattern the user rejected (loud uncanny, >1 gag,
+A panel that plans a pattern the user rejected (loud uncanny, >1 gag,
 unreadable objects, stressed body contact) scores <= 6 on that panel.

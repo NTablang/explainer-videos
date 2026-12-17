@@ -49,10 +49,11 @@ intervention as possible. Assume they walked away and will read the results late
 1. `references/USER_TASTE.md`: the user's real verdicts on past cuts (1 page). Every judge reads it first.
 2. `references/PLAYBOOK.md`: the law. Measured genre DNA, every lesson (§3 rivet, §3b fake Paris), the review rules, tooling
    gotchas and the pre-flight checklist.
-3. `references/PIPELINE.md`: the phase-by-phase flow with gates. Follow it step by step.
-4. Per phase: `IDEATION.md` and `NOVELTY.md` (topic), `HIGGSFIELD.md` (voice, images, 3D, SFX, uploads), `CLOUD.md`
+3. [Absurd Reality](references/IDENTITY.md) defines the creative and visual identity. Use it in every production brief.
+4. `references/PIPELINE.md`: the phase-by-phase flow with gates. Follow it step by step.
+5. Per phase: `IDEATION.md` and `NOVELTY.md` (topic), `HIGGSFIELD.md` (voice, images, 3D, SFX, uploads), `CLOUD.md`
    (render and assembly).
-5. Worked example of every artefact: `examples/fakeparis/`:
+6. Worked example of every artefact: `examples/fakeparis/`:
    - REFS, FACTS, script and script judge
    - VOICE, ASSETS, LAYOUT
    - the V2_PLAN root-cause plan
@@ -79,8 +80,10 @@ Never script a topic that an existing Short or explainer with >= 1M views alread
 ### Defaults for new productions
 
 Use the current brief first. The following are creative defaults. Reference medians describe other videos.
+- **Identity.** Tell an extraordinary truth with deadpan precision. Make the first frame recognizable on mute through carved silhouettes, articulated hands, tactile materials and saturated color. Direct a specific human response. Use the [Hong Kong study](../../projects/villain-hitting/carved-remake.md) to calibrate judgments.
+- **Moving image.** Build the full performance in editable Blender scenes. Use Higgsfield GPUs for Blender whenever practical. No AI video generation. Supplied and generated stills can guide design. Keep comparisons separate from the moving film.
 - **Five directions.** Write five distinct scripts, one sentence per line. Pair each with its own camera-view sketches. Offer all five in one review and produce only the selected direction. See PIPELINE phase 3.
-- **Color.** Start with saturated deep red, rich black, ivory and restrained brass. Test the hero, skin tones, shadow detail and lettering at phone size. Preserve factual colors and use another palette when the story needs it.
+- **Color.** Choose the roles of scarlet, cobalt and sunflower against rich black, ivory and brass in the [look sheet](templates/LOOK.md). Test the hero, skin tones, shadow detail and lettering at phone size. Preserve factual colors and use another palette when the story needs it.
 - **Voice.** Audition a naturally higher, expressive register at a brisk conversational pace. Plan around 200 spoken wpm, usually 190–205. Prefer a clear number and natural emphasis over forcing a speed.
 - **Performance.** For playful adult scenes, use audible, breathy, flirtatious vocal reactions on selected character movements. Give each a visible motivation. Keep the hook and payoff intelligible. See [performance notes](references/PLAYBOOK.md#performance-and-staging).
 - **Object sound.** Invoke [Foley](../foley/SKILL.md) for every production with object interactions. Plan contacts at layout, build separate physical and reaction tracks, then verify both preview and final. Read and run the linked instructions directly if the command is unavailable.
@@ -119,10 +122,9 @@ Use the current brief first. The following are creative defaults. Reference medi
 - **Progress:** when asked for status, use the /progress skill format if available (a % table with 12-hour ETAs).
 
 ## 3b. Cost rules (user-approved 2026-12-11; fake Paris cost 468 credits, under these rules the same video is about 295)
-`LIB` = `<repo>/assets/library/`, where `<repo>` is the explainer-videos repo this skill lives in
-(`git -C "$(realpath ~/.claude/skills/viral-short)" rev-parse --show-toplevel`). Read its LIBRARY.md at phase 5.
+`LIB` = `<repo>/assets/library/` in the active checkout. Resolve it from `$SKILL/../../assets/library`. Read its LIBRARY.md at phase 5.
 1. **Asset ladder.** Use free BlenderKit first (LIB/blenderkit/BLENDERKIT.tsv lists assets we already vetted; fetch.sh re-downloads).
-   Use a LIB model only if no free asset passes the still test. Generate new (38 cr) only if both fail. Every new GLB goes into
+   Test reusable bases with the necessary silhouette, materials, hands and movement before changing rungs. Generate new (38 cr) only if both fail. Every new GLB goes into
    LIB with source.jpg, stats.json, preview.jpg (LIB/tools/lib_preview.py) and a LIBRARY.md row (generation method, credits).
    **Save to LIB automatically, without asking (user 2026-12-13):**
    - Before generation run `python3 assets/library/tools/catalog.py search` with role or clothing terms. Preview suitable matches and test a rig variant. Fetch missing LFS objects before rejecting a candidate.
@@ -131,7 +133,7 @@ Use the current brief first. The following are creative defaults. Reference medi
    - then `git add` only those LIB paths and commit on the current branch (GLBs go through LFS)
    - never sweep in other files, and never push unless asked
    Who generates rung 3 (tested 2026-12-11): **people = Higgsfield Meshy rigged** (38 cr; open-source faces broke). **Props and far-background figures = open-source Hunyuan3D-2 on a rented L40S** (~2 cr/model + ~8 cr setup), when 4+ such models can be batched on one box; for 1-3 models Meshy is simpler and about the same cost. Recipe: references/HIGGSFIELD.md.
-2. **One character + variants.** Generate at most one rigged person per look, and make it **rigged + animated in ONE job**
+2. **One character + variants.** Animation here means editable 3D rig clips for Blender. Generate at most one rigged person per look, and make it **rigged + animated in ONE job**
    (never static then rigged). Build crowds with LIB/tools/variants.py (tints, scale, clip offsets, accessories). All Meshy rigs
    share one 24-joint skeleton, so any clip drives any rig.
 3. **Voice auditions on 1-2 short lines** (~0.45 cr each). Render the whole script only with the chosen voice.
@@ -148,15 +150,16 @@ Use the current brief first. The following are creative defaults. Reference medi
 |---|---|---|---|
 | 0 | Setup: `bash SKILL/setup.sh`, ROOT=`<cwd>/.context/<slug>/`, CHECKPOINT and RESUME | folders, checklist | setup prints all tools |
 | 1 | Topic + novelty | topic/NOVELTY.md (+ IDEAS.md) | CLEAR (if not, switch to an original angle and log it; genre mode waits for the pick) |
-| 2 | Facts agent + craft-refs agent (parallel) | facts/FACTS.md, refs/REFS.md | every number sourced or measured |
+| 2 | Facts agent + craft-refs agent (parallel) | facts/FACTS.md, refs/REFS.md, refs/LOOK.md | every number sourced or measured |
 | 3 | Five script and board pairs, blind reviews, one selection page with short voice auditions | script/script_vN.md, storyboard/CAST.md, storyboard/judge_rN.md, review artifact | script judge PASS (all >= 8); storyboard judge PASS (every panel >= 7 on all lenses, board >= 8) or plateau -> fix script gaps; page sent; **WAIT for the user's approve** (the last stop; AFK from here on). Overnight mode: don't wait, lock your picks |
 | 4 | Voice for the selected script | audio/vo/vo.wav, words, lines | pauses <= 1 s, pitch and spoken pace checked against the brief |
 | 5 | Layout + contact plan with Foley + COMMON.md | LAYOUT.md, agents/COMMON.md | every line has a hero and a stressed-word frame |
 | 6 | Parallel build: builders, captions, sound, director | packed .blends, overlay.mov, master.wav | STATUS DONE + measured gate stills |
-| 7 | Preview: animatic + gates + preview cut to the user + preview judges | renders/<slug>-v<N>-preview.mp4 | Foley coverage and sync plus all automatic gates; **every judge lens >= 8 before the final render** |
+| 7 | Preview: animatic + gates + preview cut to the user + preview judges | renders/<slug>-v<N>-preview.mp4 | Foley coverage and sync plus all automatic gates; **all three judges pass every applicable criterion at 8 or higher before the final render** |
 | 8 | Final: cloud render, sound re-sync, assembly, side-by-side | renders/<slug>-v<N>.mp4 + side-by-side | frames == N, sfx_sync all within 2 frames; **send links at once** |
 | 9 | 3 judges, then the AUTONOMOUS fix loop (root-cause plan → fix → preview → partial or full render → judges) | judging/*-r<N>.md, V<N+1>_PLAN.md, SUMMARY.md | loop until SHIP (all >= 8) or a stop rule fires (PIPELINE phase 9) |
-| 10 | Write the lessons back | PLAYBOOK.md §3b-style, NOVELTY.md lists | done before you finish |
+| 10 | Write the lessons back | PLAYBOOK.md, USER_TASTE.md, project record, NOVELTY.md lists | Distinguish verdict, measurement and inference |
+| 11 | Audience follow-up when available | Audience observations by cut and time window | Optional after publication. Never blocks delivery |
 
 If ROOT already exists with a CHECKPOINT.md, **resume** from its last log line instead of restarting.
 
@@ -167,6 +170,7 @@ If ROOT already exists with a CHECKPOINT.md, **resume** from its last log line i
   judge. `example_fakeparis/` holds the real filled-in briefs.
 - `templates/tools/check_novelty.py`: novelty checker (`--refresh-zack` re-downloads the Zack title list in data/).
 - `templates/tools/gates/`:
+  - compare_look.py compares manually marked portrait frames, landmark error, subject bounds and material patches. Use [LOOK.md](templates/LOOK.md).
   - measure_still.py: mean, p95, saturation, warm%
   - gate_collide.py: camera clearance in Blender
   - gate_motion.py + motion.py: still %, cuts, first change

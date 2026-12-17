@@ -1,5 +1,5 @@
 #!/bin/bash
-# FINAL RENDER on a Higgsfield L40S box:  bash job.sh <start> <end>
+# FINAL RENDER on a Higgsfield L40S box:  bash job.sh <start> <end> [<percent> <spp>]
 # Fill the 5 placeholders with sed before base64-ing (see references/CLOUD.md):
 #   __OUT__   /workspace/<slug>_v<N>/out   (NEW dir per version: render.py skips existing frames, old frames would be reused)
 #   __BLEND__ packed .blend filename inside the zip, e.g. <slug>_v<N>.blend (render.py must sit next to it in the zip)
@@ -19,8 +19,11 @@ if [ ! -x $BL ]; then   # first box ever: install Blender into persistent /works
 fi
 if [ ! -f __BLEND__ ]; then
   rm -f job.zip; for m in __PARTS__; do curl -sf __CDN__/$m.zip >> job.zip; done
-  echo "sha $(sha256sum job.zip | cut -c1-64) expect __SHA__"
-  python3 -c "import zipfile;zipfile.ZipFile('job.zip').extractall('.')"; rm job.zip
+  got=$(sha256sum job.zip | cut -c1-64)
+  echo "sha $got expect __SHA__"
+  [ "$got" = "__SHA__" ] || exit 1
+  python3 -c "import zipfile;zipfile.ZipFile('job.zip').extractall('.')" || exit 1
+  rm job.zip
 fi
-$BL -b __BLEND__ -P render.py -- $S $E $OUT
+RENDER_CUDA=1 "$BL" -b __BLEND__ --python-exit-code 1 -P render.py -- "$S" "$E" "$OUT" "${@:3}" || exit 1
 echo JOB_DONE $S $E

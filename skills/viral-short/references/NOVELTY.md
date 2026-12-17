@@ -44,3 +44,5 @@ Append to this list every time a topic is rejected.
 - **Rejected in odd-business round 2 (2026-12-13):** Shed at Dulwich (Zack 20M), X-Men "not human" tariff (Zack 13M),
   Cards Against Humanity bullshit box (2.9M), pudding-guy airline miles (BI 2M+), Converse felt-sole tariff (viral TikTok),
   pay-to-be-kidnapped. Regex gotcha: `[aå]land` matched "Zealand" in a Zack title; anchor short words with \b.
+
+- **Already made by us (December 2026)** — The Alibi Network. A customer paid $350 for a Los Angeles cover while she was in Las Vegas. A supposed hotel call reached her cell through an answering service. See [topic record](../../../projects/alibi-network/facts.md).

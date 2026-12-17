@@ -1,10 +1,12 @@
-You are the CAPTIONS builder for "{{TITLE}}". Read ROOT/agents/COMMON.md first. ROOT={{ROOT}}. Write only in ROOT/captions/.
+ROOT={{ROOT}}  SKILL={{SKILL}}
+You are the CAPTIONS builder for "{{TITLE}}". Read ROOT/agents/COMMON.md first. Write only in ROOT/captions/.
 Start from SKILL/templates/captions/ (make_cards.py, build_overlay.py, make_proof.py): copy them into ROOT/captions/.
 - They read ROOT/audio/vo/vo.words.json and N from vo.lines.json.
 - Rewrite the GROUPS list in make_cards.py for our script (it holds the fake Paris phrases).
 - Set the font, cap height and outline in build_overlay.py to the spec below.
 Build ROOT/captions/overlay.mov (1080x1920, 30 fps, exactly N frames, qtrle argb) and cards.json from ROOT/audio/vo/vo.words.json.
-SPEC: copy the caption system MEASURED in ROOT/refs/REFS.md (font, cap height, centre ~0.77 H, outline and shadow, case).
+Use the measured caption system in ROOT/refs/REFS.md (font, cap height, centre ~0.77 H, outline and shadow, case).
+Check against ROOT/refs/LOOK.md in the actual composite. Can a viewer read the words and see the action and reaction at phone size?
 Defaults if REFS has none:
 - sentence case, Tahoma/Verdana Bold, white, a THICK dark outline (3-4 px) plus a soft shadow, no box
 - 1-4 words per card (median ~2.5), never across a sentence end

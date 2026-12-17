@@ -42,7 +42,7 @@ The checks cover the GLB container, mesh and embedded data, rig presence against
    open-source Hunyuan3D-2 on a rented L40S (~2 cr each + ~8 cr setup; batch 4+), recipe in the viral-short skill's HIGGSFIELD.md. People: generate **rigged + animated in ONE job** (never static first, then rigged).
    [Save each new model](#save-each-new-model) as soon as it downloads.
 
-Use free BlenderKit and this library as-is first. Only if the result is visibly bad in a still do you move down a rung, and note why in the project's ASSETS.md.
+Start with free BlenderKit and library assets. Adapt the base sculpt, hands, rig and clothing to the selected look. Test a still and the hardest moving pose. Before commissioning a replacement, save the failed view and explain the limitation in the project’s ASSETS.md.
 
 ## Generated models
 
