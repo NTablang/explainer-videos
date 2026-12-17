@@ -18,17 +18,51 @@ if [ "$PATCH" != - ]; then
   zstd -q -d -f "$BASE" -o a.raw && zstd -q -d -f --long=31 --patch-from=a.raw p.zst -o scene.blend && rm a.raw "$BASE"
 else mv "$BASE" scene.blend; fi
 GOT=$(sha256sum scene.blend | cut -c1-64); echo "sha $GOT expect $SHA"; [ "$GOT" = "$SHA" ] || { echo SHA_MISMATCH; exit 1; }
-mkdir -p $O
-for i in 0 1 2; do setsid nohup $BL -b scene.blend -P /tmp/render_list.py -- /tmp/fl$i $O $PCT $SPP > /tmp/p$i.log 2>&1 < /dev/null & sleep 1; done
-sleep 30; while pgrep -f "[r]ender_list.py" >/dev/null; do sleep 5; done
+mkdir -p "$O" || exit 1
+workers=()
+for i in 0 1 2; do
+  RENDER_CUDA=1 "$BL" -b scene.blend --python-exit-code 1 -P /tmp/render_list.py -- "/tmp/fl$i" "$O" "$PCT" "$SPP" > "/tmp/p$i.log" 2>&1 < /dev/null &
+  workers+=("$!")
+  sleep 1
+done
+failed=0
+for pid in "${workers[@]}"; do
+  wait "$pid" || failed=1
+done
+[ "$failed" = 0 ] || { echo RENDER_FAILED; exit 1; }
 if [ "$MODE" = preview ]; then
-  cd $O; cat /tmp/fl0 /tmp/fl1 /tmp/fl2 | while read f; do printf 'frame_%04d.png\n' $f; done > /tmp/mine
-  echo "RENDERED $(xargs ls < /tmp/mine 2>/dev/null | wc -l)/$(wc -l < /tmp/mine)"; tar -cf /tmp/out.bin -T /tmp/mine; CT=application/octet-stream
+  cd "$O" || exit 1
+  awk '{for (i=1; i<=NF; i++) printf "frame_%04d.png\n", $i}' /tmp/fl{0,1,2} > /tmp/mine || exit 1
+  [ -s /tmp/mine ] && tar -cf /tmp/out.bin -T /tmp/mine || exit 1
+  echo "RENDERED $(wc -l < /tmp/mine)"
+  CT=application/octet-stream
 else
-  mkdir -p /tmp/fr; for f in $(seq $S $E); do p=$(printf 'frame_%04d.png' $f); [ -s $O/$p ] && cp $O/$p /tmp/fr/ || echo "MISSING $f"; done
-  N=$((E-S+1)); ffmpeg -v error -y -framerate 30 -start_number $S -i /tmp/fr/frame_%04d.png -frames:v $N -c:v h264_nvenc -preset p7 -tune hq -rc vbr -cq 12 -b:v 0 -pix_fmt yuv420p -f mp4 /tmp/out.bin \
-   || ffmpeg -v error -y -framerate 30 -start_number $S -i /tmp/fr/frame_%04d.png -frames:v $N -c:v libx264 -preset fast -crf 12 -pix_fmt yuv420p -f mp4 /tmp/out.bin
-  echo "CHUNK $(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 /tmp/out.bin)/$N"; CT=video/mp4
+  mkdir -p /tmp/fr || exit 1
+  for ((f=S; f<=E; f++)); do
+    p=$(printf 'frame_%04d.png' "$f")
+    [ -s "$O/$p" ] && cp "$O/$p" /tmp/fr/ || { echo "MISSING $f"; exit 1; }
+  done
+  N=$((E-S+1))
+  # H.264 4:2:0 needs even dimensions. Conform 67% frames to the preview size.
+  filters=(-vf "pad=ceil(iw/2)*2:ceil(ih/2)*2")
+  if [ "$PCT" = 67 ]; then filters=(-vf scale=720:1280:flags=lanczos,setsar=1); fi
+  encode() {
+    ffmpeg -v error -y -framerate 30 -start_number "$S" -i /tmp/fr/frame_%04d.png \
+      -frames:v "$N" "${filters[@]}" "$@" -pix_fmt yuv420p -f mp4 /tmp/out.bin
+  }
+  encode -c:v h264_nvenc -preset p7 -tune hq -rc vbr -cq 12 -b:v 0 \
+    || encode -c:v libx264 -preset fast -crf 12 || exit 1
+  count=$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 /tmp/out.bin)
+  echo "CHUNK $count/$N"
+  [ "$count" = "$N" ] || exit 1
+  CT=video/mp4
 fi
-for t in 1 2 3 4; do c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 600 -X PUT -H "Content-Type: $CT" -H "If-None-Match: *" --data-binary @/tmp/out.bin "$(cat /tmp/put_url)"); echo "PUT $c"; [ "$c" = 200 ] && break; sleep 5; done
+for attempt in 1 2 3; do
+  code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 600 -X PUT -H "Content-Type: $CT" \
+    -H "If-None-Match: *" --data-binary @/tmp/out.bin "$(cat /tmp/put_url)") || code=000
+  echo "PUT $code"
+  [ "$code" = 200 ] && break
+  sleep 5
+done
+[ "$code" = 200 ] || exit 1
 echo BOX_DONE

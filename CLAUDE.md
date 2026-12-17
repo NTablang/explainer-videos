@@ -3,6 +3,7 @@
 This repo makes original vertical 3D explainer Shorts (Blender + real assets + cloud GPU render + independent AI judges).
 The whole pipeline is the **`/viral-short` skill in `skills/viral-short/`**. Read `skills/viral-short/SKILL.md` first, then
 `references/USER_TASTE.md` and `references/PLAYBOOK.md` in full before scripting, building, rendering, reviewing or shipping any video.
+Then read [Absurd Reality](skills/viral-short/references/IDENTITY.md). Use the approved art for appearance and external references for craft. Render moving footage in Blender, preferably on Higgsfield GPUs. No AI video generation.
 
 Layout:
 - `skills/viral-short/`: the pipeline (SKILL.md, references/, templates/, examples/). `skills/progress`, `skills/plain-eng`: helper skills.

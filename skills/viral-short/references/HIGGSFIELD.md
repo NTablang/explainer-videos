@@ -48,10 +48,11 @@ Load tool schemas with ToolSearch (`select:mcp__claude_ai_Higgsfield__<name>`) b
 - STT-check key nouns: the transcript must contain them spelled right.
 
 ## Images (concept art and asset sources)
+Use the project look sheet for construction and color. Keep motion in Blender. GPU rental runs our Blender scene. Generated video is outside this workflow.
 - `generate_image` / `generate_image_batch` with `model:"auto"`. For 3D conversion, prompt:
   - "Full-body 3D character render of <period, job, clothes>, standing in a relaxed A-pose with arms slightly away from
     the body, facing camera, whole body visible head to feet, plain light grey studio background, soft even lighting,
-    stylised realistic game-asset look, no props, no text"
+    <selected sculpt, proportions, joint construction, cloth and colors from LOOK.md>, no props, no text"
   - aspect 2:3 for people
   - for vehicles and props: "Museum-accurate 3D render of <thing>, three-quarter view, isolated on plain light grey background,
     whole object in frame"

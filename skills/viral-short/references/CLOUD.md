@@ -66,12 +66,17 @@
 9. **Download** the mp4 with curl. Check it: ffprobe frames == N, duration, audio present, plus a 12-frame contact sheet that
    you LOOK at.
 
+## Preserve the approved look
+Both renderers keep the saved EEVEE or Cycles engine and apply the requested sample count. The launchers set `RENDER_CUDA=1` for L40S workers. A Cycles job fails if CUDA is unavailable. Leave the variable unset for local tests with the scene’s device. EEVEE still uses the production ray tracing, volume and shadow settings.
+
+Save the chosen transform, look, exposure, gamma, compositor and motion blur in the Blender scene. The full and frame-list renderers log and preserve these settings. For older scenes that relied on forced AgX, compositing and a 0.5 shutter, set the intended values explicitly before saving. Compare the same proof frame locally and remotely at the same scale and grade. Review color patches, shadow detail and fast contacts. Record settings and evidence in LOOK.md. A change of renderer or finish invalidates reuse until verified.
+
 ## Partial re-render (fix passes; cost rule 6)
 - Decide with `scene_diff.py` (PIPELINE phase 9): PARTIAL <ranges> or FULL.
 - PARTIAL: new __OUT__ dir as always; on the box `cp -r /workspace/<slug>_v<N-1>/out/. /workspace/<slug>_v<N>/out/`, then the
   printed `rm -f` (use `--rm-cmd /workspace/<slug>_v<N>/out`), then run job.sh over the full range: render.py skips existing
   frames. Split the boxes by the CHANGED frames, not the full range.
-- Keep render.py byte-identical between versions (it sets resolution, spp and motion blur at render time; scene_diff can't
+- Keep render.py byte-identical between versions (it sets resolution, spp and EEVEE options at render time; scene_diff can't
   see it). Same Blender version too.
 - Check the seams: at each range edge, compare the mean abs diff of frames (e-1, e) and (e, e+1) against the neighbours.
   A jump means a hidden change (a sim, a driver, a render-time setting); re-render that act.
@@ -131,3 +136,7 @@
   and the frames are lost if they lived in /tmp. Render to /workspace/<slug>_<build>/out so a failed ship can be retried.
 - **Modal /workspace propagation can never arrive for a given box.** A shared kit dir on /workspace was invisible to one box for 10+ min.
   Ship the kit inline (base64 tgz in the exec command, ~8 KB) instead.
+
+### Blender workers · December 2026
+
+On one Ubuntu worker, package installation took about ten minutes, including an optional 27 MB speech package pulled in with FFmpeg. Log setup separately from frames. Install the explicitly required packages with `--no-install-recommends` and check Blender and the encoder before allocating more workers. CUDA with OpenImageDenoise was usable after the OptiX denoiser failed on this image. Check the per-worker log before diagnosing a blank frame count as a hung render.

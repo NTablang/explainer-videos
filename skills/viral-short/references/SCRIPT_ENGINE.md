@@ -1,5 +1,7 @@
 # The retention engine behind top genre Shorts scripts (measured 2026-12-13)
 
+Use these measurements to test structure. Take the voice from [Absurd Reality](IDENTITY.md). Let the characters treat their work seriously and leave room for the viewer to discover the surprise.
+
 ## What this is based on
 - **Corpus:** `corpus/index.tsv`, with one `corpus/<id>.txt` (word@seconds) and one `<id>.words.json` per video.
   - **Genre group (27 Zack D. Films Shorts about real people, odd businesses, "a company did X" or a history story):**

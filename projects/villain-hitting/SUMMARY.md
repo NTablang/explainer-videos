@@ -1,5 +1,7 @@
 # While you were away: "Villain hitting" Short (打小人, Canal Road Flyover)
 
+For the later carved-puppet Blender version, see the [remake and production lessons](carved-remake.md). This page records the original production.
+
 **V4 is the shipped cut: 1080×1920, 32.2 s, 967 frames.** Every judge lens improved in every round. No lens reached 8 on every criterion, and the 3-fix-round stop rule ended the loop.
 
 ## Links

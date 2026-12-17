@@ -1,5 +1,7 @@
 # Ideation: finding the most viral ORIGINAL topic
 
+Use [Absurd Reality](IDENTITY.md) to choose a human observation. Write a plain working title and describe the one action that could earn it on mute.
+
 ## What wins (measured, references/TOP30.md + GENRE_STATS.md + PLAYBOOK §1-2)
 The common thread of the top 30 Shorts (97-255M views): **an everyday thing the viewer already pictures, plus a hidden
 mechanism or a surprising consequence they never saw.**

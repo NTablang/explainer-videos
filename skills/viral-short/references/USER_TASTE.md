@@ -15,10 +15,13 @@ against them first: **a cut that repeats a rejected pattern cannot score >= 8 on
 | Villain-hitting v3 (3 gags: floating arm, T-pose, queue stare) | "tacky" | At most ONE quiet glitch, played straight. More gags = lower score. |
 | Husband-daycare v2d (~12 loud uncanny moments) | "Yeah this is bad.. i think you're forgetting to think about how subtle the comedic gaffes (uncanny valley like things) are" | Any LOUD uncanny moment (broken arms, A-pose, clones, hovering hands, clipping) caps Visual and Motion at 6. |
 | Hotel production | Frequent vocal reactions distracted from the opening, and widening the whole costume stretched the pockets and buttons. | Reserve reactions for distinct changes in expression. Fit garments to each silhouette and check the seams in motion. |
+| Hong Kong remake, Blender 02 | The opening failed a direct comparison against the concept. | Reject an apparent palette match that loses a person, silhouette, orientation or grip. Judge the exported opening beside the actual art. |
+| Hong Kong remake, 03–04b | The full runtime needed the same level of review as the opener. | An improved opener joined to the old middle fails continuity. Review the whole runtime and the loop. |
+| Hong Kong remake, late revisions through 07c | The combined revisions made the characters feel more alive. | Reward visible intent, response, weight and consequences. The praise applies to the combined improvements. It does not establish which individual change caused it. |
 
 ## Current direction
 
-Use the new defaults in SKILL §3 and PLAYBOOK “Performance and staging” for subsequent work. The one-glitch cap concerns visual glitches. Assess vocal acting separately for motivation, tone, repetition and masking. A visible movement earns real Foley where appropriate even when there is no vocal reaction.
+Read [Absurd Reality](IDENTITY.md). Prioritize carved faces and bodies with saturated editorial color. Judge this on mute before the grade. Use the new defaults in SKILL §3 and PLAYBOOK “Performance and staging” for subsequent work. The one-glitch cap concerns visual glitches. Assess vocal acting separately for motivation, tone, repetition and masking. A visible movement earns real Foley where appropriate even when there is no vocal reaction.
 
 ## How judges use this
 1. Before scoring, list which rows the candidate resembles (good or bad), with timestamps.
@@ -27,3 +30,7 @@ Use the new defaults in SKILL §3 and PLAYBOOK “Performance and staging” for
 4. If the cut resembles Rivet v4 / Villain v2 (restraint, real objects, one world), say so: that is the target.
 
 Add a row every time the user gives a verdict on a cut (the coordinator does this in Phase 10).
+
+### Alibi Network · early cut
+
+Have a first-time viewer retell the whole film and identify where interest dropped. Only then ask for a second pass on the script and cadence. Keep prior-cut diagnoses out of the initial brief. Flag any prior exposure and separate simulated reactions from audience data.

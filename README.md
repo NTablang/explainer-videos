@@ -4,8 +4,9 @@
 
 <p align="center">
   <b>A personal project by <a href="https://github.com/NTablang">Nathan Tablang</a>.</b><br>
-  I wanted to see how far I could get making Zack D. Films-style 3D explainer Shorts by directing a crew of AI agents
-  instead of animating by hand. This repo is my notebook: the videos, the pipeline I built along the way, and everything that went wrong.
+  I started by studying the craft of fast 3D explainers. My direction now is <a href="skills/viral-short/references/IDENTITY.md">Absurd Reality</a>.
+  I tell surprising true stories with a straight face, characters that look carved by hand and saturated miniature worlds in Blender.
+  The <a href="projects/villain-hitting/carved-remake.md">Hong Kong remake</a> shows how the style developed.
 </p>
 
 <p align="center">
@@ -53,6 +54,8 @@ Five examples, each on a topic nobody had already covered. Click a clip to watch
     </td>
   </tr>
 </table>
+
+[The Alibi Network production notes](projects/alibi-network/SUMMARY.md) follow a more recent Short from the reported story through three rounds of review.
 
 ---
 

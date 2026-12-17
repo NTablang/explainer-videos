@@ -1,4 +1,5 @@
-You are the SOUND builder for "{{TITLE}}". Read ROOT/agents/COMMON.md first. ROOT={{ROOT}}. Write only in ROOT/sound/.
+ROOT={{ROOT}}  SKILL={{SKILL}}
+You are the SOUND builder for "{{TITLE}}". Read ROOT/agents/COMMON.md first. Write only in ROOT/sound/.
 Start from SKILL/templates/sound/ (build_cues.py, mix.py, run_all.sh, tools/report.py, judge_parity.py): copy them into ROOT/sound/.
 - mix.py, report.py and run_all.sh are generic: they read ROOT/audio/vo/vo.wav, vo.words.json and vo.lines.json (N).
 - build_cues.py is the fake Paris cue list, kept as a worked example of the cue style: rewrite its inputs and cues for your story.
@@ -9,7 +10,8 @@ SOURCES: real recorded SFX only, never synthetic sines.
 - Higgsfield generate_audio SFX models are a fallback.
 RULES:
 - An audible mid-band hook sound from frame 1, with a transient inside 0.5 s (first SFX onset <= 0.4 s).
-- Invoke skills/foley/SKILL.md for spotting, cue mapping and verification. Use real material-specific sounds at the visible contacts. Preserve quiet movement and avoid unmotivated impacts.
+- Invoke SKILL/../foley/SKILL.md for spotting, cue mapping and verification. Use real material-specific sounds at the visible contacts. Preserve quiet movement and avoid unmotivated impacts.
+- Check each reaction against ROOT/LAYOUT.md and the rendered performance. What did the actor see or feel? Does the gesture already read on mute?
 - Follow PLAYBOOK “Performance and staging”. For playful adult characters, audition flirtatious breathy moans at selected visible movements. Use the reaction bus, measure each against nearby words and leave the key facts clear.
 - A continuous bed: no gaps > 150 ms.
 - SYNC TO THE RENDER, NOT THE PLAN:
