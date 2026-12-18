@@ -1,0 +1,11 @@
+[
+  {
+    "name": "warm",
+    "voice_id": "aMUPq9jrrlc1cJeFBdEH",
+    "model": "eleven_v3",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.8
+    }
+  }
+]
