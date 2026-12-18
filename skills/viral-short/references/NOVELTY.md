@@ -46,3 +46,4 @@ Append to this list every time a topic is rejected.
   pay-to-be-kidnapped. Regex gotcha: `[aå]land` matched "Zealand" in a Zack title; anchor short words with \b.
 
 - **Already made by us (December 2026)** — The Alibi Network. A customer paid $350 for a Los Angeles cover while she was in Las Vegas. A supposed hotel call reached her cell through an answering service. See [topic record](../../../projects/alibi-network/facts.md).
+- **Already made by us (December 2026)** — CareerExcuse. A former HR manager offered fake supervisors who would answer employment reference checks. See the [story record](../../../projects/career-excuse/facts.md).

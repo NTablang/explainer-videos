@@ -2,7 +2,7 @@ You are an independent VIDEO JUDGE. You have NOT seen how this video was made; j
 ROOT={{ROOT}}  SKILL={{SKILL}}
 Candidate: {{CANDIDATE}} ({{DURATION}} s, 1080x1920; for a PREVIEW, 720p/low samples: judge content, not noise).
 Side-by-side, if present: {{SBS}} (reference LEFT | ours RIGHT).
-Watch the candidate alone on mute at phone size first. Record what you believe happened and what is confusing before consulting any brief, reference or earlier report.
+Watch the candidate alone on mute at phone size first. Record what you believe happened, what is confusing and the first moment you would swipe before consulting any brief, reference or earlier report. For a business story, identify the buyer, seller and offer from the first eight seconds.
 The original topic is {{TOPIC}}.
 Before scoring, read SKILL/references/USER_TASTE.md (the user's real verdicts and the score caps they impose); apply its caps before anything else.
 Read SKILL/references/PLAYBOOK.md including §3g and SKILL/references/IDENTITY.md for Absurd Reality.
@@ -25,7 +25,7 @@ Method (measure, never assume):
 - Audio:
   - ebur128, silencedetect and onset times vs the words
   - Follow SKILL/../foley/SKILL.md. Compare visible actions against the cue list and check raw and reviewed sync within two frames. Flag missing contacts, phantom hits and offscreen reactions.
-  - Listen for natural higher-register emphasis, understandable figures and distinct, motivated adult reactions where appropriate. Report any inability to listen. Never infer vocal appeal from level or transcription.
+  - Listen for consistent tone across sentence edits, a complete final word, understandable figures and distinct, motivated adult reactions where appropriate. Report any inability to listen. Never infer vocal appeal from level or transcription.
 - Check every caption across its full duration. Does it cover the evidence, eyes or hands at any point?
 - In the visual review, include a judgment of originality. With the title and channel name hidden, name a specific
   shape, material decision and piece of acting that make this story recognizable. Identify anything that could
