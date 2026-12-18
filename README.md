@@ -55,7 +55,8 @@ Five examples, each on a topic nobody had already covered. Click a clip to watch
   </tr>
 </table>
 
-[The Alibi Network production notes](projects/alibi-network/SUMMARY.md) follow a more recent Short from the reported story through three rounds of review.
+[The Alibi Network production notes](projects/alibi-network/SUMMARY.md) follow a Short from the reported story through three rounds of review.
+[CareerExcuse](projects/career-excuse/SUMMARY.md) shows how a new hook changed the rest of the story and why two lines from the same narrator sounded like different people. See the [Miss Ventures checklist](skills/viral-short/references/USER_TASTE.md#miss-ventures-shorts-checklist) for the checks we now use.
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: viral-short
-description: Create original vertical 3D explainer Shorts from a topic, genre or open idea request. Research facts and novelty, offer five paired scripts and storyboards with voice auditions, reuse 3D assets, animate in Blender, synchronize Foley, render and review. Use for /viral-short or requests to make an explainer video. Overnight mode chooses a direction without waiting.
+description: Create original vertical 3D explainer Shorts from a topic, genre or open idea request. Research facts and novelty, offer five paired scripts and storyboards with a narration sample, reuse 3D assets, animate in Blender, synchronize Foley, render and review. Use for /viral-short or requests to make an explainer video. Overnight mode chooses a direction without waiting.
 ---
 
 # /viral-short: topic to finished, judged Short
@@ -11,14 +11,14 @@ Proven on: the rivet video (user: "I really really love it" on v4), the sprinkle
 
 ## 0. Operating mode: user-present until the storyboard is approved, then AFK
 **Before the storyboard approval (user request 2026-12-13): the user is present.** Run topic, facts, script, the blind
-storyboard judge loop and the voice auditions on your own, then send ONE review page (five paired variations + voice choices, §6b)
+storyboard judge loop and the narration sample on your own, then send ONE review page (five paired variations + a warm voice sample, §6b)
 and END THE TURN to wait for the pasted `review_answers`. If they ask for changes, apply them (re-judge if the board
 changed), re-send the page and wait again. Stop waiting only on an `approve` verdict for the storyboard. A voice left
-blank = your recommended pick. Approve only the chosen script and its matching storyboard. Genre mode also waits for the topic pick.
+blank = the warm house voice unless unavailable. Approve only the chosen script and its matching storyboard. Genre mode also waits for the topic pick.
 **Overnight mode (user request 2026-12-13) skips every stop.** Turn it on when the request says so in any words:
 `--overnight`, "unattended", "end to end without my approval", "no approvals", "while I sleep". Then:
 - Still run the blind storyboard judge loop and still build + publish the storyboard + voice page (so the user can look later),
-  but DON'T wait: lock your recommended voice and the last-round board, log both under "Decisions made for you", and go on.
+  then proceed with the highest-ranked passing board and the house voice unless the brief specifies another voice. Log both under "Decisions made for you".
 - Genre mode: take the #1 idea from the top-10 table yourself (log the table + why) instead of waiting.
 - Everything else is the normal AFK mode below, from the start. Put the page link in SUMMARY.md so the user can review later.
 Without such words, the storyboard + voice page is a real stop.
@@ -46,7 +46,7 @@ intervention as possible. Assume they walked away and will read the results late
 - The safety rules still hold while the user is away: stop GPU boxes, never print secrets, original topics only, the credit cap.
 
 ## 1. Read first (in this order, fully)
-1. `references/USER_TASTE.md`: the user's real verdicts on past cuts (1 page). Every judge reads it first.
+1. Read [USER_TASTE.md](references/USER_TASTE.md) for the user's verdicts. Apply the [Miss Ventures Shorts checklist](references/USER_TASTE.md#miss-ventures-shorts-checklist) when choosing topics, writing hooks and reviewing cuts. Every judge reads the verdicts before scoring.
 2. `references/PLAYBOOK.md`: the law. Measured genre DNA, every lesson (§3 rivet, §3b fake Paris), the review rules, tooling
    gotchas and the pre-flight checklist.
 3. [Absurd Reality](references/IDENTITY.md) defines the creative and visual identity. Use it in every production brief.
@@ -84,7 +84,7 @@ Use the current brief first. The following are creative defaults. Reference medi
 - **Moving image.** Build the full performance in editable Blender scenes. Use Higgsfield GPUs for Blender whenever practical. No AI video generation. Supplied and generated stills can guide design. Keep comparisons separate from the moving film.
 - **Five directions.** Write five distinct scripts, one sentence per line. Pair each with its own camera-view sketches. Offer all five in one review and produce only the selected direction. See PIPELINE phase 3.
 - **Color.** Choose the roles of scarlet, cobalt and sunflower against rich black, ivory and brass in the [look sheet](templates/LOOK.md). Test the hero, skin tones, shadow detail and lettering at phone size. Preserve factual colors and use another palette when the story needs it.
-- **Voice.** Audition a naturally higher, expressive register at a brisk conversational pace. Plan around 200 spoken wpm, usually 190–205. Prefer a clear number and natural emphasis over forcing a speed.
+- **Voice.** Use the [warm preset](templates/audio/elevenlabs/warm.json) near 192 spoken wpm unless the brief says otherwise. Keep natural pitch and complete each statement, especially the last one. Follow [voice direction](references/HIGGSFIELD.md#voice-direction-for-either-provider) for samples, fallbacks and measurement.
 - **Performance.** For playful adult scenes, use audible, breathy, flirtatious vocal reactions on selected character movements. Give each a visible motivation. Keep the hook and payoff intelligible. See [performance notes](references/PLAYBOOK.md#performance-and-staging).
 - **Object sound.** Invoke [Foley](../foley/SKILL.md) for every production with object interactions. Plan contacts at layout, build separate physical and reaction tracks, then verify both preview and final. Read and run the linked instructions directly if the command is unavailable.
 
@@ -136,7 +136,7 @@ Use the current brief first. The following are creative defaults. Reference medi
 2. **One character + variants.** Animation here means editable 3D rig clips for Blender. Generate at most one rigged person per look, and make it **rigged + animated in ONE job**
    (never static then rigged). Build crowds with LIB/tools/variants.py (tints, scale, clip offsets, accessories). All Meshy rigs
    share one 24-joint skeleton, so any clip drives any rig.
-3. **Voice auditions on 1-2 short lines** (~0.45 cr each). Render the whole script only with the chosen voice.
+3. **Voice sample.** Use one or two short lines. Render the whole script only with the selected voice.
 4. **Preview gate.** Render a 720p/16-spp preview (~16 cr), judge it, and fix it before ANY full-resolution render. Never do a final render to find problems.
 5. **Assemble on the last render box.** No separate assembly box; run asm.sh on the box that finishes last, after the others stop.
 6. **Partial re-renders.** For fix passes, run templates/tools/gates/scene_diff.py (dump old + new, then diff).
@@ -151,7 +151,7 @@ Use the current brief first. The following are creative defaults. Reference medi
 | 0 | Setup: `bash SKILL/setup.sh`, ROOT=`<cwd>/.context/<slug>/`, CHECKPOINT and RESUME | folders, checklist | setup prints all tools |
 | 1 | Topic + novelty | topic/NOVELTY.md (+ IDEAS.md) | CLEAR (if not, switch to an original angle and log it; genre mode waits for the pick) |
 | 2 | Facts agent + craft-refs agent (parallel) | facts/FACTS.md, refs/REFS.md, refs/LOOK.md | every number sourced or measured |
-| 3 | Five script and board pairs, blind reviews, one selection page with short voice auditions | script/script_vN.md, storyboard/CAST.md, storyboard/judge_rN.md, review artifact | script judge PASS (all >= 8); storyboard judge PASS (every panel >= 7 on all lenses, board >= 8) or plateau -> fix script gaps; page sent; **WAIT for the user's approve** (the last stop; AFK from here on). Overnight mode: don't wait, lock your picks |
+| 3 | Five script and board pairs, blind reviews, one selection page with a narration sample | script/script_vN.md, storyboard/CAST.md, storyboard/judge_rN.md, review artifact | script judge PASS (all >= 8); storyboard judge PASS (every panel >= 7 on all lenses, board >= 8) or plateau -> fix script gaps; page sent; **WAIT for the user's approve** (the last stop; AFK from here on). Overnight mode: don't wait, lock your picks |
 | 4 | Voice for the selected script | audio/vo/vo.wav, words, lines | pauses <= 1 s, pitch and spoken pace checked against the brief |
 | 5 | Layout + contact plan with Foley + COMMON.md | LAYOUT.md, agents/COMMON.md | every line has a hero and a stressed-word frame |
 | 6 | Parallel build: builders, captions, sound, director | packed .blends, overlay.mov, master.wav | STATUS DONE + measured gate stills |
@@ -198,7 +198,7 @@ Python: `SKILL/.venv/bin/python` (numpy, scipy, soundfile, PIL, yt-dlp). Blender
 ## 6b. User reviews in a page, not in chat (user request 2026-12-13)
 Whenever the user must pick or approve something (genre top-10 pick, script, voice, look stills, any judgement call), do NOT dump a
 blurb + loose audio files in chat. Build a review page instead:
-1. For the five script and board pairs use one `variants` item plus a voice `choice`. Use `storyboard` for single-board revisions and drift checks. Write a spec JSON (`templates/review/build_review.py` docstring: items of kind `variants` (five pairs), `choice` (options with audio/image/facts and
+1. For the five script and board pairs use one `variants` item plus a voice `choice` containing the warm sample. Add other options only when comparing voices. Use `storyboard` for single-board revisions and drift checks. Write a spec JSON (`templates/review/build_review.py` docstring: items of kind `variants` (five pairs), `choice` (options with audio/image/facts and
    your `recommended` pick), `approve` (script lines; per-line comments), `storyboard` (one low-fi sketch panel per
    script line, per-panel comments; PIPELINE Phase 3), `text`).
 2. `SKILL/.venv/bin/python SKILL/templates/review/build_review.py spec.json <cwd>/.context/artifacts/<dir>` (embeds the clips; <= 8 MB).

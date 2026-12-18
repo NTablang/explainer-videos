@@ -22,8 +22,8 @@ Grade 1-10 each, citing the measured number you compare against:
 1 Hook: voice at frame 0; situation, jeopardy or an absurd claim in the first sentence; a curiosity gap.
 2 Flip and escalation cadence: "But… / So…" cycles at the measured density.
 3 Clarity: FK <= 8; one picture per sentence; concrete nouns the 3D can SHOW.
-4 Timing and delivery. Plan for a bright, naturally high-pitched, expressive read at 190–205 spoken wpm
-  (estimate at 200 unless the brief specifies otherwise). Speech seconds = 60 × spoken words ÷ wpm, including internal pauses.
+4 Timing and delivery. Plan for a warm, expressive read near 192 spoken wpm
+  unless the brief specifies otherwise. Speech seconds = 60 × spoken words ÷ wpm, including internal pauses.
   Add the tail separately. Check that names, figures and the payoff have room for natural stress. Flag crowded lines and
   suggest cuts. Accept a shorter clear script without padding to the reference median. Assess the actual voice at audition.
 5 Payoff. What last piece of evidence or consequence rewards the viewer? If the story loops, does the result persist?

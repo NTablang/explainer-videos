@@ -1,6 +1,7 @@
 # {{TITLE}}: common rules for EVERY build agent (read fully first)
 ROOT={{ROOT}}            SKILL={{SKILL}}
 1. Work from this checkout. Read SKILL/references/USER_TASTE.md and SKILL/references/PLAYBOOK.md in full, including §3g.
+   For Miss Ventures, apply the checks for your role from the Miss Ventures Shorts checklist in USER_TASTE.md.
    SKILL/references/IDENTITY.md defines Absurd Reality. ROOT/refs/LOOK.md records the approved look for this production.
    Follow the current brief and that look when applying the canon. Use ROOT/refs/REFS.md for measured craft comparisons.
    Animate and render the physical action in Blender in one continuous world. No AI video, animated concept stills or visibility swaps.

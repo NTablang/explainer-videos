@@ -26,8 +26,8 @@ Use these measurements to test structure. Take the voice from [Absurd Reality](I
 ## 1. The engine: a beat template with timing
 The table models a **33 s, ~88-word** reference. The genre medians were 33.0 s, 86 words, 160.6 wpm and 6 sentences of ~15 words.
 
-**For a new script**, write for a bright, naturally high-pitched, expressive read at **190–205 spoken wpm** unless the brief calls for a different delivery.
-Use the percentages below to place beats. At 200 wpm, 88 spoken words take about 26.4 s before the tail. Say prices, dates and units aloud when counting.
+**For a new script**, write for a warm, expressive read near **192 spoken wpm** unless the brief calls for a different delivery.
+Use the percentages below to place beats. At 192 wpm, 88 spoken words take about 27.5 s before the tail. Say prices, dates and units aloud when counting.
 Keep the shorter cut if the payoff lands. If a number or a turn feels rushed, trim the surrounding words to give it room.
 
 | beat | when (s / %) | what the words do | measured basis |

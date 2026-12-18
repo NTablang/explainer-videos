@@ -4,8 +4,9 @@ in the future." Still spend efficiently and report the credits spent at each del
 Load tool schemas with ToolSearch (`select:mcp__claude_ai_Higgsfield__<name>`) before the first call.
 
 ## Voice direction for either provider
-- Unless the brief asks otherwise, recommend a **bright, naturally high-pitched, expressive** voice with a slightly fast conversational pace. Aim for **190–205 spoken wpm** across the full read.
-- Audition 3–5 voices on the same 1–2 short lines. Include the hook and a tricky name, figure or turn when possible. Compare natural pitch, changes in stress and clarity. A higher register should still sound relaxed through the whole phrase. Retake a strained or sing-song read before trying pitch or speed processing.
+- Start with the [warm ElevenLabs preset](../templates/audio/elevenlabs/warm.json). Use it for the review sample and the full script unless the user requests a different voice. If unavailable, disclose the fallback and audition for similar warmth. Dylan was selected for the [CareerExcuse release](../../../projects/career-excuse/SUMMARY.md) only.
+- Aim for a conversational 192 spoken wpm. The warm sample measured 191.6 wpm and 135.7 Hz. Forcing it to 150 Hz introduced audible flutter. Measure each take before trimming gaps and listen across edits for any sudden change in pitch or tone.
+- Mark each sentence with punctuation and a line break. Distinguish questions from statements. Listen for a full stop and a complete final consonant. If the last sentence sounds like it leads into another, record it separately with an intentional phrase break, a falling finish and a short pause. Retain about 0.4 s of room after the last audible word. Check by ear both dry and in the mix.
 - Measure the selected full take again after trimming. Count words as spoken, including both parts of “twenty-eight.” Supply expanded, space-separated speech text to the counters. Divide by the first-to-last speech span in minutes, including internal pauses (`wpm_span` in `elevenlabs/meas.py` or `wpm_all` in `meas_vo.py`). Keep total internal pauses ≤ 1 s. `wpm_inner` excludes pauses.
 - Save the method, median F0, pitch spread, pace, pause total and listening notes in `audio/VOICE.md`. Compare pitch with the same estimator. Our hotel take measured 178 Hz median F0 and 207.8 spoken wpm across 29.45 s with `elevenlabs/meas.py`. This is one example. There is no universal pitch cutoff.
 - Check the full phrases and the final mix by ear and with an independent transcript. Verify names, numbers, units and key nouns. Give a price or payoff extra time locally. If listening is unavailable, say which checks remain unverified.
@@ -20,7 +21,9 @@ Load tool schemas with ToolSearch (`select:mcp__claude_ai_Higgsfield__<name>`) b
   - The model changes a voice's pitch (Larry 168 Hz on v2, 128 Hz on v3); library previews don't predict v3.
   - Single takes varied by up to 7.5 st. Render the full script only with the chosen voice, then retake as needed for clarity and delivery.
   - "ten-euro" was heard as "10-year" in 5 of 8 takes: STT-check every number/unit phrase and pick a clean take.
-- Copy `templates/audio/elevenlabs/` into the project. For `bash tts_final.sh NAME TEXT_FILE OUT.wav --measure`, put a private `final.json` beside that script, e.g. `[{"name":"take","voice_id":"YOUR_VOICE_ID","model":"eleven_turbo_v2_5","settings":{}}]`. Use the chosen audition’s actual model and settings. Pass the path to the script text. Check F0, pace, pauses and transcription in the measurement file.
+- Copy `templates/audio/elevenlabs/` into the project working folder. From that copy run `bash tts_final.sh warm script.txt take.wav`. The preset travels with the script. Keep the API key in the repository’s ignored `.env`.
+- For a custom voice, add a private `final.json` beside the copied script, for example `[{"name":"take","voice_id":"YOUR_VOICE_ID","model":"eleven_turbo_v2_5","settings":{}}]`. Pass `take` instead of `warm`. The name `warm` always selects the bundled preset.
+- Add `--measure` for the independent transcript and measurements. Set `ANIM_KIT` to the kit containing `words.py` and `VS_PYTHON` to the skill’s virtual environment Python if using a custom installation. Check the transcript, pitch, pace and pauses. If transcription fails after rendering, reuse the WAV for analysis to avoid paying for another take.
 
 ## Narration (TTS) via Higgsfield (fallback)
 - Model: `generate_audio` with `{"model":"text2speech_v2","variant":"elevenlabs","voice_type":"preset","voice_id":…,"prompt":<full script>}`.

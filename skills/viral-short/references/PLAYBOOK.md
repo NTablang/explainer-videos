@@ -244,7 +244,7 @@ video that reuses the library is about **180–220**. On the Ultra plan ~2¢/cre
 32. **One character + variants.** One rigged base per look; crowds come from `LIB/tools/variants.py` (tint, scale,
     clip offset, accessories). All Meshy rigs share one 24-joint skeleton, so clips are interchangeable (verified on 3 rigs).
     **Generate rigged in one job**; the static-then-rigged engineer wasted 38 cr.
-33. **Voice auditions on 1–2 short lines** (~0.45 cr each), then the full script only with the chosen voice.
+33. **Narration.** Use the warm house preset in HIGGSFIELD.md unless directed otherwise. Audition alternatives on one or two short lines only if requested or unavailable. Check the last sentence by itself. A falling phrase can still have a tiny upward flick at the end. The CareerExcuse listener caught it after two clean transcription passes. A separate closing take and room for the final consonant helped. Normalize curly apostrophes before counting contractions. Play each edited sentence with its neighbors. A slower playback rate deepened Dylan’s price line enough that the listener thought the voice had changed. A second read at a closer pitch and separate tempo adjustment brought that line from 136 to 171 Hz against 186 Hz in the previous sentence (median voiced frames above −35 dBFS).
 34. **Preview gate before any full render** (rule 29). It costs ~16 cr and saved a ~145 cr render.
 35. **Assemble on the last render box** (~5 cr vs ~18 for a separate box).
 36. **Partial re-renders via `SKILL/templates/tools/gates/scene_diff.py`.** It runs a per-frame scene-state hash diff (camera, object matrices, visibility,
@@ -487,7 +487,7 @@ At the script, storyboard and preview stages, record what viewers can infer, wha
 - [ ] Topic = everyday thing + hidden mechanism/surprising consequence; title makes the surprise or mechanism clear.
 - [ ] Script opens immediately. Use SCRIPT_ENGINE timing for people and business stories, or a 5–9 s flip for mechanism explainers. failure ladder or escalation;
       one picture per sentence; FK ≤ 8 (≤ 4 for engineering); last line = payoff (callback to the first words); no CTA.
-- [ ] Duration matches the brief. Check the bright, higher-register take at the selected pace (normally 190–205 spoken wpm).
+- [ ] Duration matches the brief. Check the selected voice at the planned pace (normally about 192 spoken wpm). Listen for consistent tone across edits and a complete final word.
 - [ ] Reference measured (cuts, events, captions, loudness, colours) and saved before building.
 - [ ] One continuous world from real assets; every asset previewed; still-frame recognition gate passed.
 - [ ] One continuous camera; consequences held ≥ 1.5 s in focus; focus on the spoken noun; use a spatial pull-back when it reveals the payoff.
@@ -531,6 +531,12 @@ The user only caught it by comparing with V3. A fresh judge that saw ONLY the sc
 screenshot scored it 4/10 and named the same faults, so the loop works with no video. Rules: every panel is a camera
 view; the cast is drawn as CAST.md says; split a busy line into a/b/c panels; the judge's "script gaps" go back into the script.
 The board's weak beats predicted the final video's weak beats (L4 what-if, L6-7 x-ray payoff).
+
+### CareerExcuse · check what the hook gives away
+
+The user picked “Your next boss wants a reference? Hire a fake one.” over a founder backstory. It puts the audience in the buyer’s position and makes the transaction clear in ten words. It also answers the later question about who takes the call. A first-time reviewer felt the story slow around 11.5 seconds. When changing the hook, read the middle again. Mark what the audience already knows and spend the next beat on a demonstration, a price or a consequence they cannot predict yet.
+
+Test the first eight seconds at phone size with sound off. Ask who is buying, who is selling and what changes hands. The worried seller initially looked like a customer. Matching his portrait to the offer card is an idea to test. The user approved two jokes in the feed. Both played while the camera and narrator kept going. Check that the main action makes sense even when the small print is unreadable. See the [review](../../../projects/career-excuse/review.md) for the cut and the untested edits.
 
 ### The Alibi Network · test the read separately
 

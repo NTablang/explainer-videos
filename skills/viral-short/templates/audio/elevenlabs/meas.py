@@ -8,8 +8,14 @@ Same method for reference stems and our takes:
   loudness: ffmpeg ebur128 I / LRA / true peak; clip = samples |x| >= 0.999; noise floor = p5 frame dBFS inside span.
   WER: Parakeet as-heard words (kit words.py) vs text, normalised (lowercase, no punctuation).
 """
-import sys, json, re, subprocess, argparse
-import numpy as np, soundfile as sf
+import argparse
+import json
+import re
+import subprocess
+import unicodedata
+
+import numpy as np
+import soundfile as sf
 from scipy import signal
 
 ap = argparse.ArgumentParser(); ap.add_argument('out'); ap.add_argument('wav')
@@ -80,14 +86,30 @@ g = lambda pat: (lambda m: float(m.group(1)) if m else None)(re.search(pat, summ
 I, LRA, TP = g(r'I:\s+(-?[\d.]+) LUFS'), g(r'LRA:\s+(-?[\d.]+) LU'), g(r'Peak:\s+(-?[\d.]+) dBFS')
 
 NUM = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
-norm = lambda s: [NUM[int(t)] if t.isdigit() and int(t) <= 20 else t for t in re.sub(r"[^a-z0-9' ]", ' ', s.lower().replace('-', ' ')).split()]
+
+
+def normalize_words(text):
+    """Keep contractions intact for both word counts and transcript comparison."""
+    text = text.lower().replace("’", "'").replace("‘", "'")
+    # A transcript may spell “résumé” as “resume”. Count both as one word.
+    text = "".join(c for c in unicodedata.normalize("NFD", text) if not unicodedata.combining(c))
+    words = re.findall(r"[a-z0-9]+(?:'[a-z0-9]+)*", text)
+    return [NUM[int(word)] if word.isdigit() and int(word) < len(NUM) else word for word in words]
+
+
 nw = None; wer = None; heard = None
 if a.words:
     nw = len(json.load(open(a.words)))
 if a.text:
-    ref = norm(open(a.text).read()); nw = len(ref)
+    with open(a.text, encoding="utf-8") as source:
+        ref = normalize_words(source.read())
+    nw = len(ref)
+    if not nw:
+        ap.error("--text must contain at least one spoken word")
     if a.heard:
-        hyp = norm(' '.join(t['w'] for t in json.load(open(a.heard)))); heard = ' '.join(hyp)
+        with open(a.heard, encoding="utf-8") as transcript:
+            hyp = normalize_words(" ".join(token["w"] for token in json.load(transcript)))
+        heard = " ".join(hyp)
         D = np.zeros((len(ref) + 1, len(hyp) + 1), int); D[:, 0] = range(len(ref) + 1); D[0, :] = range(len(hyp) + 1)
         for i in range(1, len(ref) + 1):
             for j in range(1, len(hyp) + 1):

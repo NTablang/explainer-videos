@@ -50,6 +50,7 @@ one-line "where you were" from its STATUS; (3) append one CHECKPOINT line listin
   a consequence/twist payoff at 85-97%. Our first husband script followed the old rules below and scored 22/100 on its checklist;
   the revised rubric catches that mismatch before production.
 - **Prepare five directions for the same verified story.** Keep facts, audience and runtime fixed. Vary the opening action, the question being held, the order of evidence or the point of view. Each option should suggest a visibly different first shot and sequence. Avoid five paraphrases.
+  For unusual businesses, try one direction from the buyer’s point of view. Put the awkward problem and the offer in the first breath. Compare that opening with the founder’s story. After any hook change, check which later questions the new opening already answers.
 - Give each direction a stable ID v1 through v5 and its own `ROOT/variants/<id>/` with script/ and storyboard/ subfolders. Treat it as the output root for the following steps. Share the original facts and reference paths explicitly with judges. Script revision numbers are local to each option.
 - Label them **Variation 1** through **Variation 5** in order. Show the full narration as one numbered sentence per line, with blank space between variations. Keep shot descriptions and timing out of the spoken text. Use the same layout if the user asks for scripts directly in chat.
 - Write ROOT/script/script_v1.md, following PLAYBOOK §1-3b and IDEATION.md (where they disagree with SCRIPT_ENGINE.md for a
@@ -85,12 +86,12 @@ one-line "where you were" from its STATUS; (3) append one CHECKPOINT line listin
   3b. **Glitch (house style, PLAYBOOK §0b).** At most ONE quiet, almost-accidental glitch, usually in the hook, played straight
      (no sting, prop or camera move pointing at it). Write ROOT/script/GAGS.md (one row: line | frames | what the viewer sees). Draw each one on its panel, list them on
      the review page, and pass GAGS.md to the storyboard judge, the director and every later judge.
-  4. Rank the passing pairs by clarity, accuracy, continuity and strength of payoff. Present **all five**, with one recommendation, in a single page alongside the short voice auditions. Show any unresolved judge notes. Use a `variants` item in `templates/review/build_review.py`. Each option has a unique `id`, an array of sentence strings in `lines`, and matching `panels` containing sketches in order. Use one sketch per line by default. Retain the same IDs through revisions.
+     When a joke depends on small text, include the actual wording in the phone-size proof with captions. Check the joke in a moving preview before the HD render. See [the CareerExcuse review](../../../projects/career-excuse/review.md).
+  4. Rank the passing pairs by clarity, accuracy, continuity and strength of payoff. Present **all five**, with one recommendation, in a single page alongside the voice sample. Show any unresolved judge notes. Use a `variants` item in `templates/review/build_review.py`. Each option has a unique `id`, an array of sentence strings in `lines`, and matching `panels` containing sketches in order. Use one sketch per line by default. Retain the same IDs through revisions.
   5. Wait for approval in interactive mode. Apply comments to the correct variation and line. Rejudge changed scripts and panels and show the updated choices. For overnight, publish the page and select the strongest passing pair without waiting. Log the pick and why.
   6. On approval copy the selected script, storyboard, cast, gag notes and judge reports to the canonical ROOT/script and ROOT/storyboard folders. Record the selected ID and voice. Preserve the five originals. Reconcile LOOK.md with the selected CAST.md and user comments. Only the chosen version advances to paid production. In Phase 7 show its sketches with `ref` frames alongside for comparison.
   **Overlap these steps (user-approved 2026-12-13; saves ~15-25 min):**
-  - Start the voice auditions (step 4) as soon as a draft hook exists, even during Phase 2. They cost ~0.5 cr per voice,
-    so a re-run is cheap if the hook changes.
+  - Use the warm house voice for a short sample once a draft hook exists.
   - Write CAST.md (step 1) and start drawing the board while the script judge runs. Afterwards, redraw only the lines the
     judge changed.
   - Keep in order: ONE artist draws the whole board (continuity is one of the judged lenses), and each blind-judge round
@@ -100,11 +101,11 @@ one-line "where you were" from its STATUS; (3) append one CHECKPOINT line listin
   Example: `examples/storyboard_gas/`.
 
 ## Phase 4: voice (locks the timeline; SKILL/references/HIGGSFIELD.md)
-- Run this audition step once in Phase 3. Compare 3–5 naturally higher, expressive voices on the same 1–2 short lines. Reuse the selected audition here. Only re-audition if the brief or available voices change.
-  Measure F0, pauses and wpm with meas_vo.py; pick by measurement plus a listen.
+- Reuse the warm sample’s preset unless the user chose another voice. Compare alternatives only on request or if the preset is unavailable.
+  Measure pitch, pauses and pace with `elevenlabs/meas.py`. Listen to each splice with the lines on either side.
   Log it in ROOT/audio/VOICE.md.
 - Generate the full take. Tighten silences to <= ~0.16-0.2 s (tighten_vo.py); no atempo. Target: total pause <= 1 s,
-  typically 190–205 spoken wpm over the speech span including internal pauses. Verify names, figures, stress and intelligibility. Never pad to the default runtime. See HIGGSFIELD for the measurement method.
+  near 192 spoken wpm over the speech span including internal pauses. Verify names, figures, stress and intelligibility. Never pad to the default runtime. See HIGGSFIELD for the measurement method.
 - Use the local ElevenLabs output or download the Higgsfield result from its URL. Convert to 48 kHz mono 24-bit WAV, tighten it, and save as ROOT/audio/vo/vo.wav.
   Save the exact text as vo.txt.
 - Get word timings (words.py), saved as vo.words.json: `[{"w":"In","s":0.0,"e":0.32},…]`.
